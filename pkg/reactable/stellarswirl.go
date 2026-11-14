@@ -11,17 +11,19 @@ import (
 )
 
 const (
-	StellarSwirlKey    = "stellar-swirl"
-	sswStackKey        = StellarSwirlKey + "-stacks"
-	sswMaxStacks       = 6
-	sswContributionKey = "stellar-swirl-contribution"
-	sswOwnerKey        = "stellar-swirl-owner"
-	RadianceSwirlKey   = "radiance-stellar-swirl"
+	StellarSwirlKey          = "stellar-swirl"
+	sswStackKey              = StellarSwirlKey + "-stacks"
+	sswMaxStacks             = 6
+	sswContributionKey       = "stellar-swirl-contribution"
+	sswOwnerKey              = "stellar-swirl-owner"
+	RadianceSwirlKey         = "radiance-stellar-swirl"
+	RadianceSwirlBonusDurKey = "radiance-stellar-swirl-bonus-dur"
 )
 
 func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
+	bonusDur := int(r.core.Flags.Custom[RadianceSwirlBonusDurKey])
 	for _, c := range r.core.Player.Chars() {
-		c.AddStatus(RadianceSwirlKey, 8*60, false)
+		c.AddStatus(RadianceSwirlKey, 8*60+bonusDur, false)
 	}
 
 	// stellar swirl triggers an aoe attack
