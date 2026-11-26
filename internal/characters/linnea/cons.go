@@ -158,7 +158,7 @@ func (c *char) c2MillionTonCDBonus(snap *info.Snapshot) {
 	snap.Stats[attributes.CD] += 1.5
 }
 
-func (c *char) c2TriggerMoonDrift() {
+func (c *char) c2TriggerMoonDrift(ae *info.AttackEvent) {
 	if c.Base.Cons < 2 {
 		return
 	}
@@ -175,7 +175,9 @@ func (c *char) c2TriggerMoonDrift() {
 		}
 		contribMap[char.Index()] = true
 	}
-	reactable.DoLCrAttackWithContrib(contribMap, c.Core.Combat.PrimaryTarget(), c.Core, c.Index())
+	target := c.Core.Combat.PrimaryTarget()
+	c.Core.Events.Emit(event.OnMoondriftHarmony, target, ae)
+	reactable.DoLCrAttackWithContrib(contribMap, target, c.Core, c.Index())
 	c.Core.Log.NewEvent("Linnea C2 Lunar Crystallize attack triggered", glog.LogElementEvent, c.Index())
 }
 
