@@ -53,7 +53,7 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
 	switch k {
 	case info.AnimationXingqiuN0StartDelay:
-		return 12
+		return 13
 	case info.AnimationYelanN0StartDelay:
 		return 5
 	default:
