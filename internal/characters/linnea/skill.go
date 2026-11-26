@@ -202,7 +202,7 @@ func (c *char) millionTonHammer() {
 
 	ae.Callbacks = append(ae.Callbacks, c.particleCB)
 	c.Core.QueueAttackEvent(&ae, 0)
-	c.c2TriggerMoonDrift()
+	c.c2TriggerMoonDrift(&ae)
 }
 
 func (c *char) poundPoundHammer(src int) {
@@ -254,7 +254,7 @@ func (c *char) heavyOverdriveHammer() {
 	ae.Callbacks = append(ae.Callbacks, c.particleCB)
 	c.Core.QueueAttackEvent(&ae, 0)
 
-	c.c2TriggerMoonDrift()
+	c.c2TriggerMoonDrift(&ae)
 }
 
 func (c *char) particleCB(a info.AttackCB) {
