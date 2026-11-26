@@ -23,65 +23,89 @@ func (c *char) c1Init() {
 	if c.Base.Cons < 1 {
 		return
 	}
-	c.Core.Events.Subscribe(event.OnMoondriftHarmony, func(args ...any) {
-		if _, ok := args[0].(info.Target); !ok {
-			return
-		}
+
+	grantStacks := func() {
 		if !c.StatusIsActive(c1Key) {
 			c.c1Stacks = 0
 		}
 		c.AddStatus(c1Key, 10*60, true)
 		stacks := c.c6C1Stacks()
 		c.c1Stacks = min(c.c1Stacks+stacks, 18)
-	}, c1Key)
+	}
 
-	f := func(atk *info.AttackEvent) {
+	applyStacks := func(atk *info.AttackEvent) {
+		if c.c1Stacks <= 0 {
+			return
+		}
 		if !c.StatusIsActive(c1Key) {
 			return
 		}
 
-		maxStacks := 1
+		maxAppliedStacks := 1
 		scaling := 0.75
 		if atk.Info.ActorIndex == c.Index() && atk.Info.Abil == skillMillionAbil {
-			maxStacks = 5
+			maxAppliedStacks = 5
 			scaling = 1.5
 		}
 
 		c6stacks, c6scale := c.c6C1Mult()
-		maxStacks *= c6stacks
+		maxAppliedStacks *= c6stacks
 		scaling *= c6scale
 
-		if c.c1Stacks > 0 {
-			def := c.TotalDef(false)
-			stacks := min(c.c1Stacks, maxStacks)
-			amt := def * scaling * float64(stacks)
-			if c.Core.Flags.LogDebug {
-				c.Core.Log.NewEvent("Linnea C1 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
-					Write("addition", amt).
-					Write("Field Catalog stacks left", c.c1Stacks)
-			}
-			atk.Info.FlatDmg += amt
-			c.c1Stacks -= stacks
+		consumedStacks := min(c.c1Stacks, maxAppliedStacks)
+		amt := c.TotalDef(false) * scaling * float64(consumedStacks)
+		if c.Core.Flags.LogDebug {
+			c.Core.Log.NewEvent("Linnea C1 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
+				Write("before", atk.Info.FlatDmg).
+				Write("addition", amt)
 		}
+		atk.Info.FlatDmg += amt
+	}
+
+	consumeStacks := func(atk *info.AttackEvent) {
+		if c.c1Stacks <= 0 {
+			return
+		}
+		if !c.StatusIsActive(c1Key) {
+			return
+		}
+
+		maxConsumedStacks := 1
+		if atk.Info.ActorIndex == c.Index() && atk.Info.Abil == skillMillionAbil {
+			maxConsumedStacks = 5
+		}
+
+		c6stacks, _ := c.c6C1Mult()
+		maxConsumedStacks *= c6stacks
+
+		consumedStacks := min(c.c1Stacks, maxConsumedStacks)
+		if c.Core.Flags.LogDebug {
+			c.Core.Log.NewEvent("Linnea C1 stack conumed", glog.LogPreDamageMod, atk.Info.ActorIndex).
+				Write("stacks_left", c.c1Stacks)
+		}
+		c.c1Stacks -= consumedStacks
 	}
 
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		switch atk.Info.AttackTag {
+		case attacks.AttackTagReactionLunarCrystallize:
 		case attacks.AttackTagDirectLunarCrystallize:
+			applyStacks(atk)
 		default:
 			return
 		}
-		f(atk)
+		consumeStacks(atk)
 	}, c1Key)
 	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
-		switch atk.Info.AttackTag {
-		case attacks.AttackTagReactionLunarCrystallize:
-		default:
+		if atk.Info.AttackTag != attacks.AttackTagReactionLunarCrystallize {
 			return
 		}
-		f(atk)
+		applyStacks(atk)
+	}, c1Key)
+	c.Core.Events.Subscribe(event.OnMoondriftHarmony, func(args ...any) {
+		grantStacks()
 	}, c1Key)
 }
 
