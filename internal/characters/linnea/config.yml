@@ -45,5 +45,3 @@ abilities:
       weakspot: Hit the weakspot with the aimed shot. Default 0 (false), 1 for true.
 
   - name: skill
-    params:
-      recast: Recast the skill while its recast window is active.

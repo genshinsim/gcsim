@@ -1164,11 +1164,6 @@
       "ability": "aim",
       "param": "weakspot",
       "desc": "Hit the weakspot with the aimed shot. Default 0 (false), 1 for true."
-    },
-    {
-      "ability": "skill",
-      "param": "recast",
-      "desc": "Recast the skill while its recast window is active."
     }
   ],
   "lisa": [

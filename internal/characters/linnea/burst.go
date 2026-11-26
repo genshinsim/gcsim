@@ -24,16 +24,11 @@ func init() {
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	src := c.Core.F
 	c.skillSrc = src
-	switch {
-	case c.StatusIsActive(skillStandardPower):
-		c.AddStatus(skillStandardPower, skillDur, false)
-	case c.StatusIsActive(skillSuperPower):
-		c.AddStatus(skillSuperPower, skillDur, false)
-	default:
-		c.AddStatus(skillSuperPower, skillDur, false)
-		c.a1OnLumi(src)
-		c.advanceSkillIndex() // the first pound pound is skipped right after summoning
-		c.Core.Tasks.Add(func() { c.lumiAttack(src) }, firstSkillHitDelay)
+	// Doesn't behave as explained in the ability description. It will always re-summon Lumi, not refresh the duration.
+	if c.StatusIsActive(skillStandardPower) {
+		c.Core.Tasks.Add(func() { c.summonLumiStandard(src) }, firstSkillHitDelay)
+	} else {
+		c.Core.Tasks.Add(func() { c.summonLumiSuper(src) }, firstSkillHitDelay)
 	}
 
 	// initial heal

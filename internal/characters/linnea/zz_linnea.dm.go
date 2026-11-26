@@ -17,7 +17,6 @@ func init() {
 	paramsFor := map[action.Action][]string{
 		action.ActionAttack: {"travel"},
 		action.ActionAim:    {"hold", "travel", "weakspot"},
-		action.ActionSkill:  {"recast"},
 	}
 	validation.RegisterCharParamValidationFunc(keys.Linnea, func(a action.Action, keys []string) error {
 		valid, ok := paramsFor[a]
