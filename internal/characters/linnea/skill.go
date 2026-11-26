@@ -28,16 +28,16 @@ const (
 	skillDur        = 25 * 60
 	skillSuperPower = "linnea-super-power"
 
-	skillStandardPower     = "linnea-standard-power"
-	skillMillionTonHitmark = 50
-	skillStandardStart     = 48
-	skillStandardInterval  = 120
-	skillSecondHitDelay    = 21
-	skillMillionAbil       = "Lumi Million Ton Crush"
-	skillOverdriveAbil     = "Lumi Heavy Overdrive Hammer"
+	skillStandardPower       = "linnea-standard-power"
+	skillMillionTonHitmark   = 31
+	skillStandardStart       = 48
+	skillStandardInterval    = 120
+	skillPoundSecondHitDelay = 21
+	skillMillionAbil         = "Lumi Million Ton Crush"
+	skillOverdriveAbil       = "Lumi Heavy Overdrive Hammer"
 
 	skillCD      = 18 * 60
-	skillCDStart = 1
+	skillCDStart = 30
 
 	particleICDKey = "linnea-particle-icd"
 	particleICD    = 9 * 60
@@ -45,17 +45,18 @@ const (
 )
 
 func init() {
-	skillFrames = frames.InitAbilSlice(14) // ?
+	skillFrames = frames.InitAbilSlice(44)
 	skillFrames[action.ActionAttack] = 33
 	skillFrames[action.ActionAim] = 44
-	skillFrames[action.ActionSkill] = 20
 	skillFrames[action.ActionBurst] = 15
 	skillFrames[action.ActionJump] = 14
 	skillFrames[action.ActionWalk] = 32
 	skillFrames[action.ActionDash] = 14
 	skillFrames[action.ActionSwap] = 13
 
-	skillRecastFrames = frames.InitAbilSlice(10) // ?
+	skillRecastFrames = make([]int, len(skillFrames))
+	copy(skillRecastFrames, skillFrames)
+	skillRecastFrames[action.ActionSkill] = 16
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
@@ -108,8 +109,8 @@ func (c *char) skillRecast() action.Info {
 	return action.Info{
 		Frames:          frames.NewAbilFunc(skillRecastFrames),
 		AnimationLength: skillRecastFrames[action.InvalidAction],
-		CanQueueAfter:   skillRecastFrames[action.ActionJump],
-		State:           action.SkillState, // TODO: does this matter?
+		CanQueueAfter:   skillRecastFrames[action.ActionSkill],
+		State:           action.SkillState,
 	}
 }
 
@@ -266,7 +267,7 @@ func (c *char) poundPoundHammer(src int) {
 		}
 		ai.Abil = "Lumi Pound-Pound Pummeler 2"
 		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
-	}, skillSecondHitDelay)
+	}, skillPoundSecondHitDelay)
 }
 
 func (c *char) heavyOverdriveHammer() {

@@ -12,13 +12,13 @@ var burstFrames []int
 const (
 	initialHeal        = 96
 	energyDrainDelay   = 4
-	firstSkillHitDelay = 214
+	firstSkillHitDelay = 96
 )
 
 func init() {
-	burstFrames = frames.InitAbilSlice(110)
+	burstFrames = frames.InitAbilSlice(96)
 	burstFrames[action.ActionSkill] = 96
-	burstFrames[action.ActionSwap] = 97
+	burstFrames[action.ActionSwap] = 96
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
