@@ -1,14 +1,13 @@
 package vodyanitsa
 
 import (
-	"math"
-
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/gadget"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 	"github.com/genshinsim/gcsim/pkg/reactable"
 )
@@ -32,24 +31,41 @@ func (c *char) a1Init() {
 	c.nearbyWanderingVortexExp = -1
 
 	c.Core.Events.Subscribe(event.OnStellarVortex, func(args ...any) {
-		if !c.StatusIsActive(skillKey) {
+		g := args[0].(*gadget.Gadget)
+
+		if c.StatusIsActive(skillKey) {
+			g.SetGadgetTyp(info.GadgetTypWanderingVortex)
+			c.a1ApplyShred()
 			return
 		}
-		c.nearbyWanderingVortexExp = c.Core.F + math.MaxUint16
-		c.a1ApplyShred()
+		if g.GadgetTyp() == info.GadgetTypStellarVortex {
+			c.a1LastSswVortex = g
+		}
 	}, a1Key)
 
 	c.Core.Events.Subscribe(event.OnStellarVortexDetonate, func(args ...any) {
-		if !c.StatusIsActive(skillKey) {
+		g := args[3].(*gadget.Gadget)
+		if g.GadgetTyp() != info.GadgetTypWanderingVortex {
 			return
 		}
+
 		c.nearbyWanderingVortexExp = c.Core.F + 5*60
 		c.a1ApplyShred()
 	}, "vodyanitsa-ssw")
 }
 
 func (c *char) recentWandering() bool {
-	return c.Core.F < c.nearbyWanderingVortexExp
+	if c.Core.F < c.nearbyWanderingVortexExp {
+		return true
+	}
+
+	for _, g := range c.Core.Combat.Gadgets() {
+		if g.GadgetTyp() == info.GadgetTypWanderingVortex {
+			return true
+		}
+	}
+
+	return false
 }
 
 func (c *char) a1ApplyShred() {
@@ -73,10 +89,18 @@ func (c *char) a1OnSkill(src int) {
 	}
 
 	for _, g := range c.Core.Combat.Gadgets() {
-		if g != nil && g.GadgetTyp() == info.GadgetTypStellarVortex {
-			c.a1ApplyShred()
-			break
+		if g == nil {
+			continue
 		}
+
+		if g.GadgetTyp() != info.GadgetTypStellarVortex {
+			continue
+		}
+
+		// we assume the last ssw vortex is this one, since there should only be
+		// 1 on the field at a time
+		c.a1LastSswVortex.SetGadgetTyp(info.GadgetTypWanderingVortex)
+		c.a1ApplyShred()
 	}
 
 	c.Core.Flags.Custom[reactable.RadianceSwirlBonusDurKey] = 4 * 60
@@ -133,6 +157,10 @@ func (c *char) a4Init() {
 		}
 
 		if !c.a4StacksCheck(owner) {
+			return
+		}
+
+		if !c.recentWandering() {
 			return
 		}
 
