@@ -21,6 +21,7 @@ const (
 	GadgetTypYumemiSnack
 	GadgetTypPolestarField
 	GadgetTypStellarVortex
+	GadgetTypWanderingVortex // From Vodyanitsa A1
 	GadgetTypTest
 	EndGadgetTyp
 )

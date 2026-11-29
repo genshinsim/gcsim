@@ -75,7 +75,14 @@ func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
 
 func (r *Reactable) nearbySSwVortex() info.Gadget {
 	for _, g := range r.core.Combat.Gadgets() {
-		if g != nil && g.GadgetTyp() == info.GadgetTypStellarVortex {
+		if g == nil {
+			continue
+		}
+		if g.GadgetTyp() == info.GadgetTypStellarVortex {
+			return g
+		}
+		// this is also considered a stellar swirl vortex
+		if g.GadgetTyp() == info.GadgetTypWanderingVortex {
 			return g
 		}
 	}

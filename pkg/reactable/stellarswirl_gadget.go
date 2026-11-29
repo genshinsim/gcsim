@@ -34,7 +34,7 @@ func (r *Reactable) newStellarVortex() *StellarVortex {
 	p.OnKill = p.explode
 	p.OnExpiry = p.explode
 	r.core.Combat.AddGadget(p)
-	r.core.Events.Emit(event.OnStellarVortex, p)
+	r.core.Events.Emit(event.OnStellarVortex, p.Gadget)
 	return p
 }
 
@@ -71,7 +71,7 @@ func (p *StellarVortex) explode() {
 
 	p.r.core.Status.Add(player.StellarSwirlAirborneBuff, 5*60)
 
-	p.Core.Events.Emit(event.OnStellarVortexDetonate, owner, &contribMap, &ap)
+	p.Core.Events.Emit(event.OnStellarVortexDetonate, owner, &contribMap, &ap, p.Gadget)
 }
 
 func (p *StellarVortex) HandleAttack(atk *info.AttackEvent) float64 { return 0 }
