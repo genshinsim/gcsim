@@ -66,7 +66,7 @@ func (c *CharWrapper) AddStatus(key string, dur int, hitlag bool) {
 // Add an AttackMod.
 //
 // Note: If the AttackMod can affect Lunar reaction damage, an additional subscription
-// to OnLunarReactionAttack should be added to apply the AttackMod to individual contributions
+// to OnSpecialReactionAttack should be added to apply the AttackMod to individual contributions
 //
 //	m := make([]float64, attributes.EndStatType)
 //	m[attributes.CR] = 0.12
