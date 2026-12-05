@@ -21,6 +21,7 @@ updates:
   - package-ecosystem: docker
     directories:
       - /containers/assets
+      - /backend/docker
     schedule:
       interval: weekly
     groups:

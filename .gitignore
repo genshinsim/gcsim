@@ -23,7 +23,6 @@ internal/characters/replace.txt
 cmd/gcsim/gcsim
 !release-notes.txt
 .env
-.envrc
 .direnv/
 **/protos_gen
 pipeline/_cache/

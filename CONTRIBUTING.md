@@ -141,29 +141,9 @@ git push -f
 
 Where new parent is the commitment hash of the newest commit on the main branch and old parent is the commitment hash of the oldest common commitment between your feature branch and the main branch.
 
-# Dev Environment Setup
+# Development Setup
 
-Install the following:
-
-- Golang v1.21+: https://go.dev/doc/install
-  - Alternative: https://github.com/stefanmaric/g this will keep golang up to date and configure all the necessary paths for you
-- Git: https://github.com/git-guides/install-git
-- (optional) Buf CLI: https://buf.build/docs/cli/installation
-- vscode is the “officially supported” IDE for the repo: https://code.visualstudio.com/
-  - Install the recommended extensions.
-- golangci-lint: If using vscode, should give popup to install
-  - Alternative: manual install https://golangci-lint.run/usage/install/#local-installation
-  - Linters that use diffs (for example: gofmt) require [additional setup on Windows](https://github.com/golangci/golangci-lint/issues/307#issuecomment-1001301930) (This assumes you already installed Git for Windows!):
-    - Open PowerShell as Administrator
-    - execute the following command: setx /M PATH "$($env:path);C:\Program Files\git\usr\bin"
-    - Restart VS Code if it is currently open for the changes to take effect.
-
-# Local Testing/Building
-
-0. Create a Config file
-1. Navigate to `./gcsim/cmd/gcsim`
-2. Run `go build` to build the executable and then feed your config file in e.g. `./gcsim.exe -c config.txt -sample config -gz` OR run `go run . --c config.txt -sample config -gz`
-3. Upload the generated sample file to the [Sample page](https://gcsim.app/sample/upload) to confirm everything is working accordingly, and optionally share the sample file in discord for debugging help.
+See [docs/development.md](docs/development.md) for installing the toolchain (Nix or manual, on Linux, macOS and WSL2), building, running the pipeline, and testing.
 
 # Config Editor
 
