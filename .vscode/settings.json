@@ -40,9 +40,5 @@
     "fmt",
     "--stdin"
   ],
-  "search.exclude": {
-    "**/.yarn": true,
-    "**/.pnp.*": true
-  },
   "typescript.preferences.importModuleSpecifier": "shortest"
 }
