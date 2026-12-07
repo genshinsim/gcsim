@@ -1153,7 +1153,7 @@
     {
       "ability": "aim",
       "param": "hold",
-      "desc": "0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot."
+      "desc": "0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default)."
     },
     {
       "ability": "aim",
@@ -1163,7 +1163,7 @@
     {
       "ability": "aim",
       "param": "weakspot",
-      "desc": "Hit the weakspot with the aimed shot. Default 0 (false), 1 for true."
+      "desc": "Hit weakspot with aimed shot. Default 0 (false), 1 for true."
     }
   ],
   "lisa": [
