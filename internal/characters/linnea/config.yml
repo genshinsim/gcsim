@@ -104,3 +104,5 @@ abilities:
         shape: Circle
         center: PrimaryTarget
         radius: 5
+
+  - name: burst
