@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Fork PRs read this file from the base commit, so changes only take effect
+# once merged to main. Run `@coderabbitai configuration` on a PR to see the
+# effective config.
+reviews:
+  profile: chill
+  sequence_diagrams: false
+  in_progress_fortune: false
+  path_filters:
+    # Generated from character/weapon/artifact data by the pipeline.
+    - "!**/*.dm.*"
+    # Generated protobuf bindings.
+    - "!**/*.pb.go"
+    - "!ui/packages/types/src/generated/**"
+    # Generated TS/JSON (router tree, Lezer parser, editor keys).
+    - "!ui/**/*.gen.*"
+  path_instructions:
+    - path: "internal/characters/**"
+      instructions: >
+        Verify frame and hitlag values match the character's config.yml,
+        constellation and ascension effects are gated on the correct level,
+        and stack, cooldown and status bookkeeping stays correct across
+        recasts, expiry and swaps.
+    - path: "pkg/{core,reactable}/**"
+      instructions: >
+        Flag changes to event signatures, event ordering or callback
+        contracts; these affect every character, weapon and artifact.
+  auto_review:
+    drafts: false
+    base_branches:
+      - "^main$"
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Conventional commit style: type(scope): summary, e.g. feat(ui): ..."
+  tools:
+    # CI runs Biome with ui/biome.jsonc. CodeRabbit's run from the repo root
+    # fails with "nested root configuration".
+    biome:
+      enabled: false
+knowledge_base:
+  code_guidelines:
+    # CLAUDE.md is read by default; add the domain glossary and ADRs.
+    filePatterns:
+      - "CONTEXT.md"
+      - "docs/adr/**"
