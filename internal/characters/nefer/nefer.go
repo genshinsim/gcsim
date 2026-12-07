@@ -4,12 +4,10 @@ import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/core/stacks"
-	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 const (
@@ -65,51 +63,6 @@ func (c *char) Init() error {
 	return nil
 }
 
-func (c *char) slitherActive() bool {
-	return c.StatusIsActive(slitherKey)
-}
-
-func (c *char) hasPhantasmCharge() bool {
-	return c.phantasmCharges > 0
-}
-
-func (c *char) canTriggerPhantasm() bool {
-	return c.StatusIsActive(shadowDanceKey) && c.hasPhantasmCharge() && c.Core.Player.VerdantDew() > 0
-}
-
-func (c *char) phantasmActive() bool {
-	return c.chargeRoute.phantasmEndFrame > c.Core.F
-}
-
-func (c *char) chargeRouteActive(src int) bool {
-	return c.chargeRoute.src == src && c.Core.Player.Active() == c.Index() && c.Core.Player.CurrentState() == action.ChargeAttackState
-}
-
-func (c *char) chargeRouteInterrupted(src int) bool {
-	if c.chargeRouteActive(src) {
-		return false
-	}
-	c.clearPhantasmChargeLoop()
-	return true
-}
-
-func (c *char) slitherLoopInterrupted(src int) bool {
-	if c.chargeRouteInterrupted(src) {
-		return true
-	}
-	return c.chargeRoute.slitherSrc != src || !c.slitherActive()
-}
-
-func (c *char) clearSlither() {
-	c.DeleteStatus(slitherKey)
-	c.chargeRoute.slitherSrc = 0
-}
-
-func (c *char) clearPhantasmChargeLoop() {
-	c.clearSlither()
-	c.chargeRoute = chargeRouteState{}
-}
-
 func (c *char) swapResetInit() {
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
 		prev := args[0].(int)
@@ -129,66 +82,4 @@ func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
 	default:
 		return c.Character.AnimationStartDelay(k)
 	}
-}
-
-func (c *char) addVeilStacks(count int) {
-	if count <= 0 {
-		return
-	}
-	for range count {
-		c.veilTracker.Add(9*60 + c.c2VeilDurationBonus())
-		c.applyVeilThresholdBuff(c.currentVeilStacks())
-	}
-}
-
-func (c *char) consumeVeilStacks() int {
-	count := c.currentVeilStacks()
-	c.initVeilTracker()
-	return count
-}
-
-func (c *char) phantasmVeilBonus() float64 {
-	stacks := c.currentVeilStacks()
-	if stacks <= 0 {
-		return 1
-	}
-	return 1 + float64(stacks)*0.08
-}
-
-func (c *char) initVeilTracker() {
-	c.veilTracker = stacks.NewMultipleRefreshNoRemove(c.maxVeilStacks, c.QueueCharTask, &c.Core.F)
-}
-
-func (c *char) currentVeilStacks() int {
-	if c.veilTracker == nil {
-		return 0
-	}
-
-	return c.veilTracker.Count()
-}
-
-func (c *char) veilStackFull(count int) bool {
-	return count >= c.maxVeilStacks
-}
-
-func (c *char) applyVeilThresholdBuff(count int) {
-	buff := make([]float64, attributes.EndStatType)
-	key := veilEMBuffKey
-	switch {
-	case c.c2VeilStackFull(count):
-		buff[attributes.EM] = 200
-		key = veilEMBuffKey + "-c2"
-	case c.veilStackFull(count):
-		buff[attributes.EM] = 100
-	default:
-		return
-	}
-
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBaseWithHitlag(key, 8*60),
-		AffectedStat: attributes.EM,
-		Amount: func() []float64 {
-			return buff
-		},
-	})
 }

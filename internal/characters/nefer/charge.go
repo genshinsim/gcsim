@@ -100,6 +100,43 @@ func (c *char) ActionStamina(a action.Action, p map[string]int) action.StaminaSp
 	}
 }
 
+func (c *char) canTriggerPhantasm() bool {
+	return c.StatusIsActive(shadowDanceKey) && c.phantasmCharges > 0 && c.Core.Player.Dew() > 0
+}
+
+func (c *char) phantasmActive() bool {
+	return c.chargeRoute.phantasmEndFrame > c.Core.F
+}
+
+func (c *char) chargeRouteActive(src int) bool {
+	return c.chargeRoute.src == src && c.Core.Player.Active() == c.Index() && c.Core.Player.CurrentState() == action.ChargeAttackState
+}
+
+func (c *char) chargeRouteInterrupted(src int) bool {
+	if c.chargeRouteActive(src) {
+		return false
+	}
+	c.clearPhantasmChargeLoop()
+	return true
+}
+
+func (c *char) slitherLoopInterrupted(src int) bool {
+	if c.chargeRouteInterrupted(src) {
+		return true
+	}
+	return c.chargeRoute.slitherSrc != src || !c.StatusIsActive(slitherKey)
+}
+
+func (c *char) clearSlither() {
+	c.DeleteStatus(slitherKey)
+	c.chargeRoute.slitherSrc = 0
+}
+
+func (c *char) clearPhantasmChargeLoop() {
+	c.clearSlither()
+	c.chargeRoute = chargeRouteState{}
+}
+
 func (c *char) slitherActivationThreshold() float64 {
 	req := slitherStamTickCost * slitherActivationFrames
 	req *= 1 + c.Core.Player.StamPercentMod(action.ActionCharge)
@@ -132,8 +169,10 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	if p["hold"] != 0 {
 		return c.heldChargeAttack(p)
 	}
+	earlyCancel := p["early_cancel"] != 0
+
 	if c.canTriggerPhantasm() {
-		return c.tapPhantasmChargeAttack()
+		return c.tapPhantasmChargeAttack(earlyCancel)
 	}
 	c.clearPhantasmChargeLoop()
 	return c.basicChargeAttack()
@@ -143,7 +182,7 @@ func heldChargeDuration(p map[string]int) int {
 	return min(max(p["hold"], 1), slitherMaxDuration)
 }
 
-func (c *char) tapPhantasmChargeAttack() (action.Info, error) {
+func (c *char) tapPhantasmChargeAttack(earlyCancel bool) (action.Info, error) {
 	c.clearPhantasmChargeLoop()
 	src := c.Core.F
 	c.chargeRoute.src = src
@@ -158,7 +197,7 @@ func (c *char) tapPhantasmChargeAttack() (action.Info, error) {
 	}
 
 	c.QueueCharTask(func() {
-		c.startPhantasmPhase(src)
+		c.startPhantasmPhase(src, earlyCancel)
 	}, chargeWindup-windup)
 
 	return action.Info{
@@ -181,8 +220,10 @@ func (c *char) heldChargeAttack(p map[string]int) (action.Info, error) {
 	// If Phantasm is already available, hold and tap intentionally collapse to the
 	// same direct Phantasm route. The only difference between tap and hold is the
 	// Slither prefix used while waiting for either Phantasm or the ordinary release.
+	earlyCancel := p["early_cancel"] != 0
+
 	if c.canTriggerPhantasm() {
-		return c.tapPhantasmChargeAttack()
+		return c.tapPhantasmChargeAttack(earlyCancel)
 	}
 
 	c.clearPhantasmChargeLoop()
@@ -199,7 +240,7 @@ func (c *char) heldChargeAttack(p map[string]int) (action.Info, error) {
 		if c.chargeRouteInterrupted(src) {
 			return
 		}
-		c.startSlitherPhase(src)
+		c.startSlitherPhase(src, earlyCancel)
 	}, chargeWindup-windup)
 	c.QueueCharTask(func() {
 		c.finishHeldCharge(src)
@@ -242,25 +283,25 @@ func (c *char) heldChargeAttack(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) startSlitherPhase(src int) {
+func (c *char) startSlitherPhase(src int, earlyCancel bool) {
 	if !c.chargeRouteActive(src) {
 		return
 	}
-	if c.slitherActive() {
+	if c.StatusIsActive(slitherKey) {
 		return
 	}
 	c.AddStatus(slitherKey, -1, false)
 	c.chargeRoute.slitherSrc = src
-	c.QueueCharTask(c.slitherTickTask(src), 0)
+	c.QueueCharTask(c.slitherTickTask(src, earlyCancel), 0)
 }
 
-func (c *char) slitherTickTask(src int) func() {
+func (c *char) slitherTickTask(src int, earlyCancel bool) func() {
 	return func() {
 		if c.slitherLoopInterrupted(src) {
 			return
 		}
 		if c.canTriggerPhantasm() {
-			c.triggerPhantasmFromLoop(src)
+			c.triggerPhantasmFromLoop(src, earlyCancel)
 			return
 		}
 		if c.phantasmActive() {
@@ -277,16 +318,9 @@ func (c *char) slitherTickTask(src int) func() {
 			return
 		}
 
-		player := c.Core.Combat.Player()
-		target := c.Core.Combat.PrimaryTarget()
-		if target != nil {
-			player.SetDirection(target.Pos())
-		}
-		nextPos := info.CalcOffsetPoint(player.Pos(), info.Point{Y: slitherMoveDistance}, player.Direction())
-		c.Core.Combat.SetPlayerPos(nextPos)
 		c.Core.Player.UseStam(req, action.ActionWait)
 		c.absorbSeedsOfDeceit()
-		c.QueueCharTask(c.slitherTickTask(src), max(slitherMoveInterval, slitherStamInterval))
+		c.QueueCharTask(c.slitherTickTask(src, earlyCancel), max(slitherMoveInterval, slitherStamInterval))
 	}
 }
 
@@ -301,25 +335,25 @@ func (c *char) finishHeldCharge(src int) {
 	c.startBasicChargeRelease(src)
 }
 
-func (c *char) triggerPhantasmFromLoop(src int) {
+func (c *char) triggerPhantasmFromLoop(src int, earlyCancel bool) {
 	if !c.chargeRouteActive(src) || !c.canTriggerPhantasm() {
 		return
 	}
 
 	c.clearSlither()
-	c.startPhantasmPhase(src)
+	c.startPhantasmPhase(src, earlyCancel)
 	phaseStartOffset := c.chargeRoute.phantasmStartFrame - src
 	c.Core.Player.SetActionLength(c.chargeRoute.phantasmEndFrame-src, phantasmChargeCanQueueAfter(phaseStartOffset))
 }
 
-func (c *char) startPhantasmPhase(src int) {
+func (c *char) startPhantasmPhase(src int, earlyCancel bool) {
 	if c.chargeRoute.src != src || !c.canTriggerPhantasm() {
 		return
 	}
 	c.phantasmCharges--
 	c.chargeRoute.phantasmStartFrame = c.Core.F
 	c.chargeRoute.phantasmEndFrame = c.Core.F + phantasmAnimationLength
-	c.queuePhantasmPerformance(src)
+	c.queuePhantasmPerformance(src, earlyCancel)
 	c.QueueCharTask(func() {
 		if c.chargeRoute.src != src {
 			return
@@ -375,7 +409,7 @@ func (c *char) queueBasicChargeRelease() {
 	c.QueueCharTask(c.absorbSeedsOfDeceit, chargeHitmark)
 }
 
-func (c *char) queuePhantasmPerformance(src int) {
+func (c *char) queuePhantasmPerformance(src int, earlyCancel bool) {
 	c.QueueCharTask(func() {
 		if c.chargeRoute.src != src {
 			return
@@ -405,8 +439,6 @@ func (c *char) queuePhantasmPerformance(src int) {
 	neferHit2.Mult = phantasm_nefer_2_att[c.TalentLvlSkill()]
 	neferHit2.FlatDmg = c.Stat(attributes.EM) * phantasm_nefer_2_em[c.TalentLvlSkill()]
 
-	c.c6Charge(&neferHit2)
-
 	shadeHit1 := info.AttackInfo{
 		ActorIndex:       c.Index(),
 		Abil:             "Phantasm Performance (Shade 1)",
@@ -418,8 +450,7 @@ func (c *char) queuePhantasmPerformance(src int) {
 		UseEM:            true,
 		HitlagFactor:     0.01,
 		IgnoreDefPercent: 1,
-		Mult:             phantasm_shade_1_em[c.TalentLvlSkill()],
-		FlatDmg:          c.Stat(attributes.EM) * c.c1ShadeScaleBonus(),
+		Mult:             phantasm_shade_1_em[c.TalentLvlSkill()] + c.c1ShadeScaleBonus(),
 	}
 
 	shadeHit2 := shadeHit1
@@ -431,12 +462,20 @@ func (c *char) queuePhantasmPerformance(src int) {
 	shadeHit3.HitlagHaltFrames = 0.08 * 60
 	shadeHit3.Mult = phantasm_shade_3_em[c.TalentLvlSkill()]
 
-	phantasmHits := []*info.AttackInfo{&neferHit1, &shadeHit1, &shadeHit2, &neferHit2, &shadeHit3}
+	var phantasmHits []*info.AttackInfo
+
+	if earlyCancel {
+		phantasmHits = []*info.AttackInfo{&neferHit1, &shadeHit1, &shadeHit2, &shadeHit3}
+	} else {
+		c.c6Charge(&neferHit2)
+		phantasmHits = []*info.AttackInfo{&neferHit1, &shadeHit1, &shadeHit2, &neferHit2, &shadeHit3}
+	}
 
 	for i, ai := range phantasmHits {
 		c.Core.Tasks.Add(func() {
 			ai.Mult *= c.phantasmVeilBonus()
 			ai.FlatDmg *= c.phantasmVeilBonus()
+
 			offset := info.Point{X: phantasmOffsets[i][0], Y: phantasmOffsets[i][1]}
 			c.Core.QueueAttack(*ai,
 				combat.NewCircleHitOnTarget(c.Core.Combat.Player(), offset, phantasmHitboxes[i]),

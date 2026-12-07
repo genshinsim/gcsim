@@ -37,7 +37,7 @@ func (h *Handler) verdantDewGen() {
 	h.partialDewCount += 1.0 + h.VerdantDewRateMod()
 	if h.partialDewCount >= maxPartialDew {
 		h.AddVerdantDew()
-		h.partialDewCount -= maxPartialDew
+		h.partialDewCount = 0
 	}
 }
 

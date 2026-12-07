@@ -79,6 +79,7 @@ abilities:
 
   - name: charge
     params:
+      early_cancel: Cancels 2nd hit of Nefer's phantasm charge attack when value is not 0.
       hold: 0 for Tap (default), value between 1 and 150 for Hold. Used for duration of slither state.
     hitbox:
       - name: CA

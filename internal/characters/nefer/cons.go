@@ -125,8 +125,7 @@ func (c *char) c6Charge(ai *info.AttackInfo) {
 		UseEM:            true,
 		IgnoreDefPercent: 1,
 		HitlagFactor:     0.01,
-		Mult:             c6PhantasmEndEM,
-		FlatDmg:          c.Stat(attributes.EM) * c.c1ShadeScaleBonus(),
+		Mult:             c6PhantasmEndEM + c.c1ShadeScaleBonus(),
 	}
 
 	hook := func() {
@@ -142,6 +141,5 @@ func (c *char) c6Charge(ai *info.AttackInfo) {
 	ai.Durability = 0
 	ai.UseEM = true
 	ai.IgnoreDefPercent = 1
-	ai.Mult = c6PhantasmHit2EM
-	ai.FlatDmg = c.Stat(attributes.EM) * c.c1ShadeScaleBonus()
+	ai.Mult = c6PhantasmHit2EM + c.c1ShadeScaleBonus()
 }
