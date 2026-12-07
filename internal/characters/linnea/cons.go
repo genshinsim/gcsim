@@ -117,7 +117,8 @@ func (c *char) c1OnSkill() {
 		c.c1Stacks = 0
 	}
 	c.AddStatus(c1Key, 10*60, true)
-	c.c1Stacks = min(c.c1Stacks+6, 18)
+	stacks := c.c6C1Stacks()
+	c.c1Stacks = min(c.c1Stacks+stacks, 18)
 }
 
 func (c *char) c2Init() {
