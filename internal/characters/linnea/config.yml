@@ -17,10 +17,10 @@ talents:
   - skillHeavy: skill(Lumi Heavy Overdrive Hammer DMG)
   - skillMillion: skill(Lumi Million Ton Crush DMG)
 
-  - burstInitialFlat: burst(Initial Healing Amount)
-  - burstInitialDef: burst(Initial Healing Amount|1)
-  - burstTickFlat: burst(Continuous Healing)
-  - burstTickDef: burst(Continuous Healing|1)
+  - burstInitialDef: burst(Initial Healing Amount)
+  - burstInitialFlat: burst(Initial Healing Amount|1)
+  - burstTickDef: burst(Continuous Healing)
+  - burstTickFlat: burst(Continuous Healing|1)
 
 docs:
   frames:

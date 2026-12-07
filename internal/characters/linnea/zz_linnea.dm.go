@@ -231,7 +231,7 @@ var (
 		9.5,
 	}
 	// burst: MemoSurvivalGuideInExtremeConditions - Initial Healing Amount: {1} DEF+{0}
-	burstInitialFlat = []float64{
+	burstInitialDef = []float64{
 		1.6,
 		1.72,
 		1.84,
@@ -249,7 +249,7 @@ var (
 		3.8,
 	}
 	// burst: MemoSurvivalGuideInExtremeConditions - Initial Healing Amount: {1} DEF+{0}
-	burstInitialDef = []float64{
+	burstInitialFlat = []float64{
 		770.3755,
 		847.42377,
 		930.8927,
@@ -267,7 +267,7 @@ var (
 		2433.3337,
 	}
 	// burst: MemoSurvivalGuideInExtremeConditions - Continuous Healing: {3} DEF+{2}
-	burstTickFlat = []float64{
+	burstTickDef = []float64{
 		0.32,
 		0.344,
 		0.368,
@@ -285,7 +285,7 @@ var (
 		0.76,
 	}
 	// burst: MemoSurvivalGuideInExtremeConditions - Continuous Healing: {3} DEF+{2}
-	burstTickDef = []float64{
+	burstTickFlat = []float64{
 		154.0751,
 		169.48476,
 		186.17854,
