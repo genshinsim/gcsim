@@ -6,10 +6,17 @@ import (
 
 func (c *char) Walk(p map[string]int) (action.Info, error) {
 	if c.StatusIsActive(dreamDrifterStateKey) {
-		c.cloudTravel = p["travel"]
-		c.cloudTravel = max(c.cloudTravel, 0)
-		c.cloudTravel = min(c.cloudTravel, 120)
-		c.cloudSkipTicks = p["skip_ticks"]
+		travel, ok := p["travel"]
+		if ok {
+			c.cloudTravel = travel
+			c.cloudTravel = max(c.cloudTravel, 0)
+			c.cloudTravel = min(c.cloudTravel, 120)
+		}
+
+		skipTicks, ok := p["travel"]
+		if ok {
+			c.cloudSkipTicks = skipTicks
+		}
 	}
 	return c.Character.Walk(p)
 }
