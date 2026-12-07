@@ -235,7 +235,12 @@ func (c *char) c2ShredTaskUpdate(src int) {
 
 	ae := combat.NewCircleHitOnTarget(c.Core.Combat.Player().Pos(), nil, 20)
 
-	for _, e := range c.Core.Combat.EnemiesWithinArea(ae, nil) {
+	for _, t := range c.Core.Combat.EnemiesWithinArea(ae, nil) {
+		e, ok := t.(*enemy.Enemy)
+		if !ok {
+			continue
+		}
+
 		e.AddResistMod(info.ResistMod{
 			Base:  modifier.NewBaseWithHitlag("mizuki-c2-pyro", 1*60),
 			Ele:   attributes.Pyro,
