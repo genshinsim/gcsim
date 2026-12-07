@@ -8052,6 +8052,92 @@
       "radius": 1.5
     }
   ],
+  "linnea": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "aim",
+      "name": "Aim",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "aim",
+      "name": "Aim-Head",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "aim",
+      "name": "FullAim",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "aim",
+      "name": "FullAim-Head",
+      "shape": "Box",
+      "center": "PrimaryTarget",
+      "offset_y": -0.5,
+      "box_x": 0.1,
+      "box_y": 1
+    },
+    {
+      "ability": "skill",
+      "name": "Lumi Pound-Pound Pummeler",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 3
+    },
+    {
+      "ability": "skill",
+      "name": "Lumi Heavy Overdrive Hammer",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 4
+    },
+    {
+      "ability": "skill",
+      "name": "Lumi Million Ton Crush",
+      "shape": "Circle",
+      "center": "PrimaryTarget",
+      "radius": 5
+    }
+  ],
   "lisa": [
     {
       "ability": "attack",
