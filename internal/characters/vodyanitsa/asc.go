@@ -38,9 +38,6 @@ func (c *char) a1Init() {
 			c.a1ApplyShred()
 			return
 		}
-		if g.GadgetTyp() == info.GadgetTypStellarVortex {
-			c.a1LastSswVortex = g
-		}
 	}, a1Key)
 
 	c.Core.Events.Subscribe(event.OnStellarVortexDetonate, func(args ...any) {
@@ -60,6 +57,9 @@ func (c *char) recentWandering() bool {
 	}
 
 	for _, g := range c.Core.Combat.Gadgets() {
+		if g == nil {
+			continue
+		}
 		if g.GadgetTyp() == info.GadgetTypWanderingVortex {
 			return true
 		}
@@ -99,7 +99,7 @@ func (c *char) a1OnSkill(src int) {
 
 		// we assume the last ssw vortex is this one, since there should only be
 		// 1 on the field at a time
-		c.a1LastSswVortex.SetGadgetTyp(info.GadgetTypWanderingVortex)
+		g.SetGadgetTyp(info.GadgetTypWanderingVortex)
 		c.a1ApplyShred()
 	}
 

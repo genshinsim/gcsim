@@ -30,4 +30,5 @@ type Gadget interface {
 	Target
 	Src() int
 	GadgetTyp() GadgetTyp
+	SetGadgetTyp(GadgetTyp)
 }
