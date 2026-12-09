@@ -16,8 +16,6 @@ const (
 	lcIcdKey           = "lunarcharged-cloud-icd"
 )
 
-var lcContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
-
 func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	if a.Info.Durability < info.ZeroDur {
 		return false
@@ -65,18 +63,6 @@ func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	// the LC cloud lasts 5.5s, or lifetime is extended to last another 5.5s
 	r.core.Status.Add(LcKey, 5.5*60)
 	return true
-}
-
-type lcContribution = struct {
-	dmg          float64
-	isCrit       bool
-	charInd      int
-	cr           float64
-	cd           float64
-	em           float64
-	react        float64
-	elev         float64
-	baseDmgBonus float64
 }
 
 func (r *Reactable) DoLCAttack() {

@@ -10,8 +10,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-var sswContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
-
 const (
 	StellarSwirlKey    = "stellar-swirl"
 	sswStackKey        = StellarSwirlKey + "-stacks"
@@ -20,13 +18,6 @@ const (
 	sswOwnerKey        = "stellar-swirl-owner"
 	RadianceSwirlKey   = "radiance-stellar-swirl"
 )
-
-type sswContribution = struct {
-	dmg     float64
-	isCrit  bool
-	charInd int
-	ae      info.AttackEvent
-}
 
 func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
 	for _, c := range r.core.Player.Chars() {

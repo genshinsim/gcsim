@@ -118,13 +118,6 @@ func (r *Reactable) extendNearbyLunarCrystallizeConstructDur() {
 	}
 }
 
-type lcrContribution = struct {
-	dmg     float64
-	isCrit  bool
-	charInd int
-	ae      info.AttackEvent
-}
-
 func (r *Reactable) DoLCrAttack(owner int) {
 	DoLCrAttackWithContrib(r.lcrContributors(), r.self, r.core, owner)
 	// clear contributors after obtaining the contributor map
@@ -143,8 +136,9 @@ func DoLCrAttackWithContrib(contribMap [info.MaxChars]bool, target info.Target, 
 	}
 }
 
-func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner int, snapDelay int) {
+func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner, snapDelay int) {
 	ai := info.AttackInfo{
+		ActorIndex:       owner,
 		DamageSrc:        target.Key(),
 		Mult:             1, // mult is used for any additional multiplier
 		Abil:             string(info.ReactionTypeLunarCrystallize),
