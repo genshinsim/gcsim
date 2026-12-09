@@ -41,29 +41,29 @@ func (p *StellarVortex) explode() {
 	owner := p.r.sswOwner()
 	contribMap := p.r.sswContributors()
 	p.r.removeSSwContributors()
+	stacks := p.r.sswStacks()
+
 	ai := info.AttackInfo{
 		ActorIndex:       owner,
 		DamageSrc:        p.Key(),
+		Mult:             sswStackMult[stacks],
 		Abil:             "Stellar Swirl Detonation",
 		AttackTag:        attacks.AttackTagReactionStellarSwirl,
-		ICDTag:           attacks.ICDTagNone,      // TODO: use stellar swirl ICD tag
-		ICDGroup:         attacks.ICDGroupDefault, // TODO: use stellar swirl ICD group
+		ICDTag:           attacks.ICDTagNone,
+		ICDGroup:         attacks.ICDGroupDefault,
 		StrikeType:       attacks.StrikeTypeDefault,
 		Element:          attributes.Cryo,
 		Durability:       25,
 		IgnoreDefPercent: 1,
 	}
 
-	stacks := p.r.sswStacks()
 	ap := combat.NewCircleHitOnTarget(p, nil, sswStackRadius[stacks])
 
 	for _, e := range p.r.core.Combat.Enemies() {
 		if willHit, _ := e.AttackWillLand(ap); !willHit {
 			continue
 		}
-		ai, snap := p.r.calcStellarSwirlDmg(e, ai, ap, contribMap, sswStackMult[stacks])
-		ai.ActorIndex = owner
-		p.r.core.QueueAttackWithSnap(ai, snap, combat.NewSingleTargetHit(e.Key()), 0)
+		p.r.core.QueueSpecialReactionAttack(contribMap, e, ai, 0, 0)
 	}
 
 	p.r.core.Flags.Custom[sswStackKey] = 0
