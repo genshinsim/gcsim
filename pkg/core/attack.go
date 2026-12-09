@@ -131,12 +131,12 @@ func (c *Core) QueueSpecialReactionAttack(contribMap [info.MaxChars]bool,
 			}
 			snaps[charInd] = char.Snapshot(&ai)
 		}
-		c.applySpecialReactionAttackWithSnap(contribMap, target, &ai, snaps, callbacks...)
+		c.QueueSpecialReactionAttackWithSnap(contribMap, target, ai, snaps, dmgDelay, callbacks...)
 	}
 	switch {
-	case dmgDelay < 0:
-		panic("dmgDelay cannot be less than 0")
-	case dmgDelay == 0:
+	case snapshotDelay < 0:
+		panic("snapshotDelay cannot be less than 0")
+	case snapshotDelay == 0:
 		applySnapshot()
 	default:
 		c.Tasks.Add(applySnapshot, snapshotDelay)
@@ -247,7 +247,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(contribMap [info.MaxChars]bool
 	if contributions[0].isCrit {
 		snap.Stats[attributes.CR] = 1.0
 	}
-	// LCr is owned by the character that last triggered Lunar Crystallize for this instance of Lunar Crystallize
+
 	c.QueueAttackWithSnap(
 		*ai,
 		snap,
