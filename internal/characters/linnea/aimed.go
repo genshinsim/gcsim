@@ -60,6 +60,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		Mult:                 fullaim[c.TalentLvlAttack()],
 		HitWeakPoint:         weakspot == 1,
 		HitlagHaltFrames:     .12 * 60,
+		HitlagFactor:         0.01,
 		HitlagOnHeadshotOnly: true,
 		IsDeployable:         true,
 	}
