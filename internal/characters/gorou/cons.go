@@ -127,7 +127,7 @@ func (c *char) c6Init() {
 		return
 	}
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return

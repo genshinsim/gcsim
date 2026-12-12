@@ -305,7 +305,7 @@ func (c *char) c6Init() {
 		}
 	}, c6Key)
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 
 		if atk.Info.AttackTag != attacks.AttackTagReactionStellarSwirl {

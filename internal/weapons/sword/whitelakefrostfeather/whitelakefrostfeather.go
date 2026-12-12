@@ -140,7 +140,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	c.Events.Subscribe(event.OnEnemyDamage, onStellarDamage, "whitelake-frostfeather-on-stellar-damage-"+char.Base.Key.String())
 	c.Events.Subscribe(event.OnStellarConduct, onStellarReaction, "whitelake-frostfeather-on-stellar-reaction-"+char.Base.Key.String())
 	c.Events.Subscribe(event.OnStellarSwirl, onStellarReaction, "whitelake-frostfeather-on-stellar-reaction-"+char.Base.Key.String())
-	c.Events.Subscribe(event.OnSpecialReactionAttack, onStellarReactionDmg, "whitelake-frostfeather-on-stellar-reaction-dmg-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnSpecialReactionContrib, onStellarReactionDmg, "whitelake-frostfeather-on-stellar-reaction-dmg-"+char.Base.Key.String())
 
 	return w, nil
 }

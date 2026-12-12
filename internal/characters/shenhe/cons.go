@@ -34,7 +34,7 @@ func (c *char) c2Init() {
 	c.c2buff = make([]float64, attributes.EndStatType)
 	c.c2buff[attributes.CD] = 0.15
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return

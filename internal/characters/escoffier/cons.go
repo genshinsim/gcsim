@@ -48,7 +48,7 @@ func (c *char) c1Init() {
 	c.c1Buff = make([]float64, attributes.EndStatType)
 	c.c1Buff[attributes.CD] = 0.60
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return
