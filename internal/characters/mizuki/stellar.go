@@ -75,6 +75,11 @@ func (c *char) revelationInit() {
 		if c.StatusIsActive(dreamDrifterBuffICDKey) {
 			return
 		}
+
+		if c.StatusIsActive(dreamDrifterBuffKey) {
+			return
+		}
+
 		c.AddStatus(dreamDrifterBuffICDKey, 2.5*60, true)
 		c.QueueCharTask(func() {
 			c.AddStatus(dreamDrifterBuffKey, -1, false)
