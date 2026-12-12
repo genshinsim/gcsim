@@ -1,0 +1,108 @@
+use: pipeline
+kind: character
+name: linnea
+
+talents:
+  - attack:
+    - attack(1-Hit DMG)
+    - attack(2-Hit DMG)
+    - attack(3-Hit DMG)
+  - aim: attack(Aimed Shot)
+  - fullaim: attack(Fully-Charged Aimed Shot)
+  - collision: attack(Plunge DMG)
+  - lowPlunge: attack(Low/High Plunge DMG)
+  - highPlunge: attack(Low/High Plunge DMG|1)
+
+  - skillPound: skill(Lumi Pound-Pound Pummeler DMG)
+  - skillHeavy: skill(Lumi Heavy Overdrive Hammer DMG)
+  - skillMillion: skill(Lumi Million Ton Crush DMG)
+
+  - burstInitialDef: burst(Initial Healing Amount)
+  - burstInitialFlat: burst(Initial Healing Amount|1)
+  - burstTickDef: burst(Continuous Healing)
+  - burstTickFlat: burst(Continuous Healing|1)
+
+docs:
+  frames:
+    - count: https://docs.google.com/spreadsheets/d/1JBfw7ObsV8QXKiOEsrkeTcc36yChs9azBST5514U5uI/
+      count_credit: caramielle.
+      video: https://youtu.be/EczNMc6Q3R4
+      video_credit: caramielle.
+    - count: https://docs.google.com/spreadsheets/d/1JBfw7ObsV8QXKiOEsrkeTcc36yChs9azBST5514U5uI/
+      count_credit: caramielle.
+      video: https://youtu.be/CdDFKsKmRz0
+      video_credit: caramielle.
+
+abilities:
+  - name: attack
+    params:
+      travel: Projectile travel time. Default 10 frames.
+    hitbox:
+      - name: N1
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+
+      - name: N2
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+
+      - name: N3
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+
+  - name: aim
+    params:
+      hold: 0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default).
+      travel: Projectile travel time. Default 10 frames.
+      weakspot: Hit weakspot with aimed shot. Default 0 (false), 1 for true.
+    hitbox:
+      - name: Aim
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+
+      - name: Aim-Head
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+        hitlag: {time: 0.12, scale: 0.01, deployable: true}
+
+      - name: FullAim
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+
+      - name: FullAim-Head
+        shape: Box
+        center: PrimaryTarget
+        offset: [0, -0.5]
+        box: [0.1, 1]
+        hitlag: {time: 0.12, scale: 0.01, deployable: true}
+
+  - name: skill
+    hitbox:
+      - name: Lumi Pound-Pound Pummeler
+        shape: Circle
+        center: PrimaryTarget
+        radius: 3
+
+      - name: Lumi Heavy Overdrive Hammer
+        shape: Circle
+        center: PrimaryTarget
+        radius: 4
+
+      - name: Lumi Million Ton Crush
+        shape: Circle
+        center: PrimaryTarget
+        radius: 5
+
+  - name: burst
