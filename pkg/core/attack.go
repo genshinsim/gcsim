@@ -195,7 +195,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(contribMap [info.MaxChars]bool
 		}
 
 		// Emit event so PreDamageMods can be applied to the individual contributions
-		c.Events.Emit(event.OnSpecialReactionAttack, target, &ae)
+		c.Events.Emit(event.OnSpecialReactionContrib, target, &ae)
 
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]

@@ -358,7 +358,7 @@ func (c *char) c6() {
 	c.c6Buff[attributes.CR] = c6StellarCR
 	c.c6Buff[attributes.CD] = c6StellarCD
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		ae, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return

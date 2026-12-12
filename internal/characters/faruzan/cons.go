@@ -81,7 +81,7 @@ func (c *char) c6Init() {
 		c.pressurizedCollapse(enemy.Pos())
 	}, "faruzan-c6-hook")
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return

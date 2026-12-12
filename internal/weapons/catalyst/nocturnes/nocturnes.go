@@ -66,7 +66,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		nocturneBuff(char, energy, hpBuff, critBuff)
 	}
 
-	onSpecialReactionAttackF := func(args ...any) {
+	onSpecialReactionContribF := func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		if atk.Info.ActorIndex != char.Index() {
 			return
@@ -84,7 +84,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	}
 
 	key := fmt.Sprintf("%v-%v", buffName, char.Base.Key.String())
-	c.Events.Subscribe(event.OnSpecialReactionAttack, onSpecialReactionAttackF, key)
+	c.Events.Subscribe(event.OnSpecialReactionContrib, onSpecialReactionContribF, key)
 	c.Events.Subscribe(event.OnEnemyDamage, onDmgF, key)
 	c.Events.Subscribe(event.OnLunarCharged, onReactF, key)
 	c.Events.Subscribe(event.OnLunarBloom, onReactF, key)

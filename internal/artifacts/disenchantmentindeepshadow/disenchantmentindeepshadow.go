@@ -77,7 +77,7 @@ func NewSet(core *core.Core, char *character.CharWrapper, count int, param map[s
 		},
 	})
 
-	core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		r, ok := args[0].(*enemy.Enemy)
 		if !ok {
 			return

@@ -34,7 +34,7 @@ func (c *char) a1Init() {
 	if c.Core.Player.GetMoonsignLevel() >= 2 {
 		c.a1BuffGleam[attributes.EM] = a1EM + c.c6EM()
 	}
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		if atk.Info.AttackTag != attacks.AttackTagReactionLunarCrystallize {
 			return
