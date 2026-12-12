@@ -232,6 +232,23 @@ func (c *CharWrapper) extendMod(key string, ext int) bool {
 	return true
 }
 
+// If the status doesn't exist, adds it with the specified duration and hitlag.
+// If the status exists and has lower duration, extends it to match the new duration.
+// Otherwise does nothing
+func (c *CharWrapper) RefreshOrAddStatus(key string, dur int, hitlag bool) {
+	active := c.StatusIsActive(key)
+	if !active {
+		c.AddStatus(key, dur, hitlag)
+		return
+	}
+
+	existingDur := c.StatusDuration(key)
+	if 0 < existingDur && existingDur < dur {
+		c.ExtendStatus(key, dur-existingDur)
+		return
+	}
+}
+
 func (c *CharWrapper) ExtendStatus(key string, ext int) bool { return c.extendMod(key, ext) }
 
 // Amount.

@@ -23,7 +23,7 @@ const (
 func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
 	bonusDur := int(r.core.Flags.Custom[RadianceSwirlBonusDurKey])
 	for _, c := range r.core.Player.Chars() {
-		c.AddStatus(RadianceSwirlKey, 8*60+bonusDur, false)
+		c.RefreshOrAddStatus(RadianceSwirlKey, 8*60+bonusDur, false)
 	}
 
 	// stellar swirl triggers an aoe attack
