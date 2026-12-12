@@ -125,17 +125,22 @@ func (c *Core) QueueSpecialReactionAttack(contribMap [info.MaxChars]bool,
 ) {
 	applySnapshot := func() {
 		snaps := [info.MaxChars]info.Snapshot{}
+		aiSnap := ai
 		for charInd, char := range c.Player.Chars() {
 			if !contribMap[charInd] {
 				continue
 			}
-			snaps[charInd] = char.Snapshot(&ai)
+			aiSnap.ActorIndex = charInd
+			snaps[charInd] = char.Snapshot(&aiSnap)
 		}
-		c.QueueSpecialReactionAttackWithSnap(contribMap, target, ai, snaps, dmgDelay, callbacks...)
+		delay := dmgDelay - snapshotDelay
+		c.QueueSpecialReactionAttackWithSnap(contribMap, target, ai, snaps, delay, callbacks...)
 	}
 	switch {
 	case snapshotDelay < 0:
 		panic("snapshotDelay cannot be less than 0")
+	case snapshotDelay > dmgDelay:
+		panic("snapshotDelay cannot be greater than dmgDelay")
 	case snapshotDelay == 0:
 		applySnapshot()
 	default:
@@ -152,7 +157,6 @@ func (c *Core) QueueSpecialReactionAttackWithSnap(contribMap [info.MaxChars]bool
 	dmgDelay int,
 	callbacks ...info.AttackCBFunc,
 ) {
-	ai.DamageSrc = target.Key()
 	switch {
 	case dmgDelay < 0:
 		panic("dmgDelay cannot be less than 0")

@@ -89,6 +89,7 @@ func (r *Reactable) lcContributors() [info.MaxChars]bool {
 func (r *Reactable) doSingleLCAttack(contribMap [info.MaxChars]bool, consumeAura bool) {
 	ai := info.AttackInfo{
 		DamageSrc:        r.self.Key(),
+		ActorIndex:       r.lcAtkOwner,
 		Abil:             string(info.ReactionTypeLunarCharged),
 		Mult:             1,
 		AttackTag:        attacks.AttackTagReactionLunarCharge,
