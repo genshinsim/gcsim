@@ -230,7 +230,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(contribMap [info.MaxChars]bool
 
 	for i := range contributions {
 		contr := &contributions[i]
-		c.Combat.Log.NewEvent(fmt.Sprint(ai.AttackTag, " contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
+		c.Combat.Log.NewEvent(fmt.Sprint(ai.Abil, " contributor ", (i+1)), glog.LogElementEvent, contr.charInd).
 			Write("target", target.Key()).
 			Write("damage", &contr.dmg).
 			Write("crit", &contr.isCrit).
