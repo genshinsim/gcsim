@@ -13,7 +13,7 @@ func (c *char) Walk(p map[string]int) (action.Info, error) {
 			c.cloudTravel = min(c.cloudTravel, 120)
 		}
 
-		skipTicks, ok := p["travel"]
+		skipTicks, ok := p["skip_ticks"]
 		if ok {
 			c.cloudSkipTicks = skipTicks
 		}
