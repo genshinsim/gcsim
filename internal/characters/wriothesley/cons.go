@@ -94,7 +94,7 @@ func (c *char) makeC1N5CB(naCounter int) info.AttackCBFunc {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
-		if c.a1StellarEnabled() && c.skillBuffActive() {
+		if c.a1StellarEnabled() && c.skillBuffActiveNa() {
 			c.AddReactBonusMod(character.ReactBonusMod{
 				Base: modifier.NewBaseWithHitlag(c1Status+"-revelation-ca", 5*60),
 				Amount: func(ai info.AttackInfo) float64 {
@@ -197,7 +197,7 @@ func (c *char) c2(snap *info.Snapshot) {
 // Vaulting Fist will deal 150% of its original AoE Cryo DMG. The aforementioned DMG is considered
 // Stellar-Conduct DMG.
 // You must first unlock the Ascension Talent "There Shall Be a Reckoning for Sin."
-func (c *char) c2RevelationSSCMult() float64 {
+func (c *char) c2RevelationSSCMultNa() float64 {
 	// the math works out that all the SSC stuff just does +0.5x when buffed
 	if c.Base.Cons < 2 {
 		return 0
@@ -215,7 +215,36 @@ func (c *char) c2RevelationSSCMult() float64 {
 		return 0
 	}
 
-	if !c.skillBuffActive() {
+	if !c.skillBuffActiveNa() {
+		return 0
+	}
+
+	if !c.isStellarRadiance() {
+		return 0
+	}
+
+	return 0.5
+}
+
+// CA has the same requirements as NA, but without the 50% hp requirement.
+func (c *char) c2RevelationSSCMultCa() float64 {
+	if c.Base.Cons < 2 {
+		return 0
+	}
+
+	if !c.revelation {
+		return 0
+	}
+
+	if c.Base.Ascension < 4 {
+		return 0
+	}
+
+	if c.a4Stack < 5 {
+		return 0
+	}
+
+	if !c.StatusIsActive(skillKey) {
 		return 0
 	}
 
@@ -243,7 +272,7 @@ func (c *char) c2RevelationNAMult() float64 {
 		return 0
 	}
 
-	if !c.skillBuffActive() {
+	if !c.skillBuffActiveNa() {
 		return 0
 	}
 
@@ -267,7 +296,7 @@ func (c *char) c2RevelationCAMult() float64 {
 		return 0
 	}
 
-	if !c.skillBuffActive() {
+	if !c.StatusIsActive(skillKey) {
 		return 0
 	}
 
@@ -396,18 +425,15 @@ func (c *char) c6OnN5(ai *info.AttackInfo, snap *info.Snapshot, ap *info.AttackP
 	if c.Base.Cons < 6 {
 		return
 	}
-	if !c.revelation {
+	if !c.skillBuffActiveNa() {
 		return
 	}
-	if !c.skillBuffActive() {
-		return
-	}
-	if !c.a1StellarEnabled() {
+	if ai.AttackTag != attacks.AttackTagDirectStellarConduct {
 		return
 	}
 
 	ai.Abil = "Normal 5 (Enhanced) (C6)" + stellarConductText
-	ai.Mult *= 0.6
+	ai.Mult *= 0.2
 	ai.IsDeployable = true
 	c.Core.QueueAttackWithSnap(*ai, *snap, *ap, 0, c.particleCB)
 }
@@ -416,18 +442,9 @@ func (c *char) c6OnStellarCA(ai *info.AttackInfo, snap *info.Snapshot, ap *info.
 	if c.Base.Cons < 6 {
 		return
 	}
-	if !c.revelation {
-		return
-	}
-	if !c.skillBuffActive() {
-		return
-	}
-	if !c.a1StellarEnabled() {
-		return
-	}
 
 	ai.Abil = "Luster: Vaulting Fist (C6)" + stellarConductText
-	ai.Mult *= 0.6
+	ai.Mult *= 0.2
 	ai.IsDeployable = true
 	c.Core.QueueAttackWithSnap(*ai, *snap, *ap, 0)
 }
