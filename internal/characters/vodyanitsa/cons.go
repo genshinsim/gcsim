@@ -60,7 +60,7 @@ func (c *char) c2Init() {
 
 	c.c2Buff = make([]float64, attributes.EndStatType)
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
 		if !ok {
 			return
@@ -184,7 +184,7 @@ func (c *char) c6Init() {
 		}
 	}, c6Key)
 
-	c.Core.Events.Subscribe(event.OnSpecialReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 
 		if !c.StatusIsActive(skillKey) {
