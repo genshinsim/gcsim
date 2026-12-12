@@ -41,9 +41,10 @@ func (g *Gadget) Kill() {
 	g.core.Combat.RemoveGadget(g.Key())
 }
 
-func (g *Gadget) Type() info.TargettableType { return info.TargettableGadget }
-func (g *Gadget) Src() int                   { return g.src }
-func (g *Gadget) GadgetTyp() info.GadgetTyp  { return g.gadgetTyp }
+func (g *Gadget) Type() info.TargettableType      { return info.TargettableGadget }
+func (g *Gadget) Src() int                        { return g.src }
+func (g *Gadget) GadgetTyp() info.GadgetTyp       { return g.gadgetTyp }
+func (g *Gadget) SetGadgetTyp(typ info.GadgetTyp) { g.gadgetTyp = typ }
 
 func (g *Gadget) Tick() {
 	if g.OnThinkInterval != nil && g.ThinkInterval > 0 {
