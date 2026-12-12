@@ -1546,6 +1546,18 @@
       "desc": "0 for Tap (default), value between 1 and 241 for Hold. The number is added to the minimum holding frames for Tap to turn into Hold (41), subtracted by 1 to account for requiring a 1 to activate."
     }
   ],
+  "nefer": [
+    {
+      "ability": "charge",
+      "param": "early_cancel",
+      "desc": "Cancels 2nd hit of Nefer's phantasm charge attack when value is not 0."
+    },
+    {
+      "ability": "charge",
+      "param": "hold",
+      "desc": "0 for Tap (default), value between 1 and 150 for Hold. Used for duration of slither state."
+    }
+  ],
   "neuvillette": [
     {
       "ability": "charge",
