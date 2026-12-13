@@ -280,6 +280,10 @@ func (c *char) c2RevelationNAMult() float64 {
 		return 0
 	}
 
+	if c.a4Stack < 5 {
+		return 0
+	}
+
 	return 0.25
 }
 
@@ -301,6 +305,10 @@ func (c *char) c2RevelationCAMult() float64 {
 	}
 
 	if c.isStellarRadiance() {
+		return 0
+	}
+
+	if c.a4Stack < 5 {
 		return 0
 	}
 
@@ -409,7 +417,7 @@ func (c *char) c4Init() {
 // The Repelling Fist enhanced by Chilling Penalty, as well as Luster: Vaulting Fist, gain a 10%
 // CRIT Rate and 80% CRIT DMG boost. In addition, the fifth attack of Repelling Fists enhanced by
 // Chilling Penalty, as well as Luster: Vaulting Fist, will each generate an additional icicle that
-// deals Cryo DMG at 60% of its original DMG. This DMG will be considered Stellar-Conduct DMG.
+// deals Cryo DMG at 20% of its original DMG. This DMG will be considered Stellar-Conduct DMG.
 func (c *char) addC6Buff(snap *info.Snapshot) {
 	if c.Base.Cons < 6 {
 		return
