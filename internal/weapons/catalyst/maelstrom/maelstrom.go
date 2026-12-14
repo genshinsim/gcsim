@@ -17,14 +17,53 @@ const (
 )
 
 type Weapon struct {
-	Index int
+	Index  int
+	core   *core.Core
+	char   *character.CharWrapper
+	refine int
+	stacks int
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
-func (w *Weapon) Init() error      { return nil }
+func (w *Weapon) Init() error {
+	mAtkp := make([]float64, attributes.EndStatType)
+	atkPScaling := (0.003 + float64(w.refine)*0.001) / 1000
+	maxAtkpPerStack := 0.06 + float64(w.refine)*0.02
+
+	// TODO: how does multiple wielders work>
+	for _, ch := range w.core.Player.Chars() {
+		ch.AddStatMod(character.StatMod{
+			Base:         modifier.NewBase("maelstrom-atkp-bonus", -1),
+			AffectedStat: attributes.ATKP,
+			Amount: func() []float64 {
+				if w.core.Player.Active() != ch.Index() {
+					return nil
+				}
+
+				if !w.char.StatusIsActive(buffKey) {
+					return nil
+				}
+
+				scalingHp := max(w.char.MaxHP()-40000, 0)
+
+				atkp := min(atkPScaling*scalingHp, maxAtkpPerStack) * float64(w.stacks)
+				if w.char.StatusIsActive(bonusKey) {
+					atkp *= bonus
+				}
+				mAtkp[attributes.ATKP] = atkp
+				return mAtkp
+			},
+		})
+	}
+	return nil
+}
 
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
-	w := &Weapon{}
+	w := &Weapon{
+		core:   c,
+		char:   char,
+		refine: p.Refine,
+	}
 	r := p.Refine
 
 	mheal := make([]float64, attributes.EndStatType)
@@ -33,10 +72,6 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	mHpp := make([]float64, attributes.EndStatType)
 	mHppBuff := 0.03 + float64(r)*0.01
 
-	mAtkp := make([]float64, attributes.EndStatType)
-	atkPScaling := (0.003 + float64(r)*0.001) / 1000
-	maxAtkpPerStack := 0.06 + float64(r)*0.02
-
 	char.AddStatMod(character.StatMod{
 		Base: modifier.NewBase("maelstrom-heal-bonus", -1),
 		Amount: func() []float64 {
@@ -44,31 +79,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		},
 	})
 
-	stacks := 0
-
-	for _, ch := range c.Player.Chars() {
-		ch.AddStatMod(character.StatMod{
-			Base: modifier.NewBase("maelstrom-atkp-bonus", -1),
-			Amount: func() []float64 {
-				if c.Player.Active() != ch.Index() {
-					return nil
-				}
-
-				if !char.StatusIsActive(buffKey) {
-					return nil
-				}
-
-				scalingHp := max(char.MaxHP()-40000, 0)
-
-				atkp := min(atkPScaling*scalingHp, maxAtkpPerStack) * float64(stacks)
-				if char.StatusIsActive(bonusKey) {
-					atkp *= bonus
-				}
-				mAtkp[attributes.ATKP] = atkp
-				return mAtkp
-			},
-		})
-	}
+	w.stacks = 0
 
 	c.Events.Subscribe(event.OnHeal, func(args ...any) {
 		src := args[0].(*info.HealInfo)
@@ -78,11 +89,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		if !char.StatModIsActive(buffKey) {
-			stacks = 0
+			w.stacks = 0
 		}
 
-		if stacks < 3 {
-			stacks++
+		if w.stacks < 3 {
+			w.stacks++
 		}
 
 		char.AddStatMod(character.StatMod{
@@ -90,9 +101,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			AffectedStat: attributes.HPP,
 			Amount: func() []float64 {
 				if char.StatusIsActive(bonusKey) {
-					mHpp[attributes.HPP] = mHppBuff * bonus
+					mHpp[attributes.HPP] = mHppBuff * bonus * float64(w.stacks)
 				} else {
-					mHpp[attributes.HPP] = mHppBuff
+					mHpp[attributes.HPP] = mHppBuff * float64(w.stacks)
 				}
 				return mHpp
 			},
