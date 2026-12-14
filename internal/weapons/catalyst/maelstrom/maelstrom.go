@@ -54,7 +54,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 					return nil
 				}
 
-				if !ch.StatusIsActive(buffKey) {
+				if !char.StatusIsActive(buffKey) {
 					return nil
 				}
 
