@@ -13,6 +13,7 @@ import (
 const (
 	erBufffKey  = "breezeborne-refrain-er"
 	buffKey     = "breezeborne-stellar"
+	statusKey   = "thus-lied-the-viper"
 	stackICDKey = "breezeborne-icd"
 )
 
@@ -31,7 +32,7 @@ func (w *Weapon) Init() error {
 		ch.AddReactBonusMod(character.ReactBonusMod{
 			Base: modifier.NewBase(buffKey, -1),
 			Amount: func(ai info.AttackInfo) float64 {
-				if !w.char.StatusIsActive(buffKey) {
+				if !w.char.StatusIsActive(statusKey) {
 					return 0
 				}
 				switch ai.AttackTag {
@@ -83,7 +84,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		if char.StatusIsActive(buffKey) {
+		if char.StatusIsActive(statusKey) {
 			return
 		}
 
@@ -99,7 +100,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		w.stackCounter = 0
-		char.AddStatus(buffKey, 12*60, true)
+		char.AddStatus(statusKey, 12*60, true)
 	}
 
 	c.Events.Subscribe(event.OnEnemyHit, onSkillOrBurstHit, "breezeborne-refrain-on-hit-"+char.Base.Key.String())
