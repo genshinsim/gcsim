@@ -53,7 +53,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) skillBuffActive() bool {
+func (c *char) skillBuffActiveNa() bool {
 	return c.StatusIsActive(skillKey) && c.CurrentHPRatio() > 0.5
 }
 

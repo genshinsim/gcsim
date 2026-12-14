@@ -76,7 +76,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			var particleCB info.AttackCBFunc
 			var chillingPenalty info.AttackCBFunc
 			var snap info.Snapshot
-			if c.skillBuffActive() {
+			if c.skillBuffActiveNa() {
 				skillIndex = 1
 				particleCB = c.particleCB
 				chillingPenalty = c.chillingPenalty
@@ -85,7 +85,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 				ai.Mult *= 1 + c.c2RevelationNAMult()
 			}
 
-			if c.skillBuffActive() && c.a1StellarEnabled() && (n == 2 || n == 4) {
+			if c.skillBuffActiveNa() && c.a1StellarEnabled() && (n == 2 || n == 4) {
 				ai.Abil += stellarConductText
 				ai.AttackTag = attacks.AttackTagDirectStellarConduct
 				ai.IgnoreDefPercent = 1
@@ -97,7 +97,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 					ai.Mult *= 0.8
 				}
 				// this won't overlap with the NA mult because the NA mult only get applied when the stellar field isn't enabled
-				ai.Mult *= 1 + c.c2RevelationSSCMult()
+				ai.Mult *= 1 + c.c2RevelationSSCMultNa()
 			}
 
 			ap := combat.NewBoxHitOnTarget(
@@ -109,7 +109,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 
 			snap = c.Snapshot(&ai)
 
-			if c.skillBuffActive() && c.a1StellarEnabled() {
+			if c.skillBuffActiveNa() && c.a1StellarEnabled() {
 				c.addC6Buff(&snap)
 			}
 

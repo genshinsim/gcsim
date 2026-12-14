@@ -85,7 +85,7 @@ func (c *char) a1StellarCA() action.Info {
 		PoiseDMG:         110,
 		Element:          attributes.Cryo,
 		IgnoreDefPercent: 1,
-		Mult:             charge[c.TalentLvlAttack()] * (1 + c.c2RevelationSSCMult()),
+		Mult:             charge[c.TalentLvlAttack()] * (1 + c.c2RevelationSSCMultCa()),
 		HitlagFactor:     0.01,
 		HitlagHaltFrames: 0.12 * 60,
 	}
