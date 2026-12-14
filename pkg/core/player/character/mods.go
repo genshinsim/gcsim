@@ -213,6 +213,7 @@ func (c *CharWrapper) getModDuration(key string) int {
 	}
 	return 0
 }
+
 func (c *CharWrapper) StatusDuration(key string) int { return c.getModDuration(key) }
 
 // Extend.
@@ -230,6 +231,28 @@ func (c *CharWrapper) extendMod(key string, ext int) bool {
 	mod := c.mods[m]
 	mod.Extend(mod.Key(), c.log, c.Index(), ext)
 	return true
+}
+
+// If the status doesn't exist, adds it with the specified duration and hitlag.
+// If the status exists and has lower duration, extends it to match the new duration.
+// Otherwise does nothing
+func (c *CharWrapper) RefreshOrAddStatus(key string, dur int, hitlag bool) {
+	m := modifier.Find(&c.mods, key)
+	if m == -1 {
+		c.AddStatus(key, dur, hitlag)
+		return
+	}
+
+	if c.mods[m].Expiry() == -1 {
+		// infinite duration, nothing to refresh
+		return
+	}
+
+	if c.mods[m].Expiry()-*c.f < dur {
+		mod := c.mods[m]
+		ext := dur - (c.mods[m].Expiry() - *c.f)
+		mod.Extend(mod.Key(), c.log, c.Index(), ext)
+	}
 }
 
 func (c *CharWrapper) ExtendStatus(key string, ext int) bool { return c.extendMod(key, ext) }
