@@ -179,6 +179,8 @@ var WeaponNameToKey = map[string]keys.Weapon{
 	"hmb":                             keys.HereticsMoltenBlade,
 	"huntersbow":                      keys.HuntersBow,
 	"hunterspath":                     keys.HuntersPath,
+	"hymnofthemaelstrom":              keys.HymnOfTheMaelstrom,
+	"maelstrom":                       keys.HymnOfTheMaelstrom,
 	"ibispiercer":                     keys.IbisPiercer,
 	"ibis":                            keys.IbisPiercer,
 	"ironpoint":                       keys.IronPoint,
