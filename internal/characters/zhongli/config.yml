@@ -52,7 +52,7 @@ abilities:
         shape: Box
         center: Player
         box: [1.5, 3.8]
-        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
 
       - name: N2
         shape: Circle
@@ -60,21 +60,21 @@ abilities:
         offset: [0, 0.8]
         fan_angle: 180
         radius: 2
-        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
 
       - name: N3
         shape: Box
         center: Player
         offset: [0, 0.5]
         box: [1, 1.5]
-        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
 
       - name: N4
         shape: Circle
         center: Player
         offset: [0, 1.8]
         radius: 1.7
-        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
 
       - name: N5
         shape: Box
@@ -87,7 +87,7 @@ abilities:
         center: Player
         offset: [0, 0.2]
         box: [1, 4]
-        hitlag: {time: 0.02, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.02, scale: 0.01, defense_halt: true }
 
   - name: charge
     note: Need to use attack right before charge.
@@ -96,12 +96,14 @@ abilities:
         shape: Circle
         center: PrimaryTarget
         radius: 0.8
-        hitlag: {time: 0.06, scale: 0.01, defense_halt: true, deployable: true}
+        hitlag:
+          { time: 0.06, scale: 0.01, defense_halt: true, deployable: true }
 
   - name: skill
     params:
       hold: 0 for Tap (default), 1 for Hold.
-      hold_nostele: If 1, no Stone Stele will be created (i.e. shield only) and Hold will be performed. Default 0.
+      hold_nostele: If 1, the Stone Stele will be destroyed in 1 frame and Hold will be performed. Default 0.
+      duration: Duration of the Stone Stele in frames, between 1 and 1860. Default 1860 (31 seconds). If hold_nostele is 1, this parameter is ignored.
     hitbox:
       - name: E-Stele
         note: Stele spawns at the same position.

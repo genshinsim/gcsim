@@ -2212,7 +2212,12 @@
     {
       "ability": "skill",
       "param": "hold_nostele",
-      "desc": "If 1, no Stone Stele will be created (i.e. shield only) and Hold will be performed. Default 0."
+      "desc": "If 1, the Stone Stele will be destroyed in 1 frame and Hold will be performed. Default 0."
+    },
+    {
+      "ability": "skill",
+      "param": "duration",
+      "desc": "Duration of the Stone Stele in frames, between 1 and 1860. Default 1860 (31 seconds). If hold_nostele is 1, this parameter is ignored."
     }
   ]
 }
