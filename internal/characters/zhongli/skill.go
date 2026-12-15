@@ -37,15 +37,30 @@ func init() {
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	h := p["hold"]
 	nostele := p["hold_nostele"] > 0
-	if h > 0 || nostele {
-		return c.skillHold(!nostele), nil
+	dur, ok := p["duration"]
+	if !ok {
+		dur = 1860 // 31 seconds
 	}
-	return c.skillPress(), nil
+	if nostele {
+		dur = 1
+	}
+	if dur < 1 {
+		dur = 1
+	}
+	if dur > 1860 {
+		dur = 1860
+	}
+
+	if h > 0 || nostele {
+		return c.skillHold(dur), nil
+	}
+
+	return c.skillPress(dur), nil
 }
 
-func (c *char) skillPress() action.Info {
+func (c *char) skillPress(dur int) action.Info {
 	c.Core.Tasks.Add(func() {
-		c.newStele(1860)
+		c.newStele(dur)
 	}, skillPressHimark)
 
 	c.SetCDWithDelay(action.ActionSkill, 240, 22)
@@ -58,7 +73,7 @@ func (c *char) skillPress() action.Info {
 	}
 }
 
-func (c *char) skillHold(createStele bool) action.Info {
+func (c *char) skillHold(dur int) action.Info {
 	// hold does dmg
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -76,9 +91,10 @@ func (c *char) skillHold(createStele bool) action.Info {
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 10), 0, skillHoldHitmark)
 
 	// create a stele if less than zhongli's max stele count and desired by player
-	if (c.steleCount < c.maxStele) && createStele {
+	// Steles that are broken immediately still count towards the geo construct limit and deal the initial aoe damage.
+	if c.steleCount < c.maxStele {
 		c.Core.Tasks.Add(func() {
-			c.newStele(1860) // 31 seconds
+			c.newStele(dur)
 		}, skillHoldHitmark)
 	}
 
