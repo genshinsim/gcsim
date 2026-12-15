@@ -44,12 +44,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if nostele {
 		dur = 1
 	}
-	if dur < 1 {
-		dur = 1
-	}
-	if dur > 1860 {
-		dur = 1860
-	}
+	dur = min(1860, max(1, dur))
 
 	if h > 0 || nostele {
 		return c.skillHold(dur), nil
