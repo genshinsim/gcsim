@@ -423,7 +423,7 @@ func (s *Simulation) stopCheck() bool {
 		}
 
 		// stop if frames threshold passed
-		if s.C.F == int(s.cfg.Settings.DamageModeDuration*60) {
+		if s.C.F >= int(s.cfg.Settings.DamageModeDuration*60) {
 			return true
 		}
 
