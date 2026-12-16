@@ -1,125 +1,119 @@
-import { model } from "@gcsim/types";
+import { Card } from "@gcsim/primitives";
+import type { model } from "@gcsim/types";
 import { ParentSize } from "@visx/responsive";
-import { memo, useMemo } from "react";
+import { memo, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  CardTitle,
-  FloatStatTooltipContent,
-  NoData,
-  OuterLabelPie,
-  useDataColors,
-  useRefreshWithTimer,
+	CardTitle,
+	FloatStatTooltipContent,
+	NoData,
+	OuterLabelPie,
+	useDataColors,
 } from "../../../common/gcsim";
 
 type Props = {
-  data: model.SimulationResult | null;
-  running: boolean;
-  names?: string[];
+	data: model.SimulationResult | null;
+	names?: string[];
 };
 
-export default ({ data, running, names }: Props) => {
-  const { t } = useTranslation();
-  const [dps, timer] = useRefreshWithTimer(
-    (d) => d?.statistics?.character_dps,
-    10000,
-    data,
-    running
-  );
+export default ({ data, names }: Props) => {
+	const { t } = useTranslation();
+	const deferred = useDeferredValue(data);
+	const dps = deferred?.statistics?.character_dps;
 
-  return (
-    <div className="flex flex-col col-span-2 h-72 min-h-full gap-0">
-      <CardTitle
-        title={t("result.dist", {
-          d: t("result.character_dps"),
-        })}
-        timer={timer}
-      />
-      <DPSPie names={names} dps={dps} />
-    </div>
-  );
+	return (
+		<Card className="flex flex-col col-span-2 h-72 min-h-full gap-0 p-5">
+			<CardTitle
+				title={t("result.dist", {
+					d: t("result.character_dps"),
+				})}
+			/>
+			<DPSPie names={names} dps={dps} />
+		</Card>
+	);
 };
 
 type PieProps = {
-  names?: string[];
-  dps?: model.DescriptiveStats[] | null;
+	names?: string[];
+	dps?: model.DescriptiveStats[] | null;
 };
 
 const DPSPie = memo(({ names, dps }: PieProps) => {
-  const { DataColors } = useDataColors();
-  const { i18n } = useTranslation();
-  const { data } = useData(dps, names);
+	const { DataColors } = useDataColors();
+	const { i18n, t } = useTranslation();
+	const { data } = useData(dps, names);
 
-  if (dps == null || names == null) {
-    return <NoData />;
-  }
+	if (dps == null || names == null) {
+		return <NoData />;
+	}
 
-  return (
-    <ParentSize>
-      {({ width, height }) => (
-        <OuterLabelPie
-          width={width}
-          height={height}
-          data={data}
-          pieValue={(d) => d.pct}
-          color={(d) => DataColors.character(d.index)}
-          labelColor={(d) => DataColors.characterLabel(d.index)}
-          labelText={(d) => d.name}
-          labelValue={(d) => {
-            return d.pct.toLocaleString(i18n.language, {
-              maximumFractionDigits: 0,
-              style: "percent",
-            });
-          }}
-          tooltipContent={(d) => (
-            <FloatStatTooltipContent
-              title={d.name + " DPS"}
-              data={d.value}
-              color={DataColors.characterLabel(d.index)}
-              percent={d.pct}
-            />
-          )}
-        />
-      )}
-    </ParentSize>
-  );
+	return (
+		<ParentSize>
+			{({ width, height }) => (
+				<OuterLabelPie
+					width={width}
+					height={height}
+					data={data}
+					pieValue={(d) => d.pct}
+					color={(d) => DataColors.character(d.index)}
+					labelColor={(d) => DataColors.characterLabel(d.index)}
+					labelText={(d) => d.name}
+					labelValue={(d) => {
+						return d.pct.toLocaleString(i18n.language, {
+							maximumFractionDigits: 0,
+							style: "percent",
+						});
+					}}
+					tooltipContent={(d) => (
+						<FloatStatTooltipContent
+							title={t("result.dps_title", { name: d.name })}
+							data={d.value}
+							color={DataColors.characterLabel(d.index)}
+							percent={d.pct}
+						/>
+					)}
+				/>
+			)}
+		</ParentSize>
+	);
 });
 
 type CharacterData = {
-  name: string;
-  index: number;
-  value: model.DescriptiveStats;
-  pct: number;
+	name: string;
+	index: number;
+	value: model.DescriptiveStats;
+	pct: number;
 };
 
 export function useData(
-  dps?: model.DescriptiveStats[] | null,
-  names?: string[]
+	dps?: model.DescriptiveStats[] | null,
+	names?: string[],
 ): { data: CharacterData[]; total: number } {
-  const total = useMemo(() => {
-    if (dps == null) {
-      return 0;
-    }
+	const total = useMemo(() => {
+		if (dps == null) {
+			return 0;
+		}
 
-    return dps.reduce((p, a) => p + (a.mean ?? 0), 0);
-  }, [dps]);
+		return dps.reduce((p, a) => p + (a.mean ?? 0), 0);
+	}, [dps]);
 
-  const data: CharacterData[] = useMemo(() => {
-    if (dps == null || names == null) {
-      return [];
-    }
+	const data: CharacterData[] = useMemo(() => {
+		if (dps == null || names == null) {
+			return [];
+		}
 
-    return dps.map((value, index) => {
-      return {
-        name: names[index],
-        index: index,
-        value: value,
-        pct: (value.mean ?? 0) / total,
-      };
-    });
-  }, [dps, names, total]);
+		return dps.map((value, index) => {
+			return {
+				name: names[index],
+				index: index,
+				value: value,
+				pct: (value.mean ?? 0) / total,
+			};
+		});
+	}, [dps, names, total]);
 
-  return {
-    data: data,
-    total: total,
-  };
+	return {
+		data: data,
+		total: total,
+	};
 }

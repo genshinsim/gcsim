@@ -47,6 +47,9 @@ const (
 	ICDTagFurinaChevalmarin
 	ICDTagFurinaUsher
 	ICDTagHyperbloomDamage
+	ICDTagIfaSedationMark
+	ICDTagIfaSkill
+	ICDTagJahodaCons
 	ICDTagKinichLoopShot
 	ICDTagKinichScalespikerCannon
 	ICDTagKleeFireDamage
@@ -62,8 +65,13 @@ const (
 	ICDTagNeuvilletteC6
 	ICDTagNilouTranquilityAura
 	ICDTagNormalAttack
+	ICDTagOdetteDanceDuo
 	ICDTagOroronElmentalBurst
 	ICDTagOverloadDamage
+	ICDTagQiqiElementalArt
+	ICDTagSandroneBeam
+	ICDTagSandroneExtraAttackLaser
+	ICDTagSandroneExtraAttackSweepingFire
 	ICDTagShatter
 	ICDTagSkirkCons
 	ICDTagSuperconductDamage
@@ -73,7 +81,9 @@ const (
 	ICDTagSwirlPyro
 	ICDTagTartagliaRiptideFlash
 	ICDTagTravelerBlazingThreshold
+	ICDTagTravelerCryoIcicle
 	ICDTagTravelerDewdrop
+	ICDTagTravelerEnhancedCA
 	ICDTagTravelerHoldDMG
 	ICDTagTravelerScorchingThreshold
 	ICDTagTravelerWakeOfEarth
@@ -88,5 +98,4 @@ const (
 	ICDTagYanfeiFire
 	ICDTagYelanBreakthrough
 	ICDTagYelanBurst
-	ICDTagLength
 )

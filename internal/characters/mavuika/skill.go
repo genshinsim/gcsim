@@ -196,7 +196,7 @@ func (c *char) skillHold() action.Info {
 		Abil:           "The Named Moment (Flamestrider)",
 		AttackTag:      attacks.AttackTagElementalArt,
 		ICDTag:         attacks.ICDTagNone,
-		AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+		AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 		ICDGroup:       attacks.ICDGroupDefault,
 		StrikeType:     attacks.StrikeTypeBlunt,
 		PoiseDMG:       75,
@@ -226,7 +226,7 @@ func (c *char) skillPress() action.Info {
 		Abil:           "The Named Moment",
 		AttackTag:      attacks.AttackTagElementalArt,
 		ICDTag:         attacks.ICDTagNone,
-		AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+		AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 		ICDGroup:       attacks.ICDGroupDefault,
 		StrikeType:     attacks.StrikeTypeDefault,
 		Element:        attributes.Pyro,
@@ -252,7 +252,7 @@ func (c *char) skillBikeRefresh() action.Info {
 		Abil:           "The Named Moment (Flamestrider)",
 		AttackTag:      attacks.AttackTagElementalArt,
 		ICDTag:         attacks.ICDTagNone,
-		AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+		AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 		ICDGroup:       attacks.ICDGroupDefault,
 		StrikeType:     attacks.StrikeTypeBlunt,
 		PoiseDMG:       75,
@@ -268,6 +268,7 @@ func (c *char) skillBikeRefresh() action.Info {
 	)
 	c.Core.QueueAttack(ai, ap, skillHitmark, skillHitmark, c.particleCB)
 	c.SetCDWithDelay(action.ActionSkill, 15*60, 18)
+	c.AddStatus(skillRecastCDKey, skillRecastCD, false)
 
 	return c.getSkillCastActionInfo(skillBikeRefreshFrames, action.ActionSwap)
 }
@@ -310,7 +311,7 @@ func (c *char) skillRingTask(src int) {
 			Abil:           "Rings of Searing Radiance",
 			AttackTag:      attacks.AttackTagElementalArt,
 			ICDTag:         attacks.ICDTagNone,
-			AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+			AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 			ICDGroup:       attacks.ICDGroupDefault,
 			StrikeType:     attacks.StrikeTypeDefault,
 			Element:        attributes.Pyro,

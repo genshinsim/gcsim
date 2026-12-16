@@ -54,6 +54,7 @@ const (
 	AquilaFavonia                                 // aquilafavonia
 	AshGravenDrinkingHorn                         // ashgravendrinkinghorn
 	AstralVulturesCrimsonPlumage                  // astralvulturescrimsonplumage
+	ATeaspoonOfTranscendence                      // ateaspoonoftranscendence
 	AthameArtis                                   // athameartis
 	AThousandBlazingSuns                          // athousandblazingsuns
 	AThousandFloatingDreams                       // athousandfloatingdreams
@@ -62,6 +63,7 @@ const (
 	BalladOfTheFjords                             // balladofthefjords
 	BeaconOfTheReedSea                            // beaconofthereedsea
 	BeginnersProtector                            // beginnersprotector
+	BeyondTheChrysalis                            // beyondthechrysalis
 	BlackcliffAgate                               // blackcliffagate
 	BlackcliffLongsword                           // blackclifflongsword
 	BlackcliffPole                                // blackcliffpole
@@ -69,16 +71,20 @@ const (
 	BlackcliffWarbow                              // blackcliffwarbow
 	BlackmarrowLantern                            // blackmarrowlantern
 	BlackTassel                                   // blacktassel
+	BladeOfAtonement                              // bladeofatonement
 	BloodsoakedRuins                              // bloodsoakedruins
 	BloodtaintedGreatsword                        // bloodtaintedgreatsword
+	BreezeborneRefrain                            // breezebornerefrain
 	CalamityOfEshu                                // calamityofeshu
 	CalamityQueller                               // calamityqueller
 	CashflowSupervision                           // cashflowsupervision
 	ChainBreaker                                  // chainbreaker
 	CinnabarSpindle                               // cinnabarspindle
+	ClashOfKings                                  // clashofkings
 	Cloudforged                                   // cloudforged
 	CompoundBow                                   // compoundbow
 	CoolSteel                                     // coolsteel
+	CovenantOfFrostAndSnow                        // covenantoffrostandsnow
 	CranesEchoingCall                             // cranesechoingcall
 	CrescentPike                                  // crescentpike
 	CrimsonMoonsSemblance                         // crimsonmoonssemblance
@@ -87,17 +93,21 @@ const (
 	Deathmatch                                    // deathmatch
 	DebateClub                                    // debateclub
 	DialoguesOfTheDesertSages                     // dialoguesofthedesertsages
+	DisasterAndRemorse                            // disasterandremorse
 	DodocoTales                                   // dodocotales
 	DragonsBane                                   // dragonsbane
 	DragonspineSpear                              // dragonspinespear
 	DullBlade                                     // dullblade
 	EarthShaker                                   // earthshaker
+	EchoesOfTheHeart                              // echoesoftheheart
 	ElegyForTheEnd                                // elegyfortheend
+	Emberwell                                     // emberwell
 	EmeraldOrb                                    // emeraldorb
 	EndOfTheLine                                  // endoftheline
 	EngulfingLightning                            // engulfinglightning
 	EtherlightSpindlelute                         // etherlightspindlelute
 	EverlastingMoonglow                           // everlastingmoonglow
+	ExaiphanesBlade                               // exaiphanesblade
 	EyeOfPerception                               // eyeofperception
 	FadingTwilight                                // fadingtwilight
 	FangOfTheMountainKing                         // fangofthemountainking
@@ -117,9 +127,11 @@ const (
 	FluteOfEzpitzal                               // fluteofezpitzal
 	FootprintOfTheRainbow                         // footprintoftherainbow
 	ForestRegalia                                 // forestregalia
+	ForgedByTheGoldenMelody                       // forgedbythegoldenmelody
 	FracturedHalo                                 // fracturedhalo
 	FreedomSworn                                  // freedomsworn
 	Frostbearer                                   // frostbearer
+	Frostbreath                                   // frostbreath
 	FruitfulHook                                  // fruitfulhook
 	FruitOfFulfillment                            // fruitoffulfillment
 	GestOfTheMightyWolf                           // gestofthemightywolf
@@ -129,18 +141,22 @@ const (
 	Hamayumi                                      // hamayumi
 	HaranGeppakuFutsu                             // harangeppakufutsu
 	HarbingerOfDawn                               // harbingerofdawn
+	HereticsMoltenBlade                           // hereticsmoltenblade
 	HuntersBow                                    // huntersbow
 	HuntersPath                                   // hunterspath
+	HymnOfTheMaelstrom                            // hymnofthemaelstrom
 	IbisPiercer                                   // ibispiercer
 	IronPoint                                     // ironpoint
 	IronSting                                     // ironsting
 	JadefallsSplendor                             // jadefallssplendor
+	JadeVista                                     // jadevista
 	KagotsurubeIsshin                             // kagotsurubeisshin
 	KagurasVerity                                 // kagurasverity
 	KatsuragikiriNagamasa                         // katsuragikirinagamasa
 	KeyOfKhajNisut                                // keyofkhajnisut
 	KingsSquire                                   // kingssquire
 	KitainCrossSpear                              // kitaincrossspear
+	LightbearingMoonshard                         // lightbearingmoonshard
 	LightOfFoliarIncision                         // lightoffoliarincision
 	LionsRoar                                     // lionsroar
 	LithicBlade                                   // lithicblade
@@ -162,6 +178,7 @@ const (
 	MoonweaversDawn                               // moonweaversdawn
 	MountainBracingBolt                           // mountainbracingbolt
 	MouunsMoon                                    // mouunsmoon
+	NewBough                                      // newbough
 	NightweaversLookingGlass                      // nightweaverslookingglass
 	NocturnesCurtainCall                          // nocturnescurtaincall
 	OathswornEye                                  // oathsworneye
@@ -209,6 +226,7 @@ const (
 	SerenitysCall                                 // serenityscall
 	SerpentSpine                                  // serpentspine
 	SharpshootersOath                             // sharpshootersoath
+	SilverLight                                   // silverlight
 	SilvershowerHeartstrings                      // silvershowerheartstrings
 	SilverSword                                   // silversword
 	SkyriderGreatsword                            // skyridergreatsword
@@ -224,10 +242,12 @@ const (
 	SolarPearl                                    // solarpearl
 	SongOfBrokenPines                             // songofbrokenpines
 	SongOfStillness                               // songofstillness
+	SongOfTheVigil                                // songofthevigil
 	SplendorOfTranquilWaters                      // splendoroftranquilwaters
 	StaffOfHoma                                   // staffofhoma
 	StaffOfTheScarletSands                        // staffofthescarletsands
 	StarcallersWatch                              // starcallerswatch
+	StarsealedEdict                               // starsealededict
 	SturdyBone                                    // sturdybone
 	SummitShaper                                  // summitshaper
 	SunnyMorningSleepIn                           // sunnymorningsleepin
@@ -268,9 +288,11 @@ const (
 	WaveridingWhirl                               // waveridingwhirl
 	Whiteblind                                    // whiteblind
 	WhiteIronGreatsword                           // whiteirongreatsword
+	WhitelakeFrostfeather                         // whitelakefrostfeather
 	WhiteTassel                                   // whitetassel
 	WindblumeOde                                  // windblumeode
 	WineAndSong                                   // wineandsong
+	WintersHeavyHeart                             // wintersheavyheart
 	WolfFang                                      // wolffang
 	WolfsGravestone                               // wolfsgravestone
 	XiphosMoonlight                               // xiphosmoonlight
@@ -290,6 +312,7 @@ var _WeaponNames = [...]string{
 	"aquilafavonia",
 	"ashgravendrinkinghorn",
 	"astralvulturescrimsonplumage",
+	"ateaspoonoftranscendence",
 	"athameartis",
 	"athousandblazingsuns",
 	"athousandfloatingdreams",
@@ -298,6 +321,7 @@ var _WeaponNames = [...]string{
 	"balladofthefjords",
 	"beaconofthereedsea",
 	"beginnersprotector",
+	"beyondthechrysalis",
 	"blackcliffagate",
 	"blackclifflongsword",
 	"blackcliffpole",
@@ -305,16 +329,20 @@ var _WeaponNames = [...]string{
 	"blackcliffwarbow",
 	"blackmarrowlantern",
 	"blacktassel",
+	"bladeofatonement",
 	"bloodsoakedruins",
 	"bloodtaintedgreatsword",
+	"breezebornerefrain",
 	"calamityofeshu",
 	"calamityqueller",
 	"cashflowsupervision",
 	"chainbreaker",
 	"cinnabarspindle",
+	"clashofkings",
 	"cloudforged",
 	"compoundbow",
 	"coolsteel",
+	"covenantoffrostandsnow",
 	"cranesechoingcall",
 	"crescentpike",
 	"crimsonmoonssemblance",
@@ -323,17 +351,21 @@ var _WeaponNames = [...]string{
 	"deathmatch",
 	"debateclub",
 	"dialoguesofthedesertsages",
+	"disasterandremorse",
 	"dodocotales",
 	"dragonsbane",
 	"dragonspinespear",
 	"dullblade",
 	"earthshaker",
+	"echoesoftheheart",
 	"elegyfortheend",
+	"emberwell",
 	"emeraldorb",
 	"endoftheline",
 	"engulfinglightning",
 	"etherlightspindlelute",
 	"everlastingmoonglow",
+	"exaiphanesblade",
 	"eyeofperception",
 	"fadingtwilight",
 	"fangofthemountainking",
@@ -353,9 +385,11 @@ var _WeaponNames = [...]string{
 	"fluteofezpitzal",
 	"footprintoftherainbow",
 	"forestregalia",
+	"forgedbythegoldenmelody",
 	"fracturedhalo",
 	"freedomsworn",
 	"frostbearer",
+	"frostbreath",
 	"fruitfulhook",
 	"fruitoffulfillment",
 	"gestofthemightywolf",
@@ -365,18 +399,22 @@ var _WeaponNames = [...]string{
 	"hamayumi",
 	"harangeppakufutsu",
 	"harbingerofdawn",
+	"hereticsmoltenblade",
 	"huntersbow",
 	"hunterspath",
+	"hymnofthemaelstrom",
 	"ibispiercer",
 	"ironpoint",
 	"ironsting",
 	"jadefallssplendor",
+	"jadevista",
 	"kagotsurubeisshin",
 	"kagurasverity",
 	"katsuragikirinagamasa",
 	"keyofkhajnisut",
 	"kingssquire",
 	"kitaincrossspear",
+	"lightbearingmoonshard",
 	"lightoffoliarincision",
 	"lionsroar",
 	"lithicblade",
@@ -398,6 +436,7 @@ var _WeaponNames = [...]string{
 	"moonweaversdawn",
 	"mountainbracingbolt",
 	"mouunsmoon",
+	"newbough",
 	"nightweaverslookingglass",
 	"nocturnescurtaincall",
 	"oathsworneye",
@@ -445,6 +484,7 @@ var _WeaponNames = [...]string{
 	"serenityscall",
 	"serpentspine",
 	"sharpshootersoath",
+	"silverlight",
 	"silvershowerheartstrings",
 	"silversword",
 	"skyridergreatsword",
@@ -460,10 +500,12 @@ var _WeaponNames = [...]string{
 	"solarpearl",
 	"songofbrokenpines",
 	"songofstillness",
+	"songofthevigil",
 	"splendoroftranquilwaters",
 	"staffofhoma",
 	"staffofthescarletsands",
 	"starcallerswatch",
+	"starsealededict",
 	"sturdybone",
 	"summitshaper",
 	"sunnymorningsleepin",
@@ -504,9 +546,11 @@ var _WeaponNames = [...]string{
 	"waveridingwhirl",
 	"whiteblind",
 	"whiteirongreatsword",
+	"whitelakefrostfeather",
 	"whitetassel",
 	"windblumeode",
 	"wineandsong",
+	"wintersheavyheart",
 	"wolffang",
 	"wolfsgravestone",
 	"xiphosmoonlight",
@@ -526,6 +570,7 @@ var _WeaponValues = [...]Weapon{
 	AquilaFavonia,
 	AshGravenDrinkingHorn,
 	AstralVulturesCrimsonPlumage,
+	ATeaspoonOfTranscendence,
 	AthameArtis,
 	AThousandBlazingSuns,
 	AThousandFloatingDreams,
@@ -534,6 +579,7 @@ var _WeaponValues = [...]Weapon{
 	BalladOfTheFjords,
 	BeaconOfTheReedSea,
 	BeginnersProtector,
+	BeyondTheChrysalis,
 	BlackcliffAgate,
 	BlackcliffLongsword,
 	BlackcliffPole,
@@ -541,16 +587,20 @@ var _WeaponValues = [...]Weapon{
 	BlackcliffWarbow,
 	BlackmarrowLantern,
 	BlackTassel,
+	BladeOfAtonement,
 	BloodsoakedRuins,
 	BloodtaintedGreatsword,
+	BreezeborneRefrain,
 	CalamityOfEshu,
 	CalamityQueller,
 	CashflowSupervision,
 	ChainBreaker,
 	CinnabarSpindle,
+	ClashOfKings,
 	Cloudforged,
 	CompoundBow,
 	CoolSteel,
+	CovenantOfFrostAndSnow,
 	CranesEchoingCall,
 	CrescentPike,
 	CrimsonMoonsSemblance,
@@ -559,17 +609,21 @@ var _WeaponValues = [...]Weapon{
 	Deathmatch,
 	DebateClub,
 	DialoguesOfTheDesertSages,
+	DisasterAndRemorse,
 	DodocoTales,
 	DragonsBane,
 	DragonspineSpear,
 	DullBlade,
 	EarthShaker,
+	EchoesOfTheHeart,
 	ElegyForTheEnd,
+	Emberwell,
 	EmeraldOrb,
 	EndOfTheLine,
 	EngulfingLightning,
 	EtherlightSpindlelute,
 	EverlastingMoonglow,
+	ExaiphanesBlade,
 	EyeOfPerception,
 	FadingTwilight,
 	FangOfTheMountainKing,
@@ -589,9 +643,11 @@ var _WeaponValues = [...]Weapon{
 	FluteOfEzpitzal,
 	FootprintOfTheRainbow,
 	ForestRegalia,
+	ForgedByTheGoldenMelody,
 	FracturedHalo,
 	FreedomSworn,
 	Frostbearer,
+	Frostbreath,
 	FruitfulHook,
 	FruitOfFulfillment,
 	GestOfTheMightyWolf,
@@ -601,18 +657,22 @@ var _WeaponValues = [...]Weapon{
 	Hamayumi,
 	HaranGeppakuFutsu,
 	HarbingerOfDawn,
+	HereticsMoltenBlade,
 	HuntersBow,
 	HuntersPath,
+	HymnOfTheMaelstrom,
 	IbisPiercer,
 	IronPoint,
 	IronSting,
 	JadefallsSplendor,
+	JadeVista,
 	KagotsurubeIsshin,
 	KagurasVerity,
 	KatsuragikiriNagamasa,
 	KeyOfKhajNisut,
 	KingsSquire,
 	KitainCrossSpear,
+	LightbearingMoonshard,
 	LightOfFoliarIncision,
 	LionsRoar,
 	LithicBlade,
@@ -634,6 +694,7 @@ var _WeaponValues = [...]Weapon{
 	MoonweaversDawn,
 	MountainBracingBolt,
 	MouunsMoon,
+	NewBough,
 	NightweaversLookingGlass,
 	NocturnesCurtainCall,
 	OathswornEye,
@@ -681,6 +742,7 @@ var _WeaponValues = [...]Weapon{
 	SerenitysCall,
 	SerpentSpine,
 	SharpshootersOath,
+	SilverLight,
 	SilvershowerHeartstrings,
 	SilverSword,
 	SkyriderGreatsword,
@@ -696,10 +758,12 @@ var _WeaponValues = [...]Weapon{
 	SolarPearl,
 	SongOfBrokenPines,
 	SongOfStillness,
+	SongOfTheVigil,
 	SplendorOfTranquilWaters,
 	StaffOfHoma,
 	StaffOfTheScarletSands,
 	StarcallersWatch,
+	StarsealedEdict,
 	SturdyBone,
 	SummitShaper,
 	SunnyMorningSleepIn,
@@ -740,9 +804,11 @@ var _WeaponValues = [...]Weapon{
 	WaveridingWhirl,
 	Whiteblind,
 	WhiteIronGreatsword,
+	WhitelakeFrostfeather,
 	WhiteTassel,
 	WindblumeOde,
 	WineAndSong,
+	WintersHeavyHeart,
 	WolfFang,
 	WolfsGravestone,
 	XiphosMoonlight,

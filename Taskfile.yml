@@ -4,31 +4,24 @@ tasks:
   build:
     cmds:
       - task: protos
-      - task: embed
       - task: pipeline
+      - task: editor-keys
+  # Generate protobuf code with buf (uses hosted remote plugins, so no local
+  # protoc / protoc-gen-* toolchain is required). Config: buf.gen.yaml.
   protos:
+    desc: Generate protobuf code with buf
     cmds:
-      - cd ui && yarn install
-      - |
-        protoc --experimental_allow_proto3_optional \
-               --go_out=module=github.com/genshinsim/gcsim:. \
-              --go-grpc_out=module=github.com/genshinsim/gcsim:. \
-              --plugin=./ui/node_modules/.bin/protoc-gen-ts_proto \
-              --ts_proto_opt=useOptionals=all \
-              --ts_proto_opt=snakeToCamel=json \
-              --ts_proto_out=./ui/packages/types/src/generated \
-              --ts_proto_opt=esModuleInterop=true \
-              --ts_proto_opt=useJsonName=true \
-              --ts_proto_opt=outputIndex=true \
-              protos/**/*.proto
+      - buf generate
+      - task: protos:post
+  # Post-generation: add bson tags to the generated Go structs and regenerate
+  # msgp code.
+  protos:post:
+    internal: true
+    cmds:
       - go run scripts/bsontags/main.go -dir ./pkg/model -verbose
-      - go run scripts/bsontags/main.go -dir ./backend/pkg/services/db -verbose
-      - go run scripts/bsontags/main.go -dir ./backend/pkg/services/share -verbose
       - task: msgp
   msgp:
     cmd: go generate ./pkg/stats
-  embed:
-    cmd: ./scripts/build_preview.sh
 
   pipeline:
     desc: Run pipeline
@@ -37,6 +30,9 @@ tasks:
     cmds:
       - go generate ./pipeline
       - go run ./pipeline {{.CLI_ARGS}}
+  editor-keys:
+    desc: Generate the config editor's keyword tables from pkg/gcs/ast
+    cmd: go run ./cmd/editorkeys
   pipeline-add:
     cmds:
       - git add -v 'ui/packages/docs/docs/reference/*/*.md' > /dev/null
@@ -46,10 +42,16 @@ tasks:
       - git rm -f --ignore-unmatch 'ui/packages/docs/docs/reference/*/*.md' > /dev/null
       - git rm -f --ignore-unmatch '*.dm.*'
 
+  enumer:
+    cmds:
+      - go generate ./pkg/core/attributes
+
   wasm:
     dir: cmd/wasm
     cmds:
-      - go build -o '{{.OUT | default "main.wasm"}}' -ldflags="-X 'main.shareKey=${{if eq OS "windows"}}env:{{end}}GCSIM_SHARE_KEY'"
+      - cmd: GOOS= GOARCH= go run ../sharekeygen
+        if: '{{if .GCSIM_SHARE_KEY}}true{{else}}false{{end}}'
+      - go build -trimpath {{if .GCSIM_SHARE_KEY}}-tags sharekey{{end}} -o '{{.OUT | default "main.wasm"}}'
       - echo "compiled wasm successfully!"
     env:
       GOOS: js

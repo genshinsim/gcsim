@@ -33,10 +33,6 @@ jobs:
         uses: ./.github/actions/yarn-setup-and-test
 
       # deploy
-      - name: deploy-workers
-        uses: ./.github/actions/deploy-workers
-        with:
-          apiToken: ${{ secrets.CF_API_TOKEN }}
 
       # wasm first because it takes the longest
       - name: deploy-wasm
@@ -44,25 +40,29 @@ jobs:
         with:
           rcloneConfig: ${{ secrets.CF_RCLONE }}
           branch: ${{ steps.branch-name.outputs.base_ref_branch }}
-          shareKey: ${{ secrets.AES_KEY }}
+          shareKey: ${{ secrets.SHARE_KEY }}
 
+      # build the UI before deploying the Worker: the consolidated Worker
+      # uploads ui/packages/web/dist as its static assets
       - name: deploy-ui
         uses: ./.github/actions/deploy-ui
         with:
-          apiToken: ${{ secrets.CF_API_TOKEN }}
-          accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           # name needs to be "main" if on mainline
           branch: ${{ steps.branch-name.outputs.base_ref_branch == 'mainline' && 'main' || steps.branch-name.outputs.base_ref_branch }}
+          hide-kqm-db: ${{ vars.HIDE_KQM_DB }}
+
+      - name: deploy-workers
+        uses: ./.github/actions/deploy-workers
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          rcloneConfig: ${{ secrets.CF_RCLONE }}
 
       - name: deploy-db
         uses: ./.github/actions/deploy-db
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          # name needs to be "main" if on mainline
-          branch: ${{ steps.branch-name.outputs.base_ref_branch == 'mainline' && 'main' || steps.branch-name.outputs.base_ref_branch }}
 
       - name: deploy-docs
         uses: ./.github/actions/deploy-docs
@@ -73,44 +73,11 @@ jobs:
           # name needs to be "main" if on mainline
           branch: ${{ steps.branch-name.outputs.base_ref_branch == 'mainline' && 'main' || steps.branch-name.outputs.base_ref_branch }}
 
-      - name: deploy-taghelper
-        uses: ./.github/actions/deploy-taghelper
-        with:
-          apiToken: ${{ secrets.CF_API_TOKEN }}
-          accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          # name needs to be "main" if on mainline
-          branch: ${{ steps.branch-name.outputs.base_ref_branch == 'mainline' && 'main' || steps.branch-name.outputs.base_ref_branch }}
-
       # build backend artifacts
-      - name: build db
-        uses: ./.github/actions/build-backend-binary
-        with:
-          cmd: db
       - name: build api gateway
         uses: ./.github/actions/build-backend-binary
         with:
           cmd: jadechamber
-      - name: build discord bot 
-        uses: ./.github/actions/build-backend-binary
-        with:
-          cmd: managerchan
-      - name: build share store
-        uses: ./.github/actions/build-backend-binary
-        with:
-          cmd: share
-      - name: build preview generator 
-        uses: ./.github/actions/build-backend-binary
-        with:
-          cmd: preview
-      - name: build notification binary 
-        uses: ./.github/actions/build-backend-binary
-        with:
-          cmd: notification
-      - name: build compute binary 
-        uses: ./.github/actions/build-compute-binary
-        with:
-          cmd: compute
       # add a file with the hash
       - name: save hash to file
         working-directory: ./backend/docker
@@ -119,23 +86,11 @@ jobs:
           echo "${LAST_COMMIT_SHA}" >> hash.txt
           ls -la
       # upload artifacts
-      - name: upload db artifacts
+      - name: upload backend artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: backend-artifacts
           path: ./backend/docker
-      # organize compute artifacts
-      - name: organize compute artifacts
-        shell: bash
-        run: |
-          mkdir -p ./computebin
-          cp ./backend/docker/hash.txt ./computebin/hash.txt
-          cp ./backend/cmd/compute/compute ./computebin/compute
-      - name: upload compute artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: compute-artifacts
-          path: ./computebin 
       - name: git
         run: |
           git status
@@ -148,18 +103,22 @@ jobs:
           # run the script
           "${GITHUB_WORKSPACE}/scripts/build.sh"
         env:
-          GCSIM_SHARE_KEY: ${{ secrets.AES_KEY }}
+          GCSIM_SHARE_KEY: ${{ secrets.SHARE_KEY }}
 
       - name: Release Binary
-        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           files: |
             LICENSE
+            gcsim_windows_arm64.exe
             gcsim_windows_amd64.exe
             gcsim_darwin_arm64
             gcsim_darwin_amd64
+            gcsim_linux_arm64
             gcsim_linux_amd64
+            server_windows_arm64.exe
             server_windows_amd64.exe
             server_darwin_arm64
             server_darwin_amd64
+            server_linux_arm64
             server_linux_amd64

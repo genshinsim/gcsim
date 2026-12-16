@@ -128,7 +128,7 @@ func (c *char) c4DecayRate() int {
 // this is just used for c2
 func (c *char) isRingFollowing() bool {
 	if c.Base.Cons < 6 {
-		return c.armamentState == ring
+		return c.armamentState == ring && c.nightsoulState.HasBlessing()
 	}
 	return true
 }
@@ -150,7 +150,7 @@ func (c *char) c6RingCB() func(a info.AttackCB) {
 			Abil:           "Flamestrider (C6)",
 			AttackTag:      attacks.AttackTagElementalArt,
 			ICDTag:         attacks.ICDTagNone,
-			AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+			AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 			ICDGroup:       attacks.ICDGroupDefault,
 			StrikeType:     attacks.StrikeTypeBlunt,
 			PoiseDMG:       75,
@@ -191,7 +191,7 @@ func (c *char) c6RingAtk(src int) func() {
 			Abil:           "Rings of Searing Radiance (C6)",
 			AttackTag:      attacks.AttackTagElementalArt,
 			ICDTag:         attacks.ICDTagNone,
-			AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagNightsoul},
+			AdditionalTags: []attacks.AttackTag{attacks.AttackTagNightsoul},
 			ICDGroup:       attacks.ICDGroupDefault,
 			StrikeType:     attacks.StrikeTypePierce,
 			Element:        attributes.Pyro,

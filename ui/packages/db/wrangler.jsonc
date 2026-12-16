@@ -1,0 +1,10 @@
+{
+	"name": "gcsim-db-worker",
+	"compatibility_date": "2026-09-12",
+	"workers_dev": false,
+	// Static-only Worker: no worker script, no R2 bindings, no API routes.
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application"
+	}
+}

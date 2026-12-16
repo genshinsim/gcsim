@@ -1,9 +1,12 @@
-export {};
-
-declare global {
-  const API_ENDPOINT: string;
-  const PREVIEW_ENDPOINT: string;
-  const ASSETS_ENDPOINT: string;
-  const GCSIM_ASSETS: R2Bucket; //bucket
-  const GCSIM_WASM: R2Bucket; //bucket
+export interface Env {
+	API_ENDPOINT: string;
+	ASSETS: Fetcher; //static-assets binding serving the SPA (../web/dist)
+	GCSIM_WASM: R2Bucket; //bucket
+	GCSIM_ASSETS: R2Bucket; //game-asset cache + static files
+	GCSIM_SHARES: R2Bucket;
+	SHARE_LIMITER: RateLimit;
+	SHARE_KEYS: string;
+	ASSET_SOURCE_HOSTS?: string; //JSON: per-type ordered mihoyo source hosts
+	OG_PREVIEW_SCALE?: string; //OG card supersample factor, clamped [1,3], default 1.5
+	OG_PREVIEW_CACHE_REV?: string; //OG edge-cache revision (integer); bump to force re-render, default 1
 }

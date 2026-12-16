@@ -164,7 +164,7 @@ func SetupResonance(s *core.Core) {
 			}
 
 			// workaround for giving lunarcharge the 15% CR
-			s.Events.Subscribe(event.OnLunarReactionAttack, func(args ...any) {
+			s.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 				e, ok := args[0].(*enemy.Enemy)
 				if !ok {
 					return
@@ -199,6 +199,7 @@ func SetupResonance(s *core.Core) {
 			}
 			s.Events.Subscribe(event.OnOverload, recoverNoGadget, "electro-res")
 			s.Events.Subscribe(event.OnSuperconduct, recoverNoGadget, "electro-res")
+			s.Events.Subscribe(event.OnStellarConduct, recoverNoGadget, "electro-res")
 			s.Events.Subscribe(event.OnElectroCharged, recoverNoGadget, "electro-res")
 			s.Events.Subscribe(event.OnLunarCharged, recoverNoGadget, "electro-res")
 			s.Events.Subscribe(event.OnQuicken, recoverNoGadget, "electro-res")
@@ -474,17 +475,17 @@ func setupAscendantGleam(core *core.Core) {
 	}
 
 	hook := func(args ...any) {
-		src = core.F
 		char := core.Player.ActiveChar()
 		if char.Moonsign != 0 {
 			return
 		}
+		src = core.F
 
 		for _, c := range core.Player.Chars() {
 			c.AddReactBonusMod(character.ReactBonusMod{
 				Base: modifier.NewBase("ascendant-gleam", 20*60),
 				Amount: func(ai info.AttackInfo) float64 {
-					if !attacks.AttackTagIsLunar(ai.AttackTag) {
+					if !ai.AttackTag.IsLunar() {
 						return 0
 					}
 					if core.Flags.LogDebug {

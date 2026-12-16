@@ -1,31 +1,60 @@
-import React from "react";
+import { Editor as ConfigEditor, type EditorHandle } from "@gcsim/editor";
+import { Button } from "@gcsim/primitives";
+import { TextAlignStart } from "lucide-react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { AceEditorWrapper } from "./AceEditorWrapper";
-import { EditorProps, Theme } from "./types";
+import { EditorSettings } from "./EditorSettings";
+import { useEditorPrefs } from "./editorPrefs";
+import {
+	ImportedCharacterInsert,
+	insertCharacterBlock,
+} from "./ImportedCharacterInsert";
+import { ShortcutSearch } from "./ShortcutSearch";
+import type { EditorProps } from "./types";
 
-const LOCALSTORAGE_THEME_KEY = "gcsim-config-editor-theme";
-const LOCALSTORAGE_FONT_SIZE_KEY = "gcsim-config-editor-font-size";
+export const Editor = ({
+	value,
+	onChange,
+	maxLines,
+	error,
+	importedCharacters,
+}: EditorProps) => {
+	const { t } = useTranslation();
+	const editorRef = useRef<EditorHandle>(null);
+	const [prefs, setPrefs] = useEditorPrefs();
 
-export const Editor = ({ cfg, onChange }: EditorProps) => {
-  const { t } = useTranslation();
-  const [theme, setTheme] = React.useState<Theme>(() => {
-    return localStorage.getItem(LOCALSTORAGE_THEME_KEY) ?? "tomorrow_night";
-  });
-  const [fontSize, setFontSize] = React.useState(() => {
-    return localStorage.getItem(LOCALSTORAGE_FONT_SIZE_KEY)
-      ? Number(localStorage.getItem(LOCALSTORAGE_FONT_SIZE_KEY))
-      : 14;
-  });
-  React.useEffect(() => {
-    localStorage.setItem(LOCALSTORAGE_THEME_KEY, theme);
-    localStorage.setItem(LOCALSTORAGE_FONT_SIZE_KEY, fontSize.toString());
-  }, [theme, fontSize]);
-  return (
-    <AceEditorWrapper
-      cfg={cfg}
-      onChange={onChange}
-      theme={theme}
-      fontSize={fontSize}
-    />
-  );
+	return (
+		<div className="flex flex-col gap-1">
+			<div className="flex justify-end gap-1">
+				{importedCharacters ? (
+					<ImportedCharacterInsert
+						characters={importedCharacters}
+						onInsert={(option) => onChange(insertCharacterBlock(value, option))}
+					/>
+				) : null}
+				<ShortcutSearch />
+				<Button
+					variant="ghost"
+					size="sm"
+					aria-label={t("simple.format_config")}
+					onClick={() => editorRef.current?.format()}
+				>
+					<TextAlignStart />
+					<span className="hidden sm:inline">{t("simple.format_config")}</span>
+				</Button>
+				<EditorSettings prefs={prefs} onChange={setPrefs} />
+			</div>
+			<ConfigEditor
+				ref={editorRef}
+				id="config_editor"
+				value={value}
+				onChange={onChange}
+				fontSize={prefs.fontSize}
+				theme={prefs.theme}
+				maxLines={maxLines}
+				error={error}
+				errorTitle={t("viewer.config_invalid")}
+			/>
+		</div>
+	);
 };

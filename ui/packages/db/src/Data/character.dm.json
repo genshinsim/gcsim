@@ -17,6 +17,23 @@
         "burst_energy_cost": 60
       }
     },
+    "aethercryo": {
+      "id": 10000005,
+      "sub_id": 505,
+      "key": "aethercryo",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_BOY",
+      "region": "ASSOC_TYPE_MAINACTOR",
+      "element": "Ice",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_PlayerBoy",
+      "skill_details": {
+        "skill": 10127,
+        "burst": 10128,
+        "attack": 100544,
+        "burst_energy_cost": 60
+      }
+    },
     "aetherdendro": {
       "id": 10000005,
       "sub_id": 508,
@@ -168,6 +185,23 @@
         "burst": 10625,
         "attack": 10621,
         "burst_energy_cost": 40
+      }
+    },
+    "alyosha": {
+      "id": 10000148,
+      "sub_id": 14801,
+      "key": "alyosha",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_BOY",
+      "region": "ASSOC_TYPE_SNEZHNAYA",
+      "element": "Electric",
+      "weapon_class": "WEAPON_POLE",
+      "icon_name": "UI_AvatarIcon_Alyosha",
+      "skill_details": {
+        "skill": 11482,
+        "burst": 11485,
+        "attack": 11481,
+        "burst_energy_cost": 70
       }
     },
     "amber": {
@@ -782,6 +816,57 @@
         "burst_energy_cost": 60
       }
     },
+    "iansan": {
+      "id": 10000110,
+      "sub_id": 11001,
+      "key": "iansan",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_LOLI",
+      "region": "ASSOC_TYPE_NATLAN",
+      "element": "Electric",
+      "weapon_class": "WEAPON_POLE",
+      "icon_name": "UI_AvatarIcon_Iansan",
+      "skill_details": {
+        "skill": 11102,
+        "burst": 11105,
+        "attack": 11101,
+        "burst_energy_cost": 70
+      }
+    },
+    "ifa": {
+      "id": 10000113,
+      "sub_id": 11301,
+      "key": "ifa",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_MALE",
+      "region": "ASSOC_TYPE_NATLAN",
+      "element": "Wind",
+      "weapon_class": "WEAPON_CATALYST",
+      "icon_name": "UI_AvatarIcon_Ifa",
+      "skill_details": {
+        "skill": 11132,
+        "burst": 11135,
+        "attack": 11131,
+        "burst_energy_cost": 60
+      }
+    },
+    "illuga": {
+      "id": 10000127,
+      "sub_id": 12701,
+      "key": "illuga",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_BOY",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Rock",
+      "weapon_class": "WEAPON_POLE",
+      "icon_name": "UI_AvatarIcon_Illuga",
+      "skill_details": {
+        "skill": 11272,
+        "burst": 11275,
+        "attack": 11271,
+        "burst_energy_cost": 60
+      }
+    },
     "ineffa": {
       "id": 10000116,
       "sub_id": 11601,
@@ -797,6 +882,23 @@
         "burst": 11165,
         "attack": 11161,
         "burst_energy_cost": 60
+      }
+    },
+    "jahoda": {
+      "id": 10000124,
+      "sub_id": 12401,
+      "key": "jahoda",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Wind",
+      "weapon_class": "WEAPON_BOW",
+      "icon_name": "UI_AvatarIcon_Jahoda",
+      "skill_details": {
+        "skill": 11242,
+        "burst": 11245,
+        "attack": 11241,
+        "burst_energy_cost": 70
       }
     },
     "jean": {
@@ -1085,6 +1187,23 @@
         "skill": 10067,
         "burst": 10068,
         "attack": 100553,
+        "burst_energy_cost": 60
+      }
+    },
+    "luminecryo": {
+      "id": 10000007,
+      "sub_id": 705,
+      "key": "luminecryo",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_MAINACTOR",
+      "element": "Ice",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_PlayerGirl",
+      "skill_details": {
+        "skill": 10127,
+        "burst": 10128,
+        "attack": 100554,
         "burst_energy_cost": 60
       }
     },
@@ -1393,6 +1512,23 @@
         "burst_energy_cost": 60
       }
     },
+    "odette": {
+      "id": 10000150,
+      "sub_id": 15001,
+      "key": "odette",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_SNEZHNAYA_STAR",
+      "element": "Ice",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_Odette",
+      "skill_details": {
+        "skill": 11502,
+        "burst": 11505,
+        "attack": 11501,
+        "burst_energy_cost": 60
+      }
+    },
     "ororon": {
       "id": 10000105,
       "sub_id": 10501,
@@ -1408,6 +1544,23 @@
         "burst": 30505,
         "attack": 30501,
         "burst_energy_cost": 60
+      }
+    },
+    "prune": {
+      "id": 10000132,
+      "sub_id": 13201,
+      "key": "prune",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_LOLI",
+      "region": "ASSOC_TYPE_MONDSTADT",
+      "element": "Wind",
+      "weapon_class": "WEAPON_CATALYST",
+      "icon_name": "UI_AvatarIcon_Prune",
+      "skill_details": {
+        "skill": 11322,
+        "burst": 11325,
+        "attack": 11321,
+        "burst_energy_cost": 70
       }
     },
     "qiqi": {
@@ -1475,6 +1628,23 @@
         "skill": 10452,
         "burst": 10453,
         "attack": 10451,
+        "burst_energy_cost": 60
+      }
+    },
+    "sandrone": {
+      "id": 10000133,
+      "sub_id": 13301,
+      "key": "sandrone",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_SNEZHNAYA_STAR",
+      "element": "Ice",
+      "weapon_class": "WEAPON_CLAYMORE",
+      "icon_name": "UI_AvatarIcon_MarionetteNew",
+      "skill_details": {
+        "skill": 11332,
+        "burst": 11335,
+        "attack": 11331,
         "burst_energy_cost": 60
       }
     },
@@ -1712,6 +1882,23 @@
         "skill": 10224,
         "burst": 10225,
         "attack": 10221,
+        "burst_energy_cost": 60
+      }
+    },
+    "vodyanitsa": {
+      "id": 10000140,
+      "sub_id": 14001,
+      "key": "vodyanitsa",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_SNEZHNAYA",
+      "element": "Water",
+      "weapon_class": "WEAPON_CATALYST",
+      "icon_name": "UI_AvatarIcon_Vodyanitsa",
+      "skill_details": {
+        "skill": 11402,
+        "burst": 11405,
+        "attack": 11401,
         "burst_energy_cost": 60
       }
     },
@@ -1985,6 +2172,23 @@
         "burst": 10303,
         "attack": 10301,
         "burst_energy_cost": 40
+      }
+    },
+    "zibai": {
+      "id": 10000126,
+      "sub_id": 12601,
+      "key": "zibai",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_LADY",
+      "region": "ASSOC_TYPE_NODKRAI_ZIBAI",
+      "element": "Rock",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_Zibai",
+      "skill_details": {
+        "skill": 11262,
+        "burst": 11265,
+        "attack": 11261,
+        "burst_energy_cost": 60
       }
     }
   }

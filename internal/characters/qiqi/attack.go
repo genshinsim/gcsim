@@ -38,7 +38,6 @@ func init() {
 	attackFrames[3][action.ActionCharge] = 26                                // N4 -> CA
 
 	attackFrames[4] = frames.InitNormalCancelSlice(attackHitmarks[4][0], 53) // N5 -> N1
-	attackFrames[4][action.ActionCharge] = 500                               // N5 -> CA, TODO: this action is illegal; need better way to handle it
 }
 
 // Standard attack - nothing special
@@ -73,7 +72,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			)
 		}
 		c.QueueCharTask(func() {
-			c.Core.QueueAttack(ai, ap, 0, 0)
+			c.Core.QueueAttack(ai, ap, 0, 0, c.skillHealCB)
 		}, attackHitmarks[c.NormalCounter][i])
 	}
 

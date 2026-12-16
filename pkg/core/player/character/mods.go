@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -60,14 +59,14 @@ func (c *CharWrapper) AddStatus(key string, dur int, hitlag bool) {
 	} else {
 		mod.ModExpiry = *c.f + mod.Dur
 	}
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("status", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
 // Add an AttackMod.
 //
 // Note: If the AttackMod can affect Lunar reaction damage, an additional subscription
-// to OnLunarReactionAttack should be added to apply the AttackMod to individual contributions
+// to OnSpecialReactionContrib should be added to apply the AttackMod to individual contributions
 //
 //	m := make([]float64, attributes.EndStatType)
 //	m[attributes.CR] = 0.12
@@ -82,7 +81,7 @@ func (c *CharWrapper) AddStatus(key string, dur int, hitlag bool) {
 //	})
 func (c *CharWrapper) AddAttackMod(mod AttackMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("attack", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
@@ -91,7 +90,9 @@ func (c *CharWrapper) AddAttackMod(mod AttackMod) {
 //	char.AddCooldownMod(character.CooldownMod{
 //		Base: modifier.NewBaseWithHitlag("buff", 10*60),
 //		Amount: func(a action.Action) float64 {
-//			if a == action.ActionSkill {
+//			switch a {
+//			case action.ActionSkill,
+//				action.ActionSpecialSkill:
 //				return -0.15
 //			}
 //			return 0
@@ -99,13 +100,13 @@ func (c *CharWrapper) AddAttackMod(mod AttackMod) {
 //	})
 func (c *CharWrapper) AddCooldownMod(mod CooldownMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("cd", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
 func (c *CharWrapper) AddDamageReductionMod(mod DamageReductionMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("dr", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
@@ -119,7 +120,7 @@ func (c *CharWrapper) AddDamageReductionMod(mod DamageReductionMod) {
 //	})
 func (c *CharWrapper) AddHealBonusMod(mod HealBonusMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("heal bonus", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
@@ -130,7 +131,7 @@ func (c *CharWrapper) AddHealBonusMod(mod HealBonusMod) {
 //		Amount: func(ai info.AttackInfo) float64 {
 //			switch ai.AttackTag {
 //			case attacks.AttackTagOverloadDamage,
-//				attacks.AttackTagBurningDamage,
+//				attacks.AttackTagBurningDamage:
 //				return 0.5
 //			}
 //			return 0
@@ -138,7 +139,7 @@ func (c *CharWrapper) AddHealBonusMod(mod HealBonusMod) {
 //	})
 func (c *CharWrapper) AddReactBonusMod(mod ReactBonusMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("react bonus", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
@@ -155,7 +156,7 @@ func (c *CharWrapper) AddReactBonusMod(mod ReactBonusMod) {
 //	})
 func (c *CharWrapper) AddStatMod(mod StatMod) {
 	mod.SetExpiry(*c.f)
-	overwrote, oldEvt := modifier.Add[modifier.Mod](&c.mods, &mod, *c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("stat", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
@@ -212,6 +213,7 @@ func (c *CharWrapper) getModDuration(key string) int {
 	}
 	return 0
 }
+
 func (c *CharWrapper) StatusDuration(key string) int { return c.getModDuration(key) }
 
 // Extend.
@@ -231,6 +233,28 @@ func (c *CharWrapper) extendMod(key string, ext int) bool {
 	return true
 }
 
+// If the status doesn't exist, adds it with the specified duration and hitlag.
+// If the status exists and has lower duration, extends it to match the new duration.
+// Otherwise does nothing
+func (c *CharWrapper) RefreshOrAddStatus(key string, dur int, hitlag bool) {
+	m := modifier.Find(&c.mods, key)
+	if m == -1 {
+		c.AddStatus(key, dur, hitlag)
+		return
+	}
+
+	if c.mods[m].Expiry() == -1 {
+		// infinite duration, nothing to refresh
+		return
+	}
+
+	if c.mods[m].Expiry()-*c.f < dur {
+		mod := c.mods[m]
+		ext := dur - (c.mods[m].Expiry() - *c.f)
+		mod.Extend(mod.Key(), c.log, c.Index(), ext)
+	}
+}
+
 func (c *CharWrapper) ExtendStatus(key string, ext int) bool { return c.extendMod(key, ext) }
 
 // Amount.
@@ -238,7 +262,7 @@ func (c *CharWrapper) ExtendStatus(key string, ext int) bool { return c.extendMo
 func (c *CharWrapper) ApplyAttackMods(a *info.AttackEvent, t info.Target) []any {
 	// skip if this is normal reaction damage
 	// we still apply attack mods for direct lunar reaction damage
-	if attacks.AttackTagNoneStat <= a.Info.AttackTag && a.Info.AttackTag < attacks.LunarReactionEndDelim {
+	if a.Info.AttackTag.IsReaction() && !a.Info.AttackTag.IsDirect() {
 		return nil
 	}
 
@@ -368,7 +392,10 @@ func (c *CharWrapper) HealBonus() float64 {
 // TODO: consider merging this with just attack mods? reaction bonus should
 // maybe just be it's own stat instead of being a separate mod really
 func (c *CharWrapper) ReactBonus(atk info.AttackInfo) float64 {
-	evt := c.log.NewEvent(atk.Abil+" [React Bonus]", glog.LogPreDamageMod, c.index)
+	var evt glog.Event
+	if c.debug {
+		evt = c.log.NewEvent(atk.Abil+" [React Bonus]", glog.LogPreDamageMod, c.index)
+	}
 	n := 0
 	amt := 0.0
 	for _, v := range c.mods {
@@ -383,7 +410,7 @@ func (c *CharWrapper) ReactBonus(atk info.AttackInfo) float64 {
 			amt += val
 			c.mods[n] = v
 			n++
-			if val != 0 {
+			if c.debug && val != 0 {
 				evt.Write(m.ModKey, val)
 			}
 		}

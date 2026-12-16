@@ -1,4 +1,14 @@
 {
+  "aethercryo": [
+    {
+      "field": ".aethercryo.frostglow",
+      "desc": "Number of Frostglow stacks the traveler has"
+    },
+    {
+      "field": ".aethercryo.icepoint",
+      "desc": "Number of Icepoint stacks the traveler has"
+    }
+  ],
   "albedo": [
     {
       "field": ".<character>.mods.albedo-a4",
@@ -153,6 +163,16 @@
       "desc": "The direction of the Blind Spot relatively to Kinich. -1 - in clock-wise direction; 1 - in counter clock-wise direction; 0 - does not exist at the moment."
     }
   ],
+  "luminecryo": [
+    {
+      "field": ".luminecryo.frostglow",
+      "desc": "Number of Frostglow stacks the traveler has"
+    },
+    {
+      "field": ".luminecryo.icepoint",
+      "desc": "Number of Icepoint stacks the traveler has"
+    }
+  ],
   "lyney": [
     {
       "field": ".lyney.propSurplusStacks",
@@ -213,6 +233,16 @@
       "desc": "Returns a number representing the previous N1 version. Possible values are: 0 = Left, 1 = Right, 2 = Twirl."
     }
   ],
+  "odette": [
+    {
+      "field": ".odette.a1-stacks-other",
+      "desc": "Current number of A1 stacks on other characters"
+    },
+    {
+      "field": ".odette.a1-stacks-self",
+      "desc": "Current number of A1 stacks on Odette"
+    }
+  ],
   "shikanoinheizou": [
     {
       "field": ".heizou.declension",
@@ -237,6 +267,16 @@
       "desc": "Number of Void Rifts on the field."
     }
   ],
+  "vodyanitsa": [
+    {
+      "field": ".vodyanitsa.chorus",
+      "desc": "Number of Chorus stacks that Vodyanitsa has."
+    },
+    {
+      "field": ".vodyanitsa.lead-vocal",
+      "desc": "Number of Lead Vocal stacks that Vodyanitsa has."
+    }
+  ],
   "wanderer": [
     {
       "field": ".wanderer.skydweller-points",
@@ -247,6 +287,10 @@
     {
       "field": ".wriothesley.gracious-rebuke",
       "desc": "Whether Wriothesley currently has a Gracious Rebuke or not."
+    },
+    {
+      "field": ".wriothesley.gracious-rebuke-unveiling",
+      "desc": "Whether Wriothesley currently has Gracious Rebuke: Unveiling or not."
     }
   ],
   "xianyun": [
@@ -271,6 +315,12 @@
     {
       "field": ".zhongli.shielded",
       "desc": "Evaluates to 1 if player is currently shielded"
+    }
+  ],
+  "zibai": [
+    {
+      "field": ".zibai.radiance",
+      "desc": "Number of current Phase Shift Radiance points"
     }
   ]
 }

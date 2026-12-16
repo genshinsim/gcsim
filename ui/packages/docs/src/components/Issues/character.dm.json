@@ -8,11 +8,20 @@
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"
   ],
+  "iansan": [
+    "Movement must be provided by the user in the action params or by using the `movement` system function to generate Nightsoul points."
+  ],
+  "jahoda": [
+    "Smoke Bomb skill is not implemented, since it only trigger when no enemies are nearby."
+  ],
   "kinich": [
     "The actual Kinich's circular movement is not simulated, so Loop Shots/Scalespiker Cannon will damage the Primary target, which does not depend on attack angle."
   ],
   "lauma": [
     "Spirit envoy state jump is not implemented."
+  ],
+  "mualani": [
+    "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"

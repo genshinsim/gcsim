@@ -8,7 +8,6 @@ import (
 
 	"github.com/genshinsim/gcsim/internal/template/crystallize"
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -39,6 +38,7 @@ func (e *Eval) initSysFuncs(env *Env) {
 	e.addSysFunc("is_target_dead", e.isTargetDead, env)
 	e.addSysFunc("pick_up_crystallize", e.pickUpCrystallize, env)
 	e.addSysFunc("set_starting_verdant_dew", e.setStartingVerdantDew, env)
+	e.addSysFunc("movement", e.movement, env)
 
 	// math
 	e.addSysFunc("sin", e.sin, env)
@@ -56,7 +56,7 @@ func (e *Eval) addSysFunc(name string, f func(c *ast.CallExpr, env *Env) (Obj, e
 		Body: f,
 		Env:  NewEnv(env),
 	}
-	env.varMap[name] = &obj
+	env.set(name, &obj)
 }
 
 func (e *Eval) print(c *ast.CallExpr, env *Env) (Obj, error) {
@@ -112,12 +112,11 @@ func (e *Eval) wait(c *ast.CallExpr, env *Env) (Obj, error) {
 		return &null{}, nil
 	}
 
-	e.sendWork(&action.Eval{
+	// block until sim is done with the action; unless we're done
+	err = e.sendAction(c.Pos, &action.Eval{
 		Action: action.ActionWait,
 		Param:  map[string]int{"f": int(f)},
 	})
-	// block until sim is done with the action; unless we're done
-	err = e.waitForNext()
 	if err != nil {
 		return nil, err
 	}
@@ -138,12 +137,11 @@ func (e *Eval) delay(c *ast.CallExpr, env *Env) (Obj, error) {
 		return &null{}, nil
 	}
 
-	e.sendWork(&action.Eval{
+	// block until sim is done with the action; unless we're done
+	err = e.sendAction(c.Pos, &action.Eval{
 		Action: action.ActionDelay,
 		Param:  map[string]int{"f": int(f)},
 	})
-	// block until sim is done with the action; unless we're done
-	err = e.waitForNext()
 	if err != nil {
 		return nil, err
 	}
@@ -312,8 +310,11 @@ func (e *Eval) pickUpCrystallize(c *ast.CallExpr, env *Env) (Obj, error) {
 	name := objs[0].(*strval)
 
 	// check if element is vaild
-	pickupEle := attributes.StringToEle(name.str)
-	if pickupEle == attributes.UnknownElement && name.str != "any" {
+	var pickAny bool
+	pickupEle, ok := ast.EleKeys[name.str]
+	if name.str == "any" {
+		pickAny = true
+	} else if !ok {
 		return nil, ast.NewErrorf(e.file.Position(c.Pos), "pick_up_crystallize argument element %v is not a valid element", name.str)
 	}
 
@@ -325,7 +326,7 @@ func (e *Eval) pickUpCrystallize(c *ast.CallExpr, env *Env) (Obj, error) {
 			continue
 		}
 		// skip if shard not specified element
-		if pickupEle != attributes.UnknownElement && shard.Shield.Ele != pickupEle {
+		if !pickAny && shard.Shield.Ele != pickupEle {
 			continue
 		}
 		// try to pick up shard and stop if succeeded
@@ -357,6 +358,22 @@ func (e *Eval) setStartingVerdantDew(c *ast.CallExpr, env *Env) (Obj, error) {
 	}
 
 	e.Core.Player.SetVerdantDew(int(f))
+	return &null{}, nil
+}
+
+func (e *Eval) movement(c *ast.CallExpr, env *Env) (Obj, error) {
+	objs, err := e.validateArguments(c, env, typNum)
+	if err != nil {
+		return nil, err
+	}
+	f := ntof(objs[0].(*number))
+
+	if f < 0 {
+		return nil, fmt.Errorf("invalid value for movement, expected non-negative number, got %v", f)
+	}
+
+	e.Core.Events.Emit(event.OnMovement, f)
+
 	return &null{}, nil
 }
 
@@ -435,7 +452,9 @@ func (e *Eval) setOnTick(c *ast.CallExpr, env *Env) (Obj, error) {
 	fn := objs[0].(*funcval)
 
 	e.Core.Events.Subscribe(event.OnTick, func(args ...any) {
+		e.inOnTick = true
 		_, err := e.evalNode(fn.Body, env)
+		e.inOnTick = false
 		if err != nil {
 			// handle the error
 			e.err = err
@@ -471,21 +490,19 @@ func (e *Eval) executeAction(c *ast.CallExpr, env *Env) (Obj, error) {
 
 	// if char is not on field then we need to send an implicit swap
 	if charKey != e.Core.Player.ActiveChar().Base.Key {
-		e.sendWork(&action.Eval{
+		err = e.sendAction(c.Pos, &action.Eval{
 			Char:   charKey,
 			Action: action.ActionSwap,
 		})
-		err = e.waitForNext()
 		if err != nil {
 			return nil, err
 		}
 	}
-	e.sendWork(&action.Eval{
+	err = e.sendAction(c.Pos, &action.Eval{
 		Char:   charKey,
 		Action: actionKey,
 		Param:  params,
 	})
-	err = e.waitForNext()
 	if err != nil {
 		return nil, err
 	}

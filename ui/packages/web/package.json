@@ -1,23 +1,29 @@
 {
-  "name": "@gcsim/web",
-  "packageManager": "yarn@3.2.4",
-  "private": true,
-  "scripts": {
-    "dev": "vite --host",
-    "build": "vite build",
-    "preview": "yarn run build && vite preview --host"
-  },
-  "dependencies": {
-    "@blueprintjs/core": "^4.11.4",
-    "@gcsim/executors": "workspace:^",
-    "@gcsim/ui": "workspace:^",
-    "@gcsim/utils": "workspace:^"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^3.1.0",
-    "git-rev-sync": "^3.0.2",
-    "rollup-plugin-visualizer": "^5.8.3",
-    "vite": "^4.1.1",
-    "vite-tsconfig-paths": "^4.0.5"
-  }
+	"name": "@gcsim/web",
+	"private": true,
+	"scripts": {
+		"dev": "vite --host",
+		"build": "vite build",
+		"preview": "pnpm run build && vite preview --host",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@gcsim/executors": "workspace:^",
+		"@gcsim/localization": "workspace:^",
+		"@gcsim/primitives": "workspace:^",
+		"@gcsim/ui": "workspace:^",
+		"@gcsim/utils": "workspace:^",
+		"react": "^19.3.0",
+		"react-dom": "^19.3.0",
+		"react-i18next": "^17.0.14"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.3",
+		"@tanstack/router-plugin": "^1.168.41",
+		"@vitejs/plugin-react": "^6",
+		"git-rev-sync": "^3.0.2",
+		"rollup-plugin-visualizer": "^5.8.3",
+		"tailwindcss": "^4.3.3",
+		"vite": "^8"
+	}
 }

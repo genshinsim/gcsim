@@ -1,41 +1,46 @@
-import { Switch } from "@blueprintjs/core";
+import { Label, Switch } from "@gcsim/primitives";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import ServerMode from "./ServerMode";
 import WasmMode from "./WasmMode";
-import { useTranslation } from "react-i18next";
 
 const serverModeKey = "use-server-mode";
 
-const App = ({}) => {
-  const { t } = useTranslation();
-  const [serverMode, setServerMode] = React.useState<boolean>((): boolean => {
-    return localStorage.getItem(serverModeKey) === "true";
-  });
-  React.useEffect(() => {
-    localStorage.setItem(serverModeKey, serverMode.toString());
-  }, [serverMode]);
+const App = () => {
+	const { t } = useTranslation();
+	const [serverMode, setServerMode] = React.useState<boolean>((): boolean => {
+		return localStorage.getItem(serverModeKey) === "true";
+	});
+	React.useEffect(() => {
+		localStorage.setItem(serverModeKey, serverMode.toString());
+	}, [serverMode]);
 
-  const children = (
-    <Switch
-      checked={serverMode}
-      onChange={() => setServerMode(!serverMode)}
-      labelElement={
-        <span>
-          {t<string>(serverMode ? "simple.server_mode_disable" : "simple.server_mode_enable")}
-        </span>
-      }
-    />
-  );
+	const serverSwitch = (
+		<div className="flex items-center gap-2">
+			<Switch
+				id="server-mode-switch"
+				checked={serverMode}
+				onCheckedChange={setServerMode}
+			/>
+			<Label htmlFor="server-mode-switch">
+				{t(
+					serverMode
+						? "simple.server_mode_disable"
+						: "simple.server_mode_enable",
+				)}
+			</Label>
+		</div>
+	);
 
-  return (
-    <>
-      {serverMode ? (
-        <ServerMode children={children} />
-      ) : (
-        <WasmMode children={children} />
-      )}
-    </>
-  );
+	return (
+		<>
+			{serverMode ? (
+				<ServerMode>{serverSwitch}</ServerMode>
+			) : (
+				<WasmMode>{serverSwitch}</WasmMode>
+			)}
+		</>
+	);
 };
 
 export default App;

@@ -66,6 +66,7 @@ const (
 	GladiatorsFinale                              // gladiatorsfinale
 	GoldenTroupe                                  // goldentroupe
 	HeartOfDepth                                  // heartofdepth
+	HeartOfTheFurnace                             // heartofthefurnace
 	HuskOfOpulentDreams                           // huskofopulentdreams
 	Instructor                                    // instructor
 	Lavawalker                                    // lavawalker
@@ -82,6 +83,7 @@ const (
 	PaleFlame                                     // paleflame
 	ResolutionOfSojourner                         // resolutionofsojourner
 	RetracingBolide                               // retracingbolide
+	ScarletProof                                  // scarletproof
 	Scholar                                       // scholar
 	ScrollOfTheHeroOfCinderCity                   // scrolloftheheroofcindercity
 	ShimenawasReminiscence                        // shimenawasreminiscence
@@ -124,6 +126,7 @@ var _SetNames = [...]string{
 	"gladiatorsfinale",
 	"goldentroupe",
 	"heartofdepth",
+	"heartofthefurnace",
 	"huskofopulentdreams",
 	"instructor",
 	"lavawalker",
@@ -140,6 +143,7 @@ var _SetNames = [...]string{
 	"paleflame",
 	"resolutionofsojourner",
 	"retracingbolide",
+	"scarletproof",
 	"scholar",
 	"scrolloftheheroofcindercity",
 	"shimenawasreminiscence",
@@ -182,6 +186,7 @@ var _SetValues = [...]Set{
 	GladiatorsFinale,
 	GoldenTroupe,
 	HeartOfDepth,
+	HeartOfTheFurnace,
 	HuskOfOpulentDreams,
 	Instructor,
 	Lavawalker,
@@ -198,6 +203,7 @@ var _SetValues = [...]Set{
 	PaleFlame,
 	ResolutionOfSojourner,
 	RetracingBolide,
+	ScarletProof,
 	Scholar,
 	ScrollOfTheHeroOfCinderCity,
 	ShimenawasReminiscence,

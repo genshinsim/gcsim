@@ -284,6 +284,18 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Circlet: "UI_RelicIcon_15016_3",
 		},
 	},
+	keys.HeartOfTheFurnace: {
+		SetId:     15048,
+		TextMapId: 1035953267,
+		Key:       "heartofthefurnace",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_15048_4",
+			Plume:   "UI_RelicIcon_15048_2",
+			Sands:   "UI_RelicIcon_15048_5",
+			Goblet:  "UI_RelicIcon_15048_1",
+			Circlet: "UI_RelicIcon_15048_3",
+		},
+	},
 	keys.HuskOfOpulentDreams: {
 		SetId:     15021,
 		TextMapId: 2546254299,
@@ -474,6 +486,18 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Sands:   "UI_RelicIcon_15015_5",
 			Goblet:  "UI_RelicIcon_15015_1",
 			Circlet: "UI_RelicIcon_15015_3",
+		},
+	},
+	keys.ScarletProof: {
+		SetId:     15047,
+		TextMapId: 3710268723,
+		Key:       "scarletproof",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_15047_4",
+			Plume:   "UI_RelicIcon_15047_2",
+			Sands:   "UI_RelicIcon_15047_5",
+			Goblet:  "UI_RelicIcon_15047_1",
+			Circlet: "UI_RelicIcon_15047_3",
 		},
 	},
 	keys.Scholar: {

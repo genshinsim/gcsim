@@ -1,18 +1,13 @@
-name: "Deploy UI"
-description: "builds and deploys the gcsim UI to cloudflare. Assumes yarn setup has already ran"
+name: "Build UI"
+description: "builds the gcsim UI into ui/packages/web/dist for the consolidated Worker to upload as assets. Assumes pnpm setup has already ran"
 inputs:
-  apiToken:
-    required: true
-    description: cloudflare api token
-  accountId:
-    required: true
-    description: cloudflare account id
-  gitHubToken:
-    required: true
-    description: github token
   branch:
     required: true
     description: name of the branch
+  hide-kqm-db:
+    required: false
+    default: ""
+    description: '"true" hides the KQM DB section on the homepage'
 
 runs:
   using: composite
@@ -20,21 +15,12 @@ runs:
   - name: Build UI
     working-directory: ./ui
     shell: bash
-    run: yarn build:web
+    run: pnpm build:web
     env:
       VITE_BRANCH: ${{ inputs.branch }}
+      VITE_HIDE_KQM_DB: ${{ inputs.hide-kqm-db }}
 
   - name: List UI dist
     working-directory: ./ui/packages/web/dist
     shell: bash
     run: ls -lh
-  
-  - name: Publish to Cloudflare Pages
-    uses: cloudflare/pages-action@1
-    with:
-      apiToken: ${{ inputs.apiToken }}
-      accountId: ${{ inputs.accountId }}
-      gitHubToken: ${{ inputs.gitHubToken }}
-      projectName: gcsim
-      branch: ${{ inputs.branch }}
-      directory: ./ui/packages/web/dist

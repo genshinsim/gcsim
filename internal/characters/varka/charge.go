@@ -18,7 +18,7 @@ var (
 
 	azureDevourFrames             []int
 	azureDevourHitmarks           = []int{40, 40, 40 + 20, 40 + 20}
-	azureDevourHitlagHaltFrames   = []float64{0.0, 0.9, 0.0, 0.9}
+	azureDevourHitlagHaltFrames   = []float64{0.0, 0.09, 0.0, 0.09}
 	azureDevourCanBeDefenseHalted = []bool{false, true, false, true}
 	azureDevourPoiseDmg           = []float64{39, 21, 39, 21}
 )
@@ -93,7 +93,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 }
 
 func (c *char) skillCharge() (action.Info, error) {
-	if c.fourWindsCharges() > 0 || c.c6FreeCA() {
+	if c.useSpecialSkill() && (c.Charges(action.ActionSpecialSkill) > 0 || c.c6FreeCA()) {
 		return c.skillAzureDevour(c.c6FreeCA())
 	}
 
@@ -121,7 +121,7 @@ func (c *char) skillCharge() (action.Info, error) {
 			Element:            ele[i],
 			IgnoreInfusion:     ele[i] != attributes.Physical,
 			Durability:         25,
-			Mult:               charge[i][c.TalentLvlSkill()] * c.a1SkillMulti(),
+			Mult:               skillCharge[i][c.TalentLvlSkill()] * c.a1SkillMulti(),
 			HitlagHaltFrames:   chargeHitlagHaltFrames[i] * 60,
 			HitlagFactor:       0.01,
 			CanBeDefenseHalted: chargeCanBeDefenseHalted[i],
@@ -195,8 +195,10 @@ func (c *char) skillAzureDevour(c6Free bool) (action.Info, error) {
 		)
 	}
 	if !c6Free {
-		c.useFourWindsCharge()
+		c.SetCD(action.ActionSpecialSkill, 11*60)
 		c.c6OnSkillCA()
+	} else {
+		c.c6OnFreeCA()
 	}
 
 	c.c2OnSpecialSkill()

@@ -1,0 +1,80 @@
+/*
+ * Shared Tailwind v4 theme for the gcsim UI workspace.
+ *
+ * Imported once per build by each package's CSS entrypoint (or `@reference`d
+ * from files that only need `@apply`). Automatic source detection is disabled
+ * via `source(none)`; the `@source` list below mirrors the cross-package
+ * content globs the old JS config carried, so classes used in one package but
+ * defined in another are still emitted.
+ */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./theme.css";
+
+@source "./components/src";
+@source "./primitives/src";
+@source "./ui/src";
+@source "./db/src";
+@source "./storybook/src";
+@source "./embed/src";
+@source "./web/src";
+
+@theme {
+	/* Extra breakpoints on top of the v4 defaults (sm/md/lg/xl/2xl match).
+	 * Declared in rem to match the v4 default breakpoints: the cascade sorts
+	 * media queries by value, and mixing px with the defaults' rem makes the
+	 * px ones sort out of order (e.g. sm@40rem landing after hd/wide), so a
+	 * later, smaller breakpoint wins on wide screens. */
+	--breakpoint-xs: 25rem; /* 400px */
+	--breakpoint-hd: 62.5rem; /* 1000px */
+	--breakpoint-wide: 72.5rem; /* 1160px */
+
+	/* spacing overrides */
+	--spacing-320: 320px;
+	--spacing-280: 280px;
+
+	/* min-width scale (min-w-* reads from the container namespace) */
+	--container-wsm: 600px;
+	--container-wmd: 700px;
+	--container-wlg: 950px;
+	--container-wxl: 1100px;
+
+	/* hand-written blueprint literals */
+	--color-bp-header-color: #394b59;
+	--color-bp-card-color: #30404d;
+	--color-bp-bg: #293742;
+
+	/* page background */
+	--color-page: #1c2127;
+
+	/* element colours */
+	--color-anemo: #61dbbb;
+	--color-geo: #f8ba4e;
+	--color-electro: #b25dcd;
+	--color-hydro: #2f63d4;
+	--color-pyro: #bf2818;
+	--color-cryo: #77a2e6;
+	--color-dendro: #a5c83b;
+
+	/* accordion animation (shadcn) */
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
+
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
+}
+

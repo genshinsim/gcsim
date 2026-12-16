@@ -44,6 +44,7 @@ func _comptime_Char() {
 const (
 	NoChar            Char = iota //
 	AetherAnemo                   // aetheranemo
+	AetherCryo                    // aethercryo
 	AetherDendro                  // aetherdendro
 	AetherElectro                 // aetherelectro
 	AetherGeo                     // aethergeo
@@ -53,6 +54,7 @@ const (
 	Albedo                        // albedo
 	Alhaitham                     // alhaitham
 	Aloy                          // aloy
+	Alyosha                       // alyosha
 	Amber                         // amber
 	AratakiItto                   // aratakiitto
 	Arlecchino                    // arlecchino
@@ -89,7 +91,11 @@ const (
 	Ganyu                         // ganyu
 	Gorou                         // gorou
 	HuTao                         // hutao
+	Iansan                        // iansan
+	Ifa                           // ifa
+	Illuga                        // illuga
 	Ineffa                        // ineffa
+	Jahoda                        // jahoda
 	Jean                          // jean
 	KaedeharaKazuha               // kaedeharakazuha
 	Kaeya                         // kaeya
@@ -107,6 +113,7 @@ const (
 	Layla                         // layla
 	Lisa                          // lisa
 	LumineAnemo                   // lumineanemo
+	LumineCryo                    // luminecryo
 	LumineDendro                  // luminedendro
 	LumineElectro                 // lumineelectro
 	LumineGeo                     // luminegeo
@@ -125,11 +132,14 @@ const (
 	Nilou                         // nilou
 	Ningguang                     // ningguang
 	Noelle                        // noelle
+	Odette                        // odette
 	Ororon                        // ororon
+	Prune                         // prune
 	Qiqi                          // qiqi
 	RaidenShogun                  // raidenshogun
 	Razor                         // razor
 	Rosaria                       // rosaria
+	Sandrone                      // sandrone
 	SangonomiyaKokomi             // sangonomiyakokomi
 	Sayu                          // sayu
 	Sethos                        // sethos
@@ -144,6 +154,7 @@ const (
 	Varesa                        // varesa
 	Varka                         // varka
 	Venti                         // venti
+	Vodyanitsa                    // vodyanitsa
 	Wanderer                      // wanderer
 	Wriothesley                   // wriothesley
 	Xiangling                     // xiangling
@@ -160,12 +171,14 @@ const (
 	YumemizukiMizuki              // yumemizukimizuki
 	YunJin                        // yunjin
 	Zhongli                       // zhongli
+	Zibai                         // zibai
 	InvalidChar                   // invalidchar
 )
 
 var _CharNames = [...]string{
 	"",
 	"aetheranemo",
+	"aethercryo",
 	"aetherdendro",
 	"aetherelectro",
 	"aethergeo",
@@ -175,6 +188,7 @@ var _CharNames = [...]string{
 	"albedo",
 	"alhaitham",
 	"aloy",
+	"alyosha",
 	"amber",
 	"aratakiitto",
 	"arlecchino",
@@ -211,7 +225,11 @@ var _CharNames = [...]string{
 	"ganyu",
 	"gorou",
 	"hutao",
+	"iansan",
+	"ifa",
+	"illuga",
 	"ineffa",
+	"jahoda",
 	"jean",
 	"kaedeharakazuha",
 	"kaeya",
@@ -229,6 +247,7 @@ var _CharNames = [...]string{
 	"layla",
 	"lisa",
 	"lumineanemo",
+	"luminecryo",
 	"luminedendro",
 	"lumineelectro",
 	"luminegeo",
@@ -247,11 +266,14 @@ var _CharNames = [...]string{
 	"nilou",
 	"ningguang",
 	"noelle",
+	"odette",
 	"ororon",
+	"prune",
 	"qiqi",
 	"raidenshogun",
 	"razor",
 	"rosaria",
+	"sandrone",
 	"sangonomiyakokomi",
 	"sayu",
 	"sethos",
@@ -266,6 +288,7 @@ var _CharNames = [...]string{
 	"varesa",
 	"varka",
 	"venti",
+	"vodyanitsa",
 	"wanderer",
 	"wriothesley",
 	"xiangling",
@@ -282,12 +305,14 @@ var _CharNames = [...]string{
 	"yumemizukimizuki",
 	"yunjin",
 	"zhongli",
+	"zibai",
 	"invalidchar",
 }
 
 var _CharValues = [...]Char{
 	NoChar,
 	AetherAnemo,
+	AetherCryo,
 	AetherDendro,
 	AetherElectro,
 	AetherGeo,
@@ -297,6 +322,7 @@ var _CharValues = [...]Char{
 	Albedo,
 	Alhaitham,
 	Aloy,
+	Alyosha,
 	Amber,
 	AratakiItto,
 	Arlecchino,
@@ -333,7 +359,11 @@ var _CharValues = [...]Char{
 	Ganyu,
 	Gorou,
 	HuTao,
+	Iansan,
+	Ifa,
+	Illuga,
 	Ineffa,
+	Jahoda,
 	Jean,
 	KaedeharaKazuha,
 	Kaeya,
@@ -351,6 +381,7 @@ var _CharValues = [...]Char{
 	Layla,
 	Lisa,
 	LumineAnemo,
+	LumineCryo,
 	LumineDendro,
 	LumineElectro,
 	LumineGeo,
@@ -369,11 +400,14 @@ var _CharValues = [...]Char{
 	Nilou,
 	Ningguang,
 	Noelle,
+	Odette,
 	Ororon,
+	Prune,
 	Qiqi,
 	RaidenShogun,
 	Razor,
 	Rosaria,
+	Sandrone,
 	SangonomiyaKokomi,
 	Sayu,
 	Sethos,
@@ -388,6 +422,7 @@ var _CharValues = [...]Char{
 	Varesa,
 	Varka,
 	Venti,
+	Vodyanitsa,
 	Wanderer,
 	Wriothesley,
 	Xiangling,
@@ -404,5 +439,6 @@ var _CharValues = [...]Char{
 	YumemizukiMizuki,
 	YunJin,
 	Zhongli,
+	Zibai,
 	InvalidChar,
 }

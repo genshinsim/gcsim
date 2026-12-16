@@ -26,6 +26,9 @@
   "astralvulturescrimsonplumage": [
     "avcp"
   ],
+  "ateaspoonoftranscendence": [
+    "teaspoon"
+  ],
   "athameartis": [
     "athame"
   ],
@@ -50,11 +53,17 @@
     "beginner",
     "beginners"
   ],
+  "beyondthechrysalis": [
+    "chrysalis"
+  ],
   "bloodsoakedruins": [
     "bloodsoaked"
   ],
   "bloodtaintedgreatsword": [
     "bloodtainted"
+  ],
+  "breezebornerefrain": [
+    "breezeborne"
   ],
   "calamityofeshu": [
     "eshu"
@@ -70,6 +79,9 @@
   ],
   "compoundbow": [
     "compound"
+  ],
+  "covenantoffrostandsnow": [
+    "covenant"
   ],
   "cranesechoingcall": [
     "crane"
@@ -99,6 +111,9 @@
   "everlastingmoonglow": [
     "donut",
     "moonglow"
+  ],
+  "exaiphanesblade": [
+    "exaiphanes"
   ],
   "fadingtwilight": [
     "twilight"
@@ -143,6 +158,9 @@
   "forestregalia": [
     "regalia"
   ],
+  "forgedbythegoldenmelody": [
+    "goldenmelody"
+  ],
   "freedomsworn": [
     "freedom",
     "fs"
@@ -159,6 +177,13 @@
   ],
   "harbingerofdawn": [
     "harbinger"
+  ],
+  "hereticsmoltenblade": [
+    "heretics",
+    "hmb"
+  ],
+  "hymnofthemaelstrom": [
+    "maelstrom"
   ],
   "ibispiercer": [
     "ibis"
@@ -181,6 +206,9 @@
   ],
   "kitaincrossspear": [
     "kitain"
+  ],
+  "lightbearingmoonshard": [
+    "lightbearing"
   ],
   "lightoffoliarincision": [
     "foliar",
@@ -358,6 +386,10 @@
   "starcallerswatch": [
     "scw"
   ],
+  "starsealededict": [
+    "edict",
+    "starsealed"
+  ],
   "summitshaper": [
     "summit"
   ],
@@ -455,8 +487,14 @@
   "wavebreakersfin": [
     "wavebreaker"
   ],
+  "whitelakefrostfeather": [
+    "frostfeather"
+  ],
   "windblumeode": [
     "ode"
+  ],
+  "wintersheavyheart": [
+    "whh"
   ],
   "wolfsgravestone": [
     "gravestone",

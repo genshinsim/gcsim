@@ -13,13 +13,13 @@ import (
 type Handler struct {
 	shields []Shield
 	log     glog.Logger
-	events  event.Eventter
+	events  *event.Handler
 	f       *int
 
 	shieldBonusMods []shieldBonusMod
 }
 
-func New(f *int, log glog.Logger, events event.Eventter) *Handler {
+func New(f *int, log glog.Logger, events *event.Handler) *Handler {
 	h := &Handler{
 		shields:         make([]Shield, 0, EndType),
 		log:             log,
@@ -143,7 +143,14 @@ func (h *Handler) OnDamage(char, active int, dmg float64, ele attributes.Element
 	return mintaken
 }
 
+// Tick runs every frame; with no shields there is nothing to expire, and the check inlines.
 func (h *Handler) Tick() {
+	if len(h.shields) > 0 {
+		h.tick()
+	}
+}
+
+func (h *Handler) tick() {
 	n := 0
 	broken := make([]Shield, 0)
 	for _, v := range h.shields {

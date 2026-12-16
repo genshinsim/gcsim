@@ -14,14 +14,13 @@ const (
 
 // this has to be checked after the animation handler, since the task is set by the handler
 func (h *Handler) verdantDewTick() {
-	if h.verdantDew >= 3 {
+	if h.verdantDew >= 3 || h.verdantDewExpiryFrame < *h.F {
 		return
 	}
+	h.verdantDewGen()
+}
 
-	if h.verdantDewExpiryFrame < *h.F {
-		return
-	}
-
+func (h *Handler) verdantDewGen() {
 	if h.verdantDewExpiryFrame == *h.F {
 		h.Log.NewEvent("verdant dew generation stopped", glog.LogElementEvent, -1)
 	}
@@ -41,7 +40,7 @@ func (h *Handler) OnLunarBloom() {
 // sets verdant dew to an amt between 0 and 3, inclusive.
 func (h *Handler) SetVerdantDew(amt int) {
 	h.verdantDew = max(min(amt, 3), 0)
-	h.Log.NewEvent(fmt.Sprintf("verdant dew set to %v", h.moonridgeDew), glog.LogElementEvent, -1)
+	h.Log.NewEvent(fmt.Sprintf("verdant dew set to %v", h.verdantDew), glog.LogElementEvent, -1)
 }
 
 func (h *Handler) AddVerdantDew() {

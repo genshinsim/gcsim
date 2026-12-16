@@ -44,9 +44,7 @@ type char struct {
 
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
-	t := tmpl.New(s)
-
-	t.CharWrapper = w
+	t := tmpl.NewWithWrapper(s, w)
 	c.Character = t
 
 	c.EnergyMax = 0
@@ -107,8 +105,29 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 			return true, action.NoFailure
 		}
 		return c.Character.ActionReady(a, p)
+	case action.ActionCharge:
+		if c.nightsoulState.HasBlessing() && c.armamentState == bike {
+			if !c.canBeginBikedCharge(p) {
+				return false, action.InsufficientStamina
+			}
+		}
 	}
 	return c.Character.ActionReady(a, p)
+}
+
+func (c *char) canBeginBikedCharge(p map[string]int) bool {
+	if c.Core.Player.CurrentState() != action.ChargeAttackState || c.caState.StartFrame == 0 {
+		bufferedFrames, ok := p["buffered"]
+		if !ok {
+			bufferedFrames = maxBufferedBikeChargeFrames
+		}
+		bufferedFrames = maxBufferedBikeChargeFrames - c.GetSkippedWindupFrames(bufferedFrames)
+		if c.GetRemainingNightSoulDuration() < bufferedFrames {
+			// If unable to perform a biked charge, must wait until physical charge is ready
+			return false
+		}
+	}
+	return true
 }
 
 func (c *char) onExitField() {

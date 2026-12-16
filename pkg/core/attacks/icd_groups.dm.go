@@ -13,6 +13,7 @@ const (
 	ICDGroupAinoBurstMoonHit
 	ICDGroupAlhaithamExtraAttack
 	ICDGroupAlhaithamProjectionAttack
+	ICDGroupAlyoshaBurst
 	ICDGroupAmber
 	ICDGroupArlecchinoElementalArt
 	ICDGroupAyakaExtraAttack
@@ -38,6 +39,10 @@ const (
 	ICDGroupEscoffierSkill
 	ICDGroupFischl
 	ICDGroupFurinaSalonSolitaire
+	ICDGroupIfaSedationMark
+	ICDGroupIfaSkillHit
+	ICDGroupJahodaBurst
+	ICDGroupJahodaCons
 	ICDGroupKinichLoopShot
 	ICDGroupKinichScalespikerCannon
 	ICDGroupLanyanRingAttack
@@ -48,11 +53,14 @@ const (
 	ICDGroupNahidaSkill
 	ICDGroupNaviaBurst
 	ICDGroupNilou
+	ICDGroupOdetteDanceDuo
 	ICDGroupOroronElementalBurst
+	ICDGroupSandroneSweepingFire
 	ICDGroupSigewinne
 	ICDGroupSigewinneBurst
 	ICDGroupTighnari
 	ICDGroupTravelerBurst
+	ICDGroupTravelerCryoIcicle
 	ICDGroupTravelerDewdrop
 	ICDGroupVenti
 	ICDGroupWandererA4
@@ -74,6 +82,7 @@ var ICDGroupResetTimer = []int{
 	ICDGroupAinoBurstMoonHit:          108,  // 1.8s
 	ICDGroupAlhaithamExtraAttack:      120,  // 2s
 	ICDGroupAlhaithamProjectionAttack: 720,  // 12s
+	ICDGroupAlyoshaBurst:              96,   // 1.6s
 	ICDGroupAmber:                     60,   // 1s
 	ICDGroupArlecchinoElementalArt:    600,  // 10s
 	ICDGroupAyakaExtraAttack:          30,   // 0.5s
@@ -99,6 +108,10 @@ var ICDGroupResetTimer = []int{
 	ICDGroupEscoffierSkill:            90,   // 1.5s
 	ICDGroupFischl:                    300,  // 5s
 	ICDGroupFurinaSalonSolitaire:      1800, // 30s
+	ICDGroupIfaSedationMark:           120,  // 2s
+	ICDGroupIfaSkillHit:               720,  // 12s
+	ICDGroupJahodaBurst:               900,  // 15s
+	ICDGroupJahodaCons:                900,  // 15s
 	ICDGroupKinichLoopShot:            120,  // 2s
 	ICDGroupKinichScalespikerCannon:   72,   // 1.2s
 	ICDGroupLanyanRingAttack:          150,  // 2.5s
@@ -109,11 +122,14 @@ var ICDGroupResetTimer = []int{
 	ICDGroupNahidaSkill:               60,   // 1s
 	ICDGroupNaviaBurst:                720,  // 12s
 	ICDGroupNilou:                     114,  // 1.9s
+	ICDGroupOdetteDanceDuo:            180,  // 3s
 	ICDGroupOroronElementalBurst:      180,  // 3s
+	ICDGroupSandroneSweepingFire:      84,   // 1.4s
 	ICDGroupSigewinne:                 120,  // 2s
 	ICDGroupSigewinneBurst:            114,  // 1.9s
 	ICDGroupTighnari:                  150,  // 2.5s
 	ICDGroupTravelerBurst:             480,  // 8s
+	ICDGroupTravelerCryoIcicle:        150,  // 2.5s
 	ICDGroupTravelerDewdrop:           90,   // 1.5s
 	ICDGroupVenti:                     60,   // 1s
 	ICDGroupWandererA4:                60,   // 1s
@@ -135,6 +151,7 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupAinoBurstMoonHit:          {1.0, 0.0, 0.0, 0.0},
 	ICDGroupAlhaithamExtraAttack:      {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupAlhaithamProjectionAttack: {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
+	ICDGroupAlyoshaBurst:              {1.0, 0.0},
 	ICDGroupAmber:                     {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
 	ICDGroupArlecchinoElementalArt:    {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupAyakaExtraAttack:          {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -160,6 +177,10 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupEscoffierSkill:            {1.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupFischl:                    {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
 	ICDGroupFurinaSalonSolitaire:      {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
+	ICDGroupIfaSedationMark:           {1.0, 0.0},
+	ICDGroupIfaSkillHit:               {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
+	ICDGroupJahodaBurst:               {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+	ICDGroupJahodaCons:                {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
 	ICDGroupKinichLoopShot:            {1.0, 0.0, 0.0, 0.0},
 	ICDGroupKinichScalespikerCannon:   {1.0, 0.0, 0.0, 0.0},
 	ICDGroupLanyanRingAttack:          {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
@@ -170,11 +191,14 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupNahidaSkill:               {1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupNaviaBurst:                {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
 	ICDGroupNilou:                     {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+	ICDGroupOdetteDanceDuo:            {1.0, 0.0, 0.0, 0.0},
 	ICDGroupOroronElementalBurst:      {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+	ICDGroupSandroneSweepingFire:      {1.0, 0.0},
 	ICDGroupSigewinne:                 {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupSigewinneBurst:            {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupTighnari:                  {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
 	ICDGroupTravelerBurst:             {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
+	ICDGroupTravelerCryoIcicle:        {1.0, 0.0, 0.0, 0.0},
 	ICDGroupTravelerDewdrop:           {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupVenti:                     {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
 	ICDGroupWandererA4:                {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -196,6 +220,7 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupAinoBurstMoonHit:          {1.0, 1.0, 1.0, 1.0},
 	ICDGroupAlhaithamExtraAttack:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupAlhaithamProjectionAttack: {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupAlyoshaBurst:              {1.0, 1.0, 1.0, 1.0},
 	ICDGroupAmber:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupArlecchinoElementalArt:    {1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupAyakaExtraAttack:          {1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -221,6 +246,10 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupEscoffierSkill:            {1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupFischl:                    {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupFurinaSalonSolitaire:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupIfaSedationMark:           {1.0, 1.0},
+	ICDGroupIfaSkillHit:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupJahodaBurst:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupJahodaCons:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupKinichLoopShot:            {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupKinichScalespikerCannon:   {1.0, 1.0, 1.0, 1.0},
 	ICDGroupLanyanRingAttack:          {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
@@ -231,11 +260,14 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupNahidaSkill:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupNaviaBurst:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupNilou:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupOdetteDanceDuo:            {1.0, 1.0, 1.0, 1.0},
 	ICDGroupOroronElementalBurst:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupSandroneSweepingFire:      {1.0, 1.0},
 	ICDGroupSigewinne:                 {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupSigewinneBurst:            {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupTighnari:                  {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupTravelerBurst:             {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupTravelerCryoIcicle:        {1.0, 1.0, 1.0, 1.0},
 	ICDGroupTravelerDewdrop:           {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupVenti:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupWandererA4:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},

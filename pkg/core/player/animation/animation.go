@@ -14,7 +14,7 @@ import (
 
 type AnimationHandler struct { //nolint:revive // cannot just name this Handler because then there is a conflict with Handler in player package
 	f      *int
-	events event.Eventter
+	events *event.Handler
 	log    glog.Logger
 	tasks  task.Tasker
 
@@ -30,7 +30,7 @@ type AnimationHandler struct { //nolint:revive // cannot just name this Handler 
 	event glog.Event
 }
 
-func New(f *int, debug bool, log glog.Logger, events event.Eventter, tasks task.Tasker) *AnimationHandler {
+func New(f *int, debug bool, log glog.Logger, events *event.Handler, tasks task.Tasker) *AnimationHandler {
 	h := &AnimationHandler{
 		f:      f,
 		log:    log,
@@ -79,7 +79,7 @@ func (h *AnimationHandler) SetActionUsed(char int, act action.Action, evt *actio
 	h.char = char
 	h.started = *h.f
 	h.aniEvt = evt
-	h.events.Emit(event.OnStateChange, h.state, evt.State)
+	h.events.Emit(event.OnStateChange, h.state, evt.State, evt.Segmented)
 	h.state = evt.State
 	h.stateExpiry = *h.f + evt.AnimationLength
 	h.lastAct = act
@@ -87,6 +87,7 @@ func (h *AnimationHandler) SetActionUsed(char int, act action.Action, evt *actio
 		h.event = h.log.NewEvent(fmt.Sprintf("%v started", act.String()), glog.LogHitlagEvent, char).
 			Write("AnimationLength", evt.AnimationLength).
 			Write("CanQueueAfter", evt.CanQueueAfter).
+			Write("Segmented", evt.Segmented).
 			Write("State", evt.State.String())
 		for i := range action.EndActionType {
 			h.event.Write(i.String(), evt.Frames(i))
@@ -108,7 +109,7 @@ func (h *AnimationHandler) CurrentStateStart() int {
 func (h *AnimationHandler) Tick() {
 	if h.aniEvt != nil && h.aniEvt.Tick() {
 		h.logEnded()
-		h.events.Emit(event.OnStateChange, h.state, action.Idle)
+		h.events.Emit(event.OnStateChange, h.state, action.Idle, false)
 		h.state = action.Idle
 		h.started = *h.f
 		h.aniEvt = nil

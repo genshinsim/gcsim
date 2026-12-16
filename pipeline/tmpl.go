@@ -189,6 +189,19 @@ func (t *ShortcutTmpl) Write() {
 	data, err := dumpJSON(input)
 	assert(err)
 	writeFile(fmt.Sprintf("ui/packages/docs/src/components/Names/%s.dm.json", t.Kind), data)
+
+	if t.Kind == KindMonster {
+		return
+	}
+	names := make(map[string]string)
+	for _, alt := range t.Names {
+		for _, name := range alt {
+			names[name] = alt[0]
+		}
+	}
+	data, err = dumpJSON(names)
+	assert(err)
+	writeFile(fmt.Sprintf("ui/packages/editor/src/language/names/%s.dm.json", t.Kind), data)
 }
 
 type AssetsTmpl struct {
@@ -202,14 +215,20 @@ func (t *AssetsTmpl) Write() {
 	b := bytes.NewBuffer(nil)
 	b.WriteString("package assets\n")
 	fmt.Fprintf(b, "var %s = map[string]string{\n", t.Variable)
+	m := make(map[string]string, len(t.Key))
 	for i := range t.Key {
 		b.WriteString("\t")
 		fmt.Fprintf(b, "\"%s\":", t.Key[i])
 		fmt.Fprintf(b, "\"%s\",", t.Image[i])
 		b.WriteString("\n")
+		m[t.Key[i]] = t.Image[i]
 	}
 	b.WriteString("}\n")
 	writeFile(fmt.Sprintf("internal/services/assets/%s.dm.go", t.Kind), b.Bytes())
+
+	data, err := dumpJSON(m)
+	assert(err)
+	writeFile(fmt.Sprintf("ui/packages/workers/src/assets/%s.dm.json", t.Kind), data)
 }
 
 type CatalogTmpl struct {

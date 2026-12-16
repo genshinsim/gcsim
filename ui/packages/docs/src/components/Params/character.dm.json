@@ -11,6 +11,11 @@
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
     },
     {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -19,6 +24,33 @@
       "ability": "skill",
       "param": "hold_ticks",
       "desc": "Number of ticks for Hold E. Default 6, maximum 6. Only works if hold = 1."
+    }
+  ],
+  "aethercryo": [
+    {
+      "ability": "-",
+      "param": "base_atk_buff",
+      "desc": "0 for no +3 base atk, 1 (default) for +3 base atk. Set via '+params=[base_atk_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "skirk_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "skill",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 9 frames."
+    },
+    {
+      "ability": "burst",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 6 frames."
     }
   ],
   "aetherdendro": [
@@ -31,6 +63,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     }
   ],
   "aetherelectro": [
@@ -43,6 +80,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -70,6 +112,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -104,6 +151,11 @@
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
     },
     {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -134,6 +186,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "low_plunge",
@@ -220,6 +277,13 @@
       "ability": "skill",
       "param": "travel",
       "desc": "Projectile travel time. Default 5 frames."
+    }
+  ],
+  "alyosha": [
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "0 for Tap (default), 1 for Hold."
     }
   ],
   "amber": [
@@ -791,6 +855,47 @@
       "desc": "0 for no collision dmg (default), 1 for collision dmg."
     }
   ],
+  "ifa": [
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    }
+  ],
+  "illuga": [
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "0 for Tap (default), 1 for Hold."
+    }
+  ],
+  "jahoda": [
+    {
+      "ability": "attack",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    },
+    {
+      "ability": "aim",
+      "param": "hold",
+      "desc": "0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default)."
+    },
+    {
+      "ability": "aim",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    },
+    {
+      "ability": "aim",
+      "param": "weakspot",
+      "desc": "Hit weakspot with aimed shot. Default 0 (false), 1 for true."
+    },
+    {
+      "ability": "skill",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    }
+  ],
   "jean": [
     {
       "ability": "skill",
@@ -1068,6 +1173,11 @@
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
     },
     {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -1076,6 +1186,43 @@
       "ability": "skill",
       "param": "hold_ticks",
       "desc": "Number of ticks for Hold E. Default 6, maximum 6. Only works if hold = 1."
+    }
+  ],
+  "luminecryo": [
+    {
+      "ability": "-",
+      "param": "base_atk_buff",
+      "desc": "0 for no +3 base atk, 1 (default) for +3 base atk. Set via '+params=[base_atk_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "skirk_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD and special CA. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "skill",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 9 frames."
+    },
+    {
+      "ability": "burst",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 6 frames."
     }
   ],
   "luminedendro": [
@@ -1088,6 +1235,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     }
   ],
   "lumineelectro": [
@@ -1100,6 +1252,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1127,6 +1284,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "skill",
@@ -1161,6 +1323,11 @@
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
     },
     {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -1191,6 +1358,11 @@
       "ability": "-",
       "param": "skirk_story_buff",
       "desc": "0 for no buffs, 1 (default) for +7 base atk, +15 EM, +50 base HP. Set via '+params=[skirk_story_buff=...]' in the char's line."
+    },
+    {
+      "ability": "-",
+      "param": "true_moon_story_buff",
+      "desc": "0 for no buffs, 1 (default) for +10% CR, +20% DEF, +20% ER, +60 EM, +20% HP, +20% ATK, +20% CD. Set via '+params=[true_moon_story_buff=...]' in the char's line."
     },
     {
       "ability": "low_plunge",
@@ -1306,7 +1478,7 @@
     {
       "ability": "dash",
       "param": "charge_cancel",
-      "desc": "1 to allow an early cancel (cdc), 0 for no early cancel (default). An early-cancelled dash allows a Flamestrider Charge Attack to begin as soon as the dash hitmark (or 2f, if collision is skipped). Only applies to Flamestrider dash following a charge attack or finisher. Note: after Mavuika has completed a revolution, when she is between 12:00 and 1:30 as the hourhand on a clock (approx) she is unable to perform an early cancel. An error is thrown if this param is used and the dash is not preceded by and followed by a biked charge (cyclic or finisher)."
+      "desc": "1 to allow an early cancel (cdc), 0 for no early cancel (default). An early-cancelled dash allows a Flamestrider Charge Attack to begin as soon as the dash hitmark. Only applies to Flamestrider dash following a charge attack or finisher. Note: after Mavuika has completed a revolution, when she is between 12:00 and 1:30 as the hourhand on a clock (approx) she is unable to perform an early cancel. An error is thrown if this param is used and the dash is not preceded by and followed by a biked charge (cyclic or finisher)."
     },
     {
       "ability": "dash",
@@ -1316,7 +1488,7 @@
     {
       "ability": "dash",
       "param": "travel",
-      "desc": "Duration before Flamestrider hits the enemy. Values between 6 (default) and 24 inclusive. Only applies to Flamestrider dash. If collision is not set to 0, all abilities must wait at least <travel> frames before they can cancel dash."
+      "desc": "Duration before Flamestrider hits the enemy. Values between 2 and 24 inclusive (default 6). Only applies to Flamestrider dash. If collision is not set to 0, all abilities must wait at least <travel> frames before they can cancel dash."
     }
   ],
   "mika": [
@@ -1479,6 +1651,18 @@
       "desc": "Travel time of bounce between targets in frames. Default: 10."
     }
   ],
+  "prune": [
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    }
+  ],
   "qiqi": [
     {
       "ability": "low_plunge",
@@ -1535,6 +1719,23 @@
       "ability": "skill",
       "param": "nobehind",
       "desc": "Default 0. 1 for disabling striking behind for A1 purposes."
+    }
+  ],
+  "sandrone": [
+    {
+      "ability": "charge",
+      "param": "beams",
+      "desc": "How many beams to fire. Default 3 beams (6 at c1+)."
+    },
+    {
+      "ability": "charge",
+      "param": "frames",
+      "desc": "How many frames to hold the CA for. Cannot be used with beams param."
+    },
+    {
+      "ability": "skill",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
     }
   ],
   "sangonomiyakokomi": [
@@ -1766,6 +1967,18 @@
       "desc": "0 for Tap (default), 1 for Hold."
     }
   ],
+  "vodyanitsa": [
+    {
+      "ability": "attack",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    },
+    {
+      "ability": "charge",
+      "param": "travel",
+      "desc": "Projectile travel time. Default 10 frames."
+    }
+  ],
   "wanderer": [
     {
       "ability": "attack",
@@ -1959,8 +2172,23 @@
     },
     {
       "ability": "skill",
+      "param": "skip_ticks",
+      "desc": "Allows skipping skill ticks at the start of the skill. 1 tick = 15 frames."
+    },
+    {
+      "ability": "skill",
       "param": "travel",
       "desc": "Projectile travel time for Continuous Attack. Default 30 frames."
+    },
+    {
+      "ability": "walk",
+      "param": "skip_ticks",
+      "desc": "Allows skipping skill ticks in the middle of the skill. 1 tick = 15 frames."
+    },
+    {
+      "ability": "walk",
+      "param": "travel",
+      "desc": "Projectile travel time adjustment for skill. Default 30 frames."
     }
   ],
   "yunjin": [
@@ -1984,7 +2212,12 @@
     {
       "ability": "skill",
       "param": "hold_nostele",
-      "desc": "If 1, no Stone Stele will be created (i.e. shield only) and Hold will be performed. Default 0."
+      "desc": "If 1, the Stone Stele will be destroyed in 1 frame and Hold will be performed. Default 0."
+    },
+    {
+      "ability": "skill",
+      "param": "duration",
+      "desc": "Duration of the Stone Stele in frames, between 1 and 1860. Default 1860 (31 seconds). If hold_nostele is 1, this parameter is ignored."
     }
   ]
 }

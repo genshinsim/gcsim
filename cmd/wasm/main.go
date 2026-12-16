@@ -15,17 +15,14 @@ import (
 	"github.com/genshinsim/gcsim/pkg/gcs/eval"
 	"github.com/genshinsim/gcsim/pkg/gcs/parser"
 	"github.com/genshinsim/gcsim/pkg/model"
+	"github.com/genshinsim/gcsim/pkg/sharekey"
 	"github.com/genshinsim/gcsim/pkg/simulation"
 	"github.com/genshinsim/gcsim/pkg/simulator"
-	"github.com/genshinsim/gcsim/pkg/stats"
 )
 
 const DefaultBufferLength = 1024 * 10
 
 var (
-	// assigned by compiler
-	shareKey string
-
 	// shared variables
 	cfg    string
 	simcfg *info.ActionList
@@ -123,7 +120,7 @@ func initializeWorker(this js.Value, args []js.Value) interface{} {
 	return nil
 }
 
-// simulate() -> js Uint8Array
+// simulate() -> js Uint8Array (msgpack agg.Summary)
 func simulate(this js.Value, args []js.Value) (out interface{}) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -153,7 +150,8 @@ func simulate(this js.Value, args []js.Value) (out interface{}) {
 		return marshal(err)
 	}
 
-	buffer, err = result.MarshalMsg(buffer[:0])
+	summary := agg.Summarize(&result)
+	buffer, err = summary.MarshalMsg(buffer[:0])
 	if err != nil {
 		return marshal(err)
 	}
@@ -199,12 +197,6 @@ func initializeAggregator(this js.Value, args []js.Value) (out interface{}) {
 		return marshal(err)
 	}
 
-	// test signing (which will also add the sign key to the data)
-	if _, err := result.Sign(shareKey); err != nil {
-		return marshal(err)
-	}
-
-	// // store the result for reuse
 	cachedResult = result
 
 	marshalled, err := result.MarshalJSON()
@@ -214,7 +206,7 @@ func initializeAggregator(this js.Value, args []js.Value) (out interface{}) {
 	return string(marshalled)
 }
 
-// aggregate(src: Uint8Array)
+// aggregate(src: Uint8Array) where src is the output of simulate()
 func aggregate(this js.Value, args []js.Value) (out interface{}) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -240,19 +232,18 @@ func aggregate(this js.Value, args []js.Value) (out interface{}) {
 		marshal(errors.New("BytesToGo: copied array was the incorrect size!"))
 	}
 
-	result := stats.Result{}
-	buffer, err = result.UnmarshalMsg(buffer)
+	summary := agg.Summary{}
+	_, err = summary.UnmarshalMsg(buffer)
 	if err != nil {
 		return marshal(err)
 	}
 
 	for _, a := range aggregators {
-		a.Add(result)
+		a.Add(&summary)
 	}
 	return nil
 }
 
-// flush() -> string
 func flush(this js.Value, args []js.Value) (out interface{}) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -265,20 +256,15 @@ func flush(this js.Value, args []js.Value) (out interface{}) {
 		a.Flush(stats)
 	}
 
-	// build full result from cache and sign
 	cachedResult.Statistics = stats
-	hash, _ := cachedResult.Sign(shareKey)
-
-	signedResults := &model.SignedSimulationStatistics{
-		Stats: stats,
-		Hash:  hash,
-	}
-
-	marshalled, err := signedResults.MarshalJSON()
+	data, hash, err := cachedResult.SignedJSON(sharekey.Embedded())
 	if err != nil {
 		return marshal(err)
 	}
-	return string(marshalled)
+	return map[string]any{
+		"result": string(data),
+		"hash":   hash,
+	}
 }
 
 // internal helper functions

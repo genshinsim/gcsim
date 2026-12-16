@@ -317,6 +317,12 @@ func (c *Compiled) build(config *Config) error {
 		)
 	})
 
+	for i, data := range config.Docs.Frames {
+		if err := data.Check(); err != nil {
+			return fmt.Errorf("frames[%d]: %w", i, err)
+		}
+	}
+
 	return nil
 }
 
@@ -472,7 +478,6 @@ func run(ctx context.Context, cmd *cli.Command) error {
 		c.GenerateElementCoeff,
 		c.GenerateICDGroup,
 		c.GenerateICDTag,
-		c.GenerateEditorJS,
 		c.GenerateLocalization,
 	} {
 		name := runtime.FuncForPC(reflect.ValueOf(fn).Pointer()).Name()

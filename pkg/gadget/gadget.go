@@ -14,7 +14,7 @@ type Gadget struct {
 	src             int
 	gadgetTyp       info.GadgetTyp
 	core            *core.Core
-	OnKill          func()
+	OnKill          func() // only called if the gadget is explicitly killed
 	OnExpiry        func() // only called if gadget dies from expiry
 	ThinkInterval   int    // should be > 0
 	OnThinkInterval func()
@@ -41,9 +41,10 @@ func (g *Gadget) Kill() {
 	g.core.Combat.RemoveGadget(g.Key())
 }
 
-func (g *Gadget) Type() info.TargettableType { return info.TargettableGadget }
-func (g *Gadget) Src() int                   { return g.src }
-func (g *Gadget) GadgetTyp() info.GadgetTyp  { return g.gadgetTyp }
+func (g *Gadget) Type() info.TargettableType      { return info.TargettableGadget }
+func (g *Gadget) Src() int                        { return g.src }
+func (g *Gadget) GadgetTyp() info.GadgetTyp       { return g.gadgetTyp }
+func (g *Gadget) SetGadgetTyp(typ info.GadgetTyp) { g.gadgetTyp = typ }
 
 func (g *Gadget) Tick() {
 	if g.OnThinkInterval != nil && g.ThinkInterval > 0 {

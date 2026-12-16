@@ -80,6 +80,7 @@ ace.define(
 
       var gcsimAvatars = [
         'aetheranemo',
+        'aethercryo',
         'aetherdendro',
         'aetherelectro',
         'aethergeo',
@@ -140,7 +141,11 @@ ace.define(
         'hutao',
         'ht',
         'tao',
+        'iansan',
+        'ifa',
+        'illuga',
         'ineffa',
+        'jahoda',
         'jean',
         'kaedeharakazuha',
         'kaz',
@@ -167,6 +172,8 @@ ace.define(
         'lisa',
         'lumineanemo',
         'traveleranemo',
+        'luminecryo',
+        'travelercryo',
         'luminedendro',
         'travelerdendro',
         'lumineelectro',
@@ -197,8 +204,10 @@ ace.define(
         'ningguang',
         'ning',
         'noelle',
+        'odette',
         'ororon',
         'olorun',
+        'prune',
         'qiqi',
         'raidenshogun',
         'herexcellencythealmightynarukamiogoshogodofthunder',
@@ -256,6 +265,7 @@ ace.define(
         'zhongli',
         'zhong',
         'zl',
+        'zibai',
       ];
 
       var gcsimKeywords =

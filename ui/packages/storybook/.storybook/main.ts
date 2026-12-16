@@ -1,37 +1,46 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { dirname, join } from "path";
-
-/**
- * This function is used to resolve the absolute path of a package.
- * It is needed in projects that use Yarn PnP or are set up within a monorepo.
- */
-function getAbsolutePath(value: string): any {
-  return dirname(require.resolve(join(value, "package.json")));
-}
 const config: StorybookConfig = {
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  addons: [
-    getAbsolutePath("@storybook/addon-links"),
-    getAbsolutePath("@storybook/addon-essentials"),
-    getAbsolutePath("@chromatic-com/storybook"),
-    getAbsolutePath("@storybook/addon-interactions"),
-    getAbsolutePath("storybook-react-i18next"),
-  ],
-  core: {
-    builder: "@storybook/builder-vite", // 👈 The builder enabled here.
-  },
-  framework: {
-    name: getAbsolutePath("@storybook/react-vite"),
-    options: {},
-  },
-  docs: {
-    autodocs: "tag",
-  },
-  typescript: {
-    // Overrides the default Typescript configuration to allow multi-package components to be documented via Autodocs.
-    reactDocgen: "react-docgen",
-    check: false,
-  },
+	stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+	addons: [
+		"@chromatic-com/storybook",
+		"@storybook/addon-docs",
+		"storybook-react-i18next",
+	],
+	framework: {
+		name: "@storybook/react-vite",
+		options: {},
+	},
+	typescript: {
+		// Overrides the default Typescript configuration to allow multi-package components to be documented via Autodocs.
+		reactDocgen: "react-docgen",
+		check: false,
+	},
+	viteFinal: async (config) => {
+		// The portrait compositor imports `@cf-wasm/photon` bare, which resolves to
+		// the auto-initialising `workerd` build (its `.wasm` sync-import doesn't
+		// work under Vite). In the browser we want the `others` build, which is
+		// hand-initialised from a `?url` wasm — see the CompositedLive story. Alias
+		// only the exact bare specifier (not the `./photon.wasm` subpath).
+		config.resolve ??= {};
+		const alias = config.resolve.alias;
+		const entry = {
+			find: /^@cf-wasm\/photon$/,
+			replacement: "@cf-wasm/photon/others",
+		};
+		if (Array.isArray(alias)) {
+			alias.push(entry);
+		} else {
+			config.resolve.alias = [
+				...Object.entries(alias ?? {}).map(([find, replacement]) => ({
+					find,
+					replacement: replacement as string,
+				})),
+				entry,
+			];
+		}
+		return config;
+	},
 };
+
 export default config;

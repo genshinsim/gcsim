@@ -21,7 +21,7 @@ updates:
   - package-ecosystem: docker
     directories:
       - /containers/assets
-      - /containers/embedgenerator
+      - /backend/docker
     schedule:
       interval: weekly
     groups:

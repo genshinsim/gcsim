@@ -1,0 +1,16 @@
+{
+	"name": "@gcsim/e2e",
+	"private": true,
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"test": "playwright test",
+		"test:headed": "playwright test --headed",
+		"test:docs": "playwright test --config playwright.docs.config.ts",
+		"report": "playwright show-report"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.63.0",
+		"@types/node": "^20.11.0"
+	}
+}

@@ -1,7 +1,4 @@
-import { Executor } from "./Executor";
+export type { Executor, ExecutorSupplier } from "@gcsim/types";
 
-export type { Executor };
-export type ExecutorSupplier<T extends Executor> = () => T;
-
-export { WasmExecutor } from "./WasmExecutor";
-export { ServerExecutor } from "./ServerExecutor"
+export { ServerExecutor } from "./ServerExecutor";
+export { defaultWorkerCount, WasmExecutor } from "./WasmExecutor";

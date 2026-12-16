@@ -55,6 +55,9 @@ func (c *char) newStele(dur int) {
 		Write("cur_count", c.steleCount).
 		Write("next_tick", c.Core.F+120)
 
+	if dur < 120 {
+		return
+	}
 	// Snapshot buffs for resonance ticks
 	aiSnap := info.AttackInfo{
 		ActorIndex: c.Index(),

@@ -6,11 +6,25 @@
       "desc": "Number of stacks to gain at the beginning. Default 0, maximum 10."
     }
   ],
+  "exaiphanesblade": [
+    {
+      "ability": "-",
+      "param": "elements",
+      "desc": "Number of elements the traveler has resonanted with. Default 7, valid values 1-7, inclusive."
+    }
+  ],
   "forestregalia": [
     {
       "ability": "-",
       "param": "pickup_delay",
       "desc": "Number of frames until the Leaf is picked up by the active character after every proc."
+    }
+  ],
+  "forgedbythegoldenmelody": [
+    {
+      "ability": "-",
+      "param": "buff_type",
+      "desc": "Sets the buff type to be applied first. 0 = ATK%, 1 = EM, 2 = Stellar. Default is 0."
     }
   ],
   "lostprayertothesacredwinds": [

@@ -1,4 +1,4 @@
-FROM alpine:3.16.3 as backend
+FROM alpine:3.25 AS backend
 WORKDIR /
 COPY binary/jadechamber /jadechamber
 RUN ls -la

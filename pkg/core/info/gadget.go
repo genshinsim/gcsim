@@ -19,6 +19,9 @@ const (
 	GadgetTypSourcewaterDropletSigewinne
 	GadgetTypCrystallizeShard
 	GadgetTypYumemiSnack
+	GadgetTypPolestarField
+	GadgetTypStellarVortex
+	GadgetTypWanderingVortex // From Vodyanitsa A1
 	GadgetTypTest
 	EndGadgetTyp
 )
@@ -27,4 +30,5 @@ type Gadget interface {
 	Target
 	Src() int
 	GadgetTyp() GadgetTyp
+	SetGadgetTyp(GadgetTyp)
 }

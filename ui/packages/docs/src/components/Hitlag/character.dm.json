@@ -41,6 +41,48 @@
       "deployable": false
     }
   ],
+  "aethercryo": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.09,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5",
+      "time": 0.12,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    }
+  ],
   "aetherdendro": [
     {
       "ability": "attack",
@@ -365,6 +407,32 @@
       "name": "E-ChillwaterBomblets",
       "time": 0,
       "scale": 0,
+      "defense_halt": true,
+      "deployable": true
+    }
+  ],
+  "alyosha": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "time": 0,
+      "scale": 0.01,
       "defense_halt": true,
       "deployable": true
     }
@@ -1945,6 +2013,90 @@
       "deployable": true
     }
   ],
+  "iansan": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.01,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "time": 0,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": true
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Swift",
+      "time": 0.05,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "time": 0,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": true
+    }
+  ],
+  "illuga": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.09,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "time": 0,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": true
+    }
+  ],
   "ineffa": [
     {
       "ability": "attack",
@@ -1985,6 +2137,24 @@
       "scale": 0.01,
       "defense_halt": true,
       "deployable": false
+    }
+  ],
+  "jahoda": [
+    {
+      "ability": "aim",
+      "name": "Aim-Head",
+      "time": 0.12,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": true
+    },
+    {
+      "ability": "aim",
+      "name": "FullAim-Head",
+      "time": 0.12,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": true
     }
   ],
   "jean": [
@@ -2729,6 +2899,48 @@
       "deployable": false
     }
   ],
+  "luminecryo": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5",
+      "time": 0.1,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    }
+  ],
   "luminedendro": [
     {
       "ability": "attack",
@@ -3381,6 +3593,64 @@
       "deployable": false
     }
   ],
+  "odette": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.05,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5",
+      "time": 0,
+      "scale": 0,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "E-Recast-Final",
+      "time": 0.04,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "cons",
+      "name": "C4",
+      "time": 0.04,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": true
+    }
+  ],
   "ororon": [
     {
       "ability": "aim",
@@ -3402,6 +3672,56 @@
       "ability": "asc",
       "name": "E-A1",
       "time": 0,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    }
+  ],
+  "prune": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "E",
+      "time": 0.02,
+      "scale": 0.05,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "E-Convert",
+      "time": 0.05,
       "scale": 0.01,
       "defense_halt": true,
       "deployable": false
@@ -4259,6 +4579,64 @@
       "deployable": false
     }
   ],
+  "varka": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2-2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4-2",
+      "time": 0.09,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N5-2",
+      "time": 0.1,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "AzureDevour",
+      "time": 0.09,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "skill",
+      "name": "E-Initial",
+      "time": 0.09,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    }
+  ],
   "venti": [
     {
       "ability": "aim",
@@ -4337,6 +4715,14 @@
     {
       "ability": "charge",
       "name": "CA-Gracious-Rebuke",
+      "time": 0.12,
+      "scale": 0.03,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA-Luster-Vaulting-Fist",
       "time": 0.12,
       "scale": 0.03,
       "defense_halt": false,
@@ -4897,32 +5283,6 @@
       "deployable": true
     }
   ],
-  "yumemizukimizuki": [
-    {
-      "ability": "attack",
-      "name": "N1",
-      "time": 0,
-      "scale": 0,
-      "defense_halt": false,
-      "deployable": true
-    },
-    {
-      "ability": "attack",
-      "name": "N2",
-      "time": 0,
-      "scale": 0,
-      "defense_halt": false,
-      "deployable": true
-    },
-    {
-      "ability": "attack",
-      "name": "N3",
-      "time": 0,
-      "scale": 0,
-      "defense_halt": false,
-      "deployable": true
-    }
-  ],
   "yunjin": [
     {
       "ability": "attack",
@@ -5045,6 +5405,64 @@
       "scale": 0.01,
       "defense_halt": true,
       "deployable": true
+    }
+  ],
+  "zibai": [
+    {
+      "ability": "attack",
+      "name": "N1",
+      "time": 0.01,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N2-1",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-1",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N3-2",
+      "time": 0.01,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "E-N3-2",
+      "time": 0.02,
+      "scale": 0.01,
+      "defense_halt": false,
+      "deployable": false
+    },
+    {
+      "ability": "attack",
+      "name": "N4",
+      "time": 0.03,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
+    },
+    {
+      "ability": "charge",
+      "name": "CA-2",
+      "time": 0.06,
+      "scale": 0.01,
+      "defense_halt": true,
+      "deployable": false
     }
   ]
 }

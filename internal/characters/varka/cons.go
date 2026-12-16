@@ -1,6 +1,7 @@
 package varka
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -23,7 +24,7 @@ func (c *char) c1OnSkill() {
 		return
 	}
 	c.c1Extra = 1
-	c.fourWindsChargesAva = 1
+	c.ResetActionCooldown(action.ActionSpecialSkill)
 }
 
 func (c *char) c1OnSpecialSkill() float64 {
@@ -44,16 +45,15 @@ func (c *char) c2OnSpecialSkill() {
 	}
 
 	ai := info.AttackInfo{
-		ActorIndex:     c.Index(),
-		Abil:           "Varka C2",
-		AttackTag:      attacks.AttackTagNone,
-		ICDTag:         attacks.ICDTagNone,
-		ICDGroup:       attacks.ICDGroupDefault,
-		StrikeType:     attacks.StrikeTypeBlunt,
-		PoiseDMG:       20,
-		Element:        attributes.Anemo,
-		Mult:           8,
-		AdditionalTags: []attacks.AdditionalTag{attacks.AdditionalTagVarkaSpecial},
+		ActorIndex: c.Index(),
+		Abil:       "Varka C2",
+		AttackTag:  attacks.AttackTagNone,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeBlunt,
+		PoiseDMG:   20,
+		Element:    attributes.Anemo,
+		Mult:       8,
 	}
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 7)
 	// TODO: Get c2 hitmark
@@ -69,6 +69,7 @@ func (c *char) c4Init() {
 	c.Core.Events.Subscribe(event.OnSwirlHydro, c.makeC4CB(attributes.Hydro), c4Key)
 	c.Core.Events.Subscribe(event.OnSwirlElectro, c.makeC4CB(attributes.Electro), c4Key)
 	c.Core.Events.Subscribe(event.OnSwirlCryo, c.makeC4CB(attributes.Cryo), c4Key)
+	c.Core.Events.Subscribe(event.OnStellarSwirl, c.makeC4CB(attributes.Cryo), c4Key)
 }
 
 func (c *char) makeC4CB(ele attributes.Element) func(...any) {
@@ -156,6 +157,14 @@ func (c *char) c6FreeCA() bool {
 	return c.StatusIsActive(c6FreeCAKey)
 }
 
+func (c *char) c6OnFreeCA() {
+	if c.Base.Cons < 6 {
+		return
+	}
+
+	c.DeleteStatus(c6FreeCAKey)
+}
+
 func (c *char) c6FreeSkill() bool {
 	if c.Base.Cons < 6 {
 		return false
@@ -163,4 +172,12 @@ func (c *char) c6FreeSkill() bool {
 
 	// does this also need to be in E state?
 	return c.StatusIsActive(c6FreeSkillKey)
+}
+
+func (c *char) c6OnFreeSkill() {
+	if c.Base.Cons < 6 {
+		return
+	}
+
+	c.DeleteStatus(c6FreeSkillKey)
 }

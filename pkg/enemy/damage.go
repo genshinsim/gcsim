@@ -5,15 +5,14 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
 	var isCrit bool
 
-	if atk.Info.AttackTag == attacks.AttackTagDirectLunarCharged ||
-		atk.Info.AttackTag == attacks.AttackTagDirectLunarBloom ||
-		atk.Info.AttackTag == attacks.AttackTagDirectLunarCrystallize {
-		return e.calcDirectLunar(atk, evt, grpMult)
+	if atk.Info.AttackTag.IsDirect() {
+		return e.calcDirectReaction(atk, evt, grpMult)
 	}
 
 	elePer := 0.0
@@ -21,12 +20,12 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	st := attributes.EleToDmgP(atk.Info.Element)
 
 	// skip DMG% for reaction damage
-	if atk.Info.AttackTag < attacks.AttackTagNoneStat {
+	if !atk.Info.AttackTag.IsReaction() {
 		// if st < 0 {
 		// 	log.Println(atk)
 		// }
 
-		if st > -1 {
+		if st != attributes.NoStat {
 			elePer = atk.Snapshot.Stats[st]
 			// Generally not needed except for sim issues
 			// e.Core.Log.NewEvent("ele lookup ok",
@@ -86,7 +85,7 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	resmod := 1 - res/2
 	if res >= 0 && res < 0.75 {
 		resmod = 1 - res
-	} else if res > 0.75 {
+	} else if res >= 0.75 {
 		resmod = 1 / (4*res + 1)
 	}
 	damage *= resmod
@@ -182,10 +181,10 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	return damage, isCrit
 }
 
-func (e *Enemy) calcDirectLunar(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
+func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
 	var isCrit bool
 
-	// no DMG% for direct lunar damage
+	// no DMG% for direct reaction damage
 
 	// calculate using HP/Def/EM/Atk
 	var a float64
@@ -210,6 +209,10 @@ func (e *Enemy) calcDirectLunar(atk *info.AttackEvent, evt glog.Event, grpMult f
 		mult = 3
 	case attacks.AttackTagDirectLunarCrystallize:
 		mult = 1.6
+	case attacks.AttackTagDirectStellarConduct:
+		char := e.Core.Player.Chars()[atk.Info.ActorIndex]
+		stacks := char.Tags[reactable.PolestarFieldStacksKey]
+		mult = reactable.StellarconductMult[stacks]
 	}
 	damage *= mult
 
@@ -226,7 +229,7 @@ func (e *Enemy) calcDirectLunar(atk *info.AttackEvent, evt glog.Event, grpMult f
 	damage += atk.Info.FlatDmg
 
 	// apply def mod
-	// TODO: Should we check this? lunar reaction damage is supposed to ignore def
+	// TODO: Should we check this? reaction damage is supposed to ignore def
 	defadj := e.defAdj(evt)
 	if defadj > 0.9 {
 		defadj = 0.9
@@ -242,7 +245,7 @@ func (e *Enemy) calcDirectLunar(atk *info.AttackEvent, evt glog.Event, grpMult f
 	resmod := 1 - res/2
 	if res >= 0 && res < 0.75 {
 		resmod = 1 - res
-	} else if res > 0.75 {
+	} else if res >= 0.75 {
 		resmod = 1 / (4*res + 1)
 	}
 	damage *= resmod

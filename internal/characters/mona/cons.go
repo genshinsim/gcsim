@@ -148,7 +148,7 @@ func (c *char) c2HexereiCB(a info.AttackCB) {
 
 	for _, char := range c.Core.Player.Chars() {
 		char.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("mona-hexerei-c2-em", 60*8),
+			Base:         modifier.NewBaseWithHitlag("mona-hexerei-c2-em", 12*60),
 			AffectedStat: attributes.EM,
 			Amount: func() []float64 {
 				return m
@@ -192,7 +192,7 @@ func (c *char) c4Init() {
 	}
 
 	// workaround for giving lunarcharge and lunarcrystallize the 15% CR and 15% CDMG
-	c.Core.Events.Subscribe(event.OnLunarReactionAttack, func(args ...any) {
+	c.Core.Events.Subscribe(event.OnSpecialReactionContrib, func(args ...any) {
 		x, ok := args[0].(*enemy.Enemy)
 		if !ok {
 			return
