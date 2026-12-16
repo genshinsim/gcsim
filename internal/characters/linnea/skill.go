@@ -58,9 +58,9 @@ func init() {
 	skillRecastFrames = make([]int, len(skillFrames))
 	copy(skillRecastFrames, skillFrames)
 	skillRecastFrames[action.ActionSkill] = 16
+	skillRecastFrames[action.ActionAttack] = 16
 
 	skillMillionFrames = frames.InitAbilSlice(124)
-	skillMillionFrames[action.ActionAttack] = 122
 	skillMillionFrames[action.ActionAim] = 124
 	skillMillionFrames[action.ActionBurst] = 124
 	skillMillionFrames[action.ActionJump] = 70
@@ -101,7 +101,7 @@ func (c *char) skillRecast() action.Info {
 		return action.Info{
 			Frames:          frames.NewAbilFunc(skillMillionFrames),
 			AnimationLength: skillMillionFrames[action.InvalidAction],
-			CanQueueAfter:   skillMillionFrames[action.ActionSwap],
+			CanQueueAfter:   skillMillionFrames[action.ActionDash],
 			State:           action.SkillState,
 		}
 	}
