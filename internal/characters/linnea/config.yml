@@ -56,37 +56,37 @@ abilities:
         offset: [0, -0.5]
         box: [0.1, 1]
 
-  - name: aim
-    params:
-      hold: 0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default).
-      travel: Projectile travel time. Default 10 frames.
-      weakspot: Hit weakspot with aimed shot. Default 0 (false), 1 for true.
-    hitbox:
-      - name: Aim
-        shape: Box
-        center: PrimaryTarget
-        offset: [0, -0.5]
-        box: [0.1, 1]
-
-      - name: Aim-Head
-        shape: Box
-        center: PrimaryTarget
-        offset: [0, -0.5]
-        box: [0.1, 1]
-        hitlag: {time: 0.12, scale: 0.01, deployable: true}
-
-      - name: FullAim
-        shape: Box
-        center: PrimaryTarget
-        offset: [0, -0.5]
-        box: [0.1, 1]
-
-      - name: FullAim-Head
-        shape: Box
-        center: PrimaryTarget
-        offset: [0, -0.5]
-        box: [0.1, 1]
-        hitlag: {time: 0.12, scale: 0.01, deployable: true}
+  # - name: aim
+  #   params:
+  #     hold: 0 for Physical Aimed Shot, 1 for Fully-Charged Aimed Shot (default).
+  #     travel: Projectile travel time. Default 10 frames.
+  #     weakspot: Hit weakspot with aimed shot. Default 0 (false), 1 for true.
+  #   hitbox:
+  #     - name: Aim
+  #       shape: Box
+  #       center: PrimaryTarget
+  #       offset: [0, -0.5]
+  #       box: [0.1, 1]
+  #
+  #     - name: Aim-Head
+  #       shape: Box
+  #       center: PrimaryTarget
+  #       offset: [0, -0.5]
+  #       box: [0.1, 1]
+  #       hitlag: {time: 0.12, scale: 0.01, deployable: true}
+  #
+  #     - name: FullAim
+  #       shape: Box
+  #       center: PrimaryTarget
+  #       offset: [0, -0.5]
+  #       box: [0.1, 1]
+  #
+  #     - name: FullAim-Head
+  #       shape: Box
+  #       center: PrimaryTarget
+  #       offset: [0, -0.5]
+  #       box: [0.1, 1]
+  #       hitlag: {time: 0.12, scale: 0.01, deployable: true}
 
   - name: skill
     hitbox:

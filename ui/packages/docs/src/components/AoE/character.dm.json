@@ -8081,42 +8081,6 @@
       "box_y": 1
     },
     {
-      "ability": "aim",
-      "name": "Aim",
-      "shape": "Box",
-      "center": "PrimaryTarget",
-      "offset_y": -0.5,
-      "box_x": 0.1,
-      "box_y": 1
-    },
-    {
-      "ability": "aim",
-      "name": "Aim-Head",
-      "shape": "Box",
-      "center": "PrimaryTarget",
-      "offset_y": -0.5,
-      "box_x": 0.1,
-      "box_y": 1
-    },
-    {
-      "ability": "aim",
-      "name": "FullAim",
-      "shape": "Box",
-      "center": "PrimaryTarget",
-      "offset_y": -0.5,
-      "box_x": 0.1,
-      "box_y": 1
-    },
-    {
-      "ability": "aim",
-      "name": "FullAim-Head",
-      "shape": "Box",
-      "center": "PrimaryTarget",
-      "offset_y": -0.5,
-      "box_x": 0.1,
-      "box_y": 1
-    },
-    {
       "ability": "skill",
       "name": "Lumi Pound-Pound Pummeler",
       "shape": "Circle",
