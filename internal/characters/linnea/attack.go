@@ -31,6 +31,10 @@ func init() {
 // relatively standard with no major differences versus other bow characters
 // Has "travel" parameter, used to set the number of frames that the arrow is in the air (default = 10)
 func (c *char) Attack(p map[string]int) (action.Info, error) {
+	// Normal attack triggers skill recasts
+	if c.StatusIsActive(skillRecastKey) {
+		return c.skillRecast(), nil
+	}
 	travel, ok := p["travel"]
 	if !ok {
 		travel = 10
