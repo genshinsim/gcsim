@@ -53,11 +53,12 @@
 		"@testing-library/user-event": "^14.6.1",
 		"@types/d3-scale": "^4",
 		"@types/file-saver": "^2",
+		"@types/node": "^22.20.2",
 		"@types/pako": "^2.0.0",
 		"@types/uuid": "^9.0.0",
 		"jsdom": "^25.0.1",
 		"tailwindcss": "^4.3.3",
-		"vitest": "^3.2.4"
+		"vitest": "^5.1.2"
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit",

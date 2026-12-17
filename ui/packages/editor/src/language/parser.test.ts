@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { readFileSync } from "node:fs";
 import { buildParserFile } from "@lezer/generator";
 import { expect, test } from "vitest";
