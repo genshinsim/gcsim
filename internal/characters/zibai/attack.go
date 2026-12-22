@@ -114,7 +114,7 @@ func (c *char) skillAttack() (action.Info, error) {
 				Element:            attributes.Geo,
 				IgnoreInfusion:     true,
 				Durability:         25,
-				Mult:               mult[c.TalentLvlAttack()],
+				Mult:               mult[c.TalentLvlSkill()],
 				UseDef:             true,
 				HitlagFactor:       0.01,
 				HitlagHaltFrames:   skillAttackHitlagHaltFrame[counter][i] * 60,
@@ -167,7 +167,7 @@ func (c *char) skillLastAttack() {
 			Element:          attributes.Geo,
 			IgnoreInfusion:   true,
 			Durability:       25,
-			Mult:             skillLastAttackBonus[c.TalentLvlAttack()] * (1 + c.c4N4Bonus()),
+			Mult:             skillLastAttackBonus[c.TalentLvlSkill()] * (1 + c.c4N4Bonus()),
 			UseDef:           true,
 			IgnoreDefPercent: 1,
 		}
