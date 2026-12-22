@@ -25,7 +25,7 @@ var (
 
 const (
 	skillRecastKey  = "linnea-skill-recast"
-	skillRecastDur  = 0.8 * 60 // FIXME: placeholder for missing framedata
+	skillRecastDur  = 0.3 * 60
 	skillDur        = 25 * 60
 	skillSuperPower = "linnea-super-power"
 
@@ -37,8 +37,7 @@ const (
 	skillMillionAbil         = "Lumi Million Ton Crush"
 	skillOverdriveAbil       = "Lumi Heavy Overdrive Hammer"
 
-	skillCD      = 18 * 60
-	skillCDStart = 30
+	skillCD = 18 * 60
 
 	particleICDKey = "linnea-particle-icd"
 	particleICD    = 9 * 60
@@ -77,8 +76,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	c.recastCount = 0
 	src := c.Core.F
-	c.scheduleSummonLumiSuperUnlessRecast(src)
-
+	c.scheduleSummonLumiSuperUnlessRecast(src, skillFrames[action.ActionSkill])
+	c.SetCD(action.ActionSkill, skillCD)
 	c.c1OnSkill()
 
 	return action.Info{
@@ -96,7 +95,6 @@ func (c *char) skillRecast() action.Info {
 	if c.recastCount == 4 {
 		c.DeleteStatus(skillRecastKey)
 		c.summonLumiUltimate(src)
-		c.SetCDWithDelay(action.ActionSkill, skillCD, skillCDStart)
 
 		return action.Info{
 			Frames:          frames.NewAbilFunc(skillMillionFrames),
@@ -106,7 +104,7 @@ func (c *char) skillRecast() action.Info {
 		}
 	}
 
-	c.scheduleSummonLumiSuperUnlessRecast(src)
+	c.scheduleSummonLumiSuperUnlessRecast(src, skillRecastFrames[action.ActionSkill])
 
 	return action.Info{
 		Frames:          frames.NewAbilFunc(skillRecastFrames),
@@ -116,8 +114,8 @@ func (c *char) skillRecast() action.Info {
 	}
 }
 
-func (c *char) scheduleSummonLumiSuperUnlessRecast(src int) {
-	c.AddStatus(skillRecastKey, skillRecastDur, true)
+func (c *char) scheduleSummonLumiSuperUnlessRecast(src, animLength int) {
+	c.AddStatus(skillRecastKey, skillRecastDur+animLength, true)
 	c.skillRecastSrc = src
 	recastCount := c.recastCount
 	c.QueueCharTask(func() {
@@ -125,8 +123,7 @@ func (c *char) scheduleSummonLumiSuperUnlessRecast(src int) {
 			return
 		}
 		c.summonLumiSuper(src)
-		c.SetCDWithDelay(action.ActionSkill, skillCD, skillCDStart)
-	}, skillRecastDur)
+	}, skillRecastDur+animLength)
 }
 
 func (c *char) lumiAttackStandard(src int) {
