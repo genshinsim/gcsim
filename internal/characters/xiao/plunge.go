@@ -97,7 +97,11 @@ func init() {
 // Use the "collision" optional argument if you want to do a falling hit on the way down
 // Default = 0
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
-	defer c.Core.Player.SetAirborne(player.Grounded)
+	defer func() {
+		c.Core.Player.SetAirborne(player.Grounded)
+		c.burstJump = false
+	}()
+
 	if c.Core.Player.CurrentState() != action.JumpState {
 		return action.Info{}, errors.New("only plunge after using jump")
 	}
@@ -113,7 +117,7 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 	var lowPlungeHitmark int
 	var collisionHitmark int
 	switch {
-	case c.StatusIsActive(player.XianyunAirborneBuff) && c.StatusIsActive(burstBuffKey):
+	case c.Core.Player.Airborne() == player.AirborneXianyun && c.burstJump:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(lowPlungeFramesXYX),
 			AnimationLength: lowPlungeFramesXYX[action.InvalidAction],
@@ -124,7 +128,7 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		lowPlungeRadius = 4
 		lowPlungeHitmark = lowPlungeHitmarkXYX
 		collisionHitmark = collisionHitmarkXYX
-	case c.StatusIsActive(player.XianyunAirborneBuff):
+	case c.Core.Player.Airborne() == player.AirborneXianyun:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(lowPlungeFramesXY),
 			AnimationLength: lowPlungeFramesXY[action.InvalidAction],
@@ -135,7 +139,7 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		lowPlungeRadius = 3
 		lowPlungeHitmark = lowPlungeHitmarkXY
 		collisionHitmark = collisionHitmarkXY
-	default:
+	case c.burstJump:
 		// assumed to be Xiao burst active
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(lowPlungeFramesX),
@@ -147,6 +151,8 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		lowPlungeRadius = 4
 		lowPlungeHitmark = highPlungeHitmarkX
 		collisionHitmark = collisionHitmarkX
+	default:
+		return action.Info{}, errors.New("low_plunge can only be used while airborne")
 	}
 
 	if collision > 0 {
@@ -180,7 +186,10 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 // Use the "collision" optional argument if you want to do a falling hit on the way down
 // Default = 0
 func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
-	defer c.Core.Player.SetAirborne(player.Grounded)
+	defer func() {
+		c.Core.Player.SetAirborne(player.Grounded)
+		c.burstJump = false
+	}()
 	if c.Core.Player.CurrentState() != action.JumpState {
 		return action.Info{}, errors.New("only plunge after using jump")
 	}
@@ -196,7 +205,7 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 	var highPlungeHitmark int
 	var collisionHitmark int
 	switch {
-	case c.StatusIsActive(player.XianyunAirborneBuff) && c.StatusIsActive(burstBuffKey):
+	case c.Core.Player.Airborne() == player.AirborneXianyun && c.burstJump:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(highPlungeFramesXYX),
 			AnimationLength: highPlungeFramesXYX[action.InvalidAction],
@@ -207,7 +216,7 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		highPlungeRadius = 6
 		highPlungeHitmark = highPlungeHitmarkXYX
 		collisionHitmark = collisionHitmarkXYX
-	case c.StatusIsActive(player.XianyunAirborneBuff):
+	case c.Core.Player.Airborne() == player.AirborneXianyun:
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(highPlungeFramesXY),
 			AnimationLength: highPlungeFramesXY[action.InvalidAction],
@@ -218,7 +227,7 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		highPlungeRadius = 5
 		highPlungeHitmark = highPlungeHitmarkXY
 		collisionHitmark = collisionHitmarkXY
-	default:
+	case c.burstJump:
 		// assumed to be Xiao burst active
 		a = action.Info{
 			Frames:          frames.NewAbilFunc(highPlungeFramesX),
@@ -230,6 +239,8 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		highPlungeRadius = 6
 		highPlungeHitmark = highPlungeHitmarkX
 		collisionHitmark = collisionHitmarkX
+	default:
+		return action.Info{}, errors.New("high_plunge can only be used while airborne")
 	}
 
 	if collision > 0 {

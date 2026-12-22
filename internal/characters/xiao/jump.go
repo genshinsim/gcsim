@@ -16,6 +16,7 @@ func init() {
 
 func (c *char) Jump(p map[string]int) (action.Info, error) {
 	if c.StatusIsActive(burstBuffKey) && !c.StatusIsActive(player.XianyunAirborneBuff) {
+		c.burstJump = true
 		return action.Info{
 			Frames:          frames.NewAbilFunc(burstJumpFrames),
 			AnimationLength: burstJumpFrames[action.InvalidAction],
