@@ -97,10 +97,7 @@ func init() {
 // Use the "collision" optional argument if you want to do a falling hit on the way down
 // Default = 0
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
-	defer func() {
-		c.Core.Player.SetAirborne(player.Grounded)
-		c.burstJump = false
-	}()
+	defer c.Core.Player.SetAirborne(player.Grounded)
 
 	if c.Core.Player.CurrentState() != action.JumpState {
 		return action.Info{}, errors.New("only plunge after using jump")
