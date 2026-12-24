@@ -16,12 +16,19 @@ func init() {
 
 func (c *char) Jump(p map[string]int) (action.Info, error) {
 	if c.StatusIsActive(burstBuffKey) && !c.StatusIsActive(player.XianyunAirborneBuff) {
+		c.burstJump = true
 		return action.Info{
 			Frames:          frames.NewAbilFunc(burstJumpFrames),
 			AnimationLength: burstJumpFrames[action.InvalidAction],
 			CanQueueAfter:   burstJumpFrames[action.ActionLowPlunge], // earliest cancel
 			State:           action.JumpState,
+			OnRemoved: func(next action.AnimationState) {
+				if next != action.JumpState {
+					c.burstJump = false
+				}
+			},
 		}, nil
 	}
+	c.burstJump = false
 	return c.Character.Jump(p)
 }

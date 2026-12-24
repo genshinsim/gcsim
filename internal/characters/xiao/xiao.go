@@ -14,10 +14,11 @@ import (
 // Xiao specific character implementation
 type char struct {
 	*tmpl.Character
-	qStarted int
-	a4stacks int
-	a4buff   []float64
-	c6Count  int
+	burstJump bool
+	qStarted  int
+	a4stacks  int
+	a4buff    []float64
+	c6Count   int
 }
 
 // Initializes character
