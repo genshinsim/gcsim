@@ -94,6 +94,9 @@ func (c *CharWrapper) AddAttackMod(mod AttackMod) {
 //	char.AddAtkSpdMod(character.AtkSpdMod{
 //		Base: modifier.NewBaseWithHitlag("buff", 10*60),
 //		Amount: func(state action.AnimationState) float64 {
+//			if state != action.NormalAttackState {
+//				return 0
+//			}
 //			return 1.2
 //		},
 //	})
