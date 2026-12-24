@@ -3,7 +3,6 @@ package frames
 import (
 	"github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 )
 
 func InitNormalCancelSlice(hitmark, animation int) []int {
@@ -37,7 +36,7 @@ func AtkSpdAdjust(f int, atkspd float64) int {
 
 func NewAttackFunc(c *character.Character, slice [][]int) func(action.Action) int {
 	n := c.NormalCounter
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 	return func(next action.Action) int {
 		return AtkSpdAdjust(slice[n][next], atkspd)
 	}
@@ -45,7 +44,7 @@ func NewAttackFunc(c *character.Character, slice [][]int) func(action.Action) in
 
 func NewAttackFuncWithOffset(c *character.Character, slice [][]int, offset int) func(action.Action) int {
 	n := c.NormalCounter
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 	return func(next action.Action) int {
 		return AtkSpdAdjust(slice[n][next], atkspd) + offset
 	}

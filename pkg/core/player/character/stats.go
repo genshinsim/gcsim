@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 )
 
@@ -90,6 +91,20 @@ func (c *CharWrapper) Stat(s attributes.Stat) float64 {
 		}
 	}
 
+	return val
+}
+
+func (c *CharWrapper) AtkSpd(state action.AnimationState) float64 {
+	var val float64
+	for _, v := range c.mods {
+		m, ok := v.(*AtkSpdMod)
+		if !ok {
+			continue
+		}
+		if m.Expiry() > *c.f || m.Expiry() == -1 {
+			val += m.Amount(state)
+		}
+	}
 	return val
 }
 

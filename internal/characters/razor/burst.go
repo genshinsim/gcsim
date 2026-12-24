@@ -37,13 +37,13 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.Core.Tasks.Add(func() {
 		c.a1CDReset()
 		// atk spd
-		val := make([]float64, attributes.EndStatType)
-		val[attributes.AtkSpd] = burstATKSpeed[c.TalentLvlBurst()]
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag(burstBuffKey, 15*60),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				return val
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag(burstBuffKey, 15*60),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return burstATKSpeed[c.TalentLvlBurst()]
 			},
 		})
 	}, burstHitmark)

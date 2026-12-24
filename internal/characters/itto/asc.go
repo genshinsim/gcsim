@@ -2,7 +2,6 @@ package itto
 
 import (
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -20,16 +19,13 @@ func (c *char) a1() {
 	if c.Base.Ascension < 1 {
 		return
 	}
-	mAtkSpd := make([]float64, attributes.EndStatType)
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("itto-a1", -1),
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
-			if c.a1Stacks == 0 || c.Core.Player.CurrentState() != action.ChargeAttackState {
-				return nil
+	c.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBase("itto-a1", -1),
+		Amount: func(state action.AnimationState) float64 {
+			if c.a1Stacks == 0 || state != action.ChargeAttackState {
+				return 0
 			}
-			mAtkSpd[attributes.AtkSpd] = 0.10 * float64(c.a1Stacks)
-			return mAtkSpd
+			return 0.10 * float64(c.a1Stacks)
 		},
 	})
 }

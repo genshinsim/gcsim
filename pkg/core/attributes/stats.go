@@ -32,7 +32,6 @@ const (
 	GeoP
 	DendroP
 	PhyP
-	AtkSpd
 	DmgP
 	DelimBaseStat
 	BaseHP
@@ -105,7 +104,6 @@ var StatTypeString = [...]string{
 	"geo%",
 	"dendro%",
 	"phys%",
-	"atkspd%",
 	"dmg%",
 	"",
 	"base_hp",

@@ -219,11 +219,13 @@ func (c *char) applyBuffs() {
 
 func (c *char) skillBuff() {
 	for _, char := range c.Core.Player.Chars() {
-		char.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag(skillBuffKey, skillBuffDuration),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				return c.skillbuff
+		char.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag(skillBuffKey, skillBuffDuration),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return atkSpdBuff[c.TalentLvlSkill()]
 			},
 		})
 

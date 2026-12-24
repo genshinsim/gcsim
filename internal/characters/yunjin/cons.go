@@ -1,6 +1,7 @@
 package yunjin
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -83,15 +84,18 @@ func (c *char) c6() {
 	}
 	for _, char := range c.Core.Player.Chars() {
 		this := char
-		this.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag(c6Key, 12*60),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
+		this.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag(c6Key, 12*60),
+			Amount: func(state action.AnimationState) float64 {
 				// TODO: i assume this buff should go away if stacks are gone?
 				if this.Tags[burstBuffKey] == 0 {
-					return nil
+					return 0
 				}
-				return c.c6bonus
+
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return 0.12
 			},
 		})
 	}

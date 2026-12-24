@@ -21,12 +21,15 @@ func (c *char) c1() {
 		return
 	}
 
-	m := make([]float64, attributes.EndStatType)
-	m[attributes.AtkSpd] = 0.1
-	c.AddStatMod(character.StatMod{
+	c.AddAtkSpdMod(character.AtkSpdMod{
 		Base: modifier.NewBaseWithHitlag("wanderer-c1-atkspd", 1200),
-		Amount: func() []float64 {
-			return m
+		Amount: func(state action.AnimationState) float64 {
+			switch state {
+			case action.NormalAttackState, action.ChargeAttackState:
+				return 0.15
+			default:
+				return 0
+			}
 		},
 	})
 }

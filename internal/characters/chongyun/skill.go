@@ -160,13 +160,13 @@ func (c *char) infuse(active *character.CharWrapper) {
 		// Sword, Claymore, or Polearm-wielding characters within the field created by
 		// Spirit Blade: Chonghua's Layered Frost have their Normal ATK SPD increased by 8%.
 		if c.Base.Ascension >= 1 {
-			m := make([]float64, attributes.EndStatType)
-			m[attributes.AtkSpd] = 0.08
-			active.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag("chongyun-field", dur),
-				AffectedStat: attributes.NoStat,
-				Amount: func() []float64 {
-					return m
+			active.AddAtkSpdMod(character.AtkSpdMod{
+				Base: modifier.NewBaseWithHitlag("chongyun-field", dur),
+				Amount: func(state action.AnimationState) float64 {
+					if state != action.NormalAttackState {
+						return 0
+					}
+					return 0.08
 				},
 			})
 		}

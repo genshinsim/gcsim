@@ -1,6 +1,7 @@
 package jean
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
@@ -21,8 +22,6 @@ func (c *char) c1(snap *info.Snapshot) {
 // C2:
 // When Jean picks up an Elemental Orb/Particle, all party members have their Movement SPD and ATK SPD increased by 15% for 15s.
 func (c *char) c2() {
-	c.c2buff = make([]float64, attributes.EndStatType)
-	c.c2buff[attributes.AtkSpd] = 0.15
 	c.Core.Events.Subscribe(event.OnParticleReceived, func(args ...any) {
 		// only trigger if Jean catches the particle
 		if c.Core.Player.Active() != c.Index() {
@@ -30,11 +29,13 @@ func (c *char) c2() {
 		}
 		// apply C2 to all characters
 		for _, this := range c.Core.Player.Chars() {
-			this.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag("jean-c2", 900),
-				AffectedStat: attributes.AtkSpd,
-				Amount: func() []float64 {
-					return c.c2buff
+			this.AddAtkSpdMod(character.AtkSpdMod{
+				Base: modifier.NewBaseWithHitlag("jean-c2", 900),
+				Amount: func(state action.AnimationState) float64 {
+					if state != action.NormalAttackState {
+						return 0
+					}
+					return 0.15
 				},
 			})
 		}

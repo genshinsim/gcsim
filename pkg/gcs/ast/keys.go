@@ -75,7 +75,6 @@ var StatKeys = map[string]attributes.Stat{
 	"phys%":    attributes.PhyP,
 	// "ele%":     attributes.ElementalP,
 	"dendro%": attributes.DendroP,
-	"atkspd%": attributes.AtkSpd,
 	"dmg%":    attributes.DmgP,
 }
 

@@ -44,16 +44,13 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		mod:    make([]float64, attributes.EndStatType),
 	}
 
-	m := make([]float64, attributes.EndStatType)
-	m[attributes.AtkSpd] = 0.1
-	char.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase(gestAttackSpeedKey, -1),
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
-			if c.Player.CurrentState() != action.NormalAttackState {
-				return nil
+	char.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBase(gestAttackSpeedKey, -1),
+		Amount: func(state action.AnimationState) float64 {
+			if state != action.NormalAttackState {
+				return 0
 			}
-			return m
+			return 0.1
 		},
 	})
 

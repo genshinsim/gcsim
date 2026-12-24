@@ -141,7 +141,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 
 	return action.Info{
 		Frames: func(next action.Action) int {
-			return frames.AtkSpdAdjust(attackFrames[normalCounter][next], c.Stat(attributes.AtkSpd)) - windupRemove
+			return frames.AtkSpdAdjust(attackFrames[normalCounter][next], c.AtkSpd(action.NormalAttackState)) - windupRemove
 		},
 		AnimationLength: attackFrames[normalCounter][action.InvalidAction] - windupRemove,
 		CanQueueAfter:   attackHitmarks[normalCounter][len(attackHitmarks[normalCounter])-1] - windupRemove,
@@ -197,7 +197,7 @@ func (c *char) AttackSkill(p map[string]int) (action.Info, error) {
 
 	return action.Info{
 		Frames: func(next action.Action) int {
-			return frames.AtkSpdAdjust(attackSkillFrames[normalCounter][next], c.Stat(attributes.AtkSpd)) - windupRemove
+			return frames.AtkSpdAdjust(attackSkillFrames[normalCounter][next], c.AtkSpd(action.NormalAttackState)) - windupRemove
 		},
 		AnimationLength: attackSkillFrames[normalCounter][action.InvalidAction] - windupRemove,
 		CanQueueAfter:   attackSkillHitmarks[normalCounter][len(attackSkillHitmarks[normalCounter])-1] - windupRemove,

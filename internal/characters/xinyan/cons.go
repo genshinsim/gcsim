@@ -33,16 +33,13 @@ func (c *char) makeC1CB() info.AttackCBFunc {
 		}
 		c.AddStatus(c1ICDKey, 5*60, true)
 
-		m := make([]float64, attributes.EndStatType)
-		m[attributes.AtkSpd] = 0.12
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("xinyan-c1", 5*60),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				if c.Core.Player.CurrentState() != action.NormalAttackState && c.Core.Player.CurrentState() != action.ChargeAttackState {
-					return nil
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag("xinyan-c1", 5*60),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState && state != action.ChargeAttackState {
+					return 0
 				}
-				return m
+				return 0.12
 			},
 		})
 	}

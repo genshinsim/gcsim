@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -31,12 +32,20 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	// perm buff
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.CR] = 0.06 + float64(r)*0.02
-	m[attributes.AtkSpd] = 0.12
 	char.AddStatMod(character.StatMod{
 		Base:         modifier.NewBase("skyward spine", -1),
 		AffectedStat: attributes.NoStat,
 		Amount: func() []float64 {
 			return m
+		},
+	})
+	char.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBase("skyward spine-atkspd", -1),
+		Amount: func(state action.AnimationState) float64 {
+			if state != action.NormalAttackState {
+				return 0
+			}
+			return 0.12
 		},
 	})
 
