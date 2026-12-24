@@ -24,10 +24,12 @@ func (c *char) c1() {
 	c.AddAtkSpdMod(character.AtkSpdMod{
 		Base: modifier.NewBaseWithHitlag("wanderer-c1-atkspd", 1200),
 		Amount: func(state action.AnimationState) float64 {
-			if state != action.NormalAttackState {
+			switch state {
+			case action.NormalAttackState, action.ChargeAttackState:
+				return 0.15
+			default:
 				return 0
 			}
-			return 0.1
 		},
 	})
 }
