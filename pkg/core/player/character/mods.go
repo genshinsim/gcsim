@@ -42,6 +42,10 @@ type (
 		Extra        bool
 		Amount       func() []float64
 	}
+	AtkSpdMod struct {
+		modifier.Base
+		Amount func(action.AnimationState) float64
+	}
 )
 
 // Add.
@@ -83,6 +87,20 @@ func (c *CharWrapper) AddAttackMod(mod AttackMod) {
 	mod.SetExpiry(*c.f)
 	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
 	modifier.LogAdd("attack", c.Index(), &mod, c.log, overwrote, oldEvt)
+}
+
+// Add an AtkSpdMod.
+//
+//	char.AddAtkSpdMod(character.AtkSpdMod{
+//		Base: modifier.NewBaseWithHitlag("buff", 10*60),
+//		Amount: func(state action.AnimationState) float64 {
+//			return 1.2
+//		},
+//	})
+func (c *CharWrapper) AddAtkSpdMod(mod AtkSpdMod) {
+	mod.SetExpiry(*c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
+	modifier.LogAdd("atkspd", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
 // Add a Cooldown Mod
@@ -175,6 +193,7 @@ func (c *CharWrapper) DeleteDamageReductionMod(key string) { c.deleteMod(key) }
 func (c *CharWrapper) DeleteHealBonusMod(key string)       { c.deleteMod(key) }
 func (c *CharWrapper) DeleteReactBonusMod(key string)      { c.deleteMod(key) }
 func (c *CharWrapper) DeleteStatMod(key string)            { c.deleteMod(key) }
+func (c *CharWrapper) DeleteAtkSpdMod(key string)          { c.deleteMod(key) }
 
 // Active.
 
@@ -188,6 +207,7 @@ func (c *CharWrapper) DamageReductionModIsActive(key string) bool { return c.mod
 func (c *CharWrapper) HealBonusModIsActive(key string) bool       { return c.modIsActive(key) }
 func (c *CharWrapper) ReactBonusModIsActive(key string) bool      { return c.modIsActive(key) }
 func (c *CharWrapper) StatModIsActive(key string) bool            { return c.modIsActive(key) }
+func (c *CharWrapper) AtkSpdModIsActive(key string) bool          { return c.modIsActive(key) }
 
 // Expiry.
 

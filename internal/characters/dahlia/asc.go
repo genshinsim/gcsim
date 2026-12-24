@@ -2,7 +2,6 @@ package dahlia
 
 import (
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -50,7 +49,7 @@ func (c *char) a4() {
 		return
 	}
 
-	c.attackSpeedBuff = make([]float64, attributes.EndStatType)
+	c.attackSpeedBuff = 0
 
 	// Swaps update Attack Speed buff and provide a new 0.5s timer for the on-fielder
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
@@ -63,7 +62,7 @@ func (c *char) a4() {
 		// Remove Attack Speed buff from swapped out character and give it to swapped in character
 		for _, char := range c.Core.Player.Chars() {
 			if char.Index() == prev && char.StatusIsActive(attackSpeedKey) {
-				char.DeleteStatMod(attackSpeedKey)
+				char.DeleteAtkSpdMod(attackSpeedKey)
 			}
 			if char.Index() == next && !char.StatusIsActive(attackSpeedKey) {
 				c.addAttackSpeedbuff(char)
@@ -75,17 +74,16 @@ func (c *char) a4() {
 }
 
 func (c *char) addAttackSpeedbuff(char *character.CharWrapper) {
-	char.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase(attackSpeedKey, -1),
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
+	char.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBase(attackSpeedKey, -1),
+		Amount: func(state action.AnimationState) float64 {
 			// No Attack Speed buff if Favonian Favor from Dahlia's Burst is not active
 			if !c.StatusIsActive(burstFavonianFavor) {
-				return nil
+				return 0
 			}
 			// No Attack Speed for Charged Attacks
-			if c.Core.Player.CurrentState() != action.NormalAttackState {
-				return nil
+			if state != action.NormalAttackState {
+				return 0
 			}
 			return c.attackSpeedBuff
 		},
@@ -102,7 +100,7 @@ func (c *char) updateSpeedBuff(src int) func() {
 		// Calcuate Attack Speed buff (max 20%)
 		// If C6, add another 10% Attack Speed
 		burstAttackSpeed := min(c.MaxHP()*0.001*0.005, 0.2) + c.c6AtkSpd()
-		c.attackSpeedBuff[attributes.AtkSpd] = burstAttackSpeed
+		c.attackSpeedBuff = burstAttackSpeed
 
 		// Update Attack Speed buff after 0.5s (affected by on-fielder hitlag)
 		c.Core.Player.ByIndex(src).QueueCharTask(c.updateSpeedBuff(src), 0.5*60)

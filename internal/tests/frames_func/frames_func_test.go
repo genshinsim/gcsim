@@ -147,12 +147,12 @@ func testFramesFunc(t *testing.T, k keys.Char, acts []action.Action, params []ma
 			}
 
 			// Normal attacks trigger this panic when there is atkspd
-			if evt.State == action.NormalAttackState && c.Player.ActiveChar().Stat(attributes.AtkSpd) > 0 {
+			if evt.State == action.NormalAttackState && c.Player.ActiveChar().AtkSpd(evt.State) > 0 {
 				break
 			}
 
 			// Charge attacks for Itto/Wanderer trigger this
-			if evt.State == action.ChargeAttackState && c.Player.ActiveChar().Stat(attributes.AtkSpd) > 0 {
+			if evt.State == action.ChargeAttackState && c.Player.ActiveChar().AtkSpd(evt.State) > 0 {
 				break
 			}
 

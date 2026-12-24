@@ -1,6 +1,7 @@
 package kaveh
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -29,13 +30,13 @@ func (c *char) c1() {
 }
 
 func (c *char) c2() {
-	m := make([]float64, attributes.EndStatType)
-	m[attributes.AtkSpd] = 0.15
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBaseWithHitlag(c2Key, burstDuration),
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
-			return m
+	c.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBaseWithHitlag(c2Key, burstDuration),
+		Amount: func(state action.AnimationState) float64 {
+			if state != action.NormalAttackState {
+				return 0
+			}
+			return 0.15
 		},
 	})
 }

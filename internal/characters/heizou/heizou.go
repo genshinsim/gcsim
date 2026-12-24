@@ -14,7 +14,6 @@ import (
 type char struct {
 	*tmpl.Character
 	decStack         int
-	c1buff           []float64
 	a4Buff           []float64
 	burstTaggedCount int
 }
@@ -48,8 +47,6 @@ func (c *char) Init() error {
 	})
 
 	if c.Base.Cons >= 1 {
-		c.c1buff = make([]float64, attributes.EndStatType)
-		c.c1buff[attributes.AtkSpd] = .15
 		c.c1()
 	}
 

@@ -154,7 +154,7 @@ func (c *char) skillAttack(_ map[string]int) (action.Info, error) {
 
 	defer c.AdvanceNormalIndex()
 	n := c.normalSCounter
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 
 	return action.Info{
 		Frames: func(next action.Action) int {

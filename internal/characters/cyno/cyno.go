@@ -16,7 +16,6 @@ type char struct {
 	burstEM        []float64
 	burstExtension int
 	burstSrc       int
-	c1AtkSpd       []float64
 	c1EM           []float64
 	c2Stacks       int
 	c2RevStacks    int

@@ -29,14 +29,13 @@ const (
 //
 // You need to unlock the Passive Talent "Featherfall Judgment."
 func (c *char) c1() {
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBaseWithHitlag(c1Key, 600), // 10s
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
-			if c.Core.Player.CurrentState() != action.NormalAttackState {
-				return nil
+	c.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBaseWithHitlag(c1Key, 600), // 10s
+		Amount: func(state action.AnimationState) float64 {
+			if state != action.NormalAttackState {
+				return 0
 			}
-			return c.c1AtkSpd
+			return 0.2
 		},
 	})
 }
@@ -45,9 +44,6 @@ func (c *char) c1Init() {
 	if c.Base.Cons < 1 {
 		return
 	}
-
-	c.c1AtkSpd = make([]float64, attributes.EndStatType)
-	c.c1AtkSpd[attributes.AtkSpd] = 0.2
 
 	if !c.revelation {
 		return

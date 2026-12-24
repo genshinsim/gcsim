@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -84,8 +85,16 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			AffectedStat: attributes.NoStat,
 			Amount: func() []float64 {
 				m[attributes.ATKP] = incAtk * float64(stacks)
-				m[attributes.AtkSpd] = incSpd * float64(stacks)
 				return m
+			},
+		})
+		char.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag("compoundbow-atkspd", stackDuration),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return incSpd * float64(stacks)
 			},
 		})
 	}, fmt.Sprintf("compoundbow-%v", char.Base.Key.String()))

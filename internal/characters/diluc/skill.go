@@ -78,19 +78,16 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			},
 		})
 
-		mAtkSpd := make([]float64, attributes.EndStatType)
-		mAtkSpd[attributes.AtkSpd] = 0.3
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("diluc-c6-speed", 360),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				if c.Core.Player.CurrentState() != action.NormalAttackState {
-					return nil
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag("diluc-c6-speed", 360),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
 				}
 				if c.c6Count > 1 {
-					return nil
+					return 0
 				}
-				return mAtkSpd
+				return 0.3
 			},
 		})
 	}

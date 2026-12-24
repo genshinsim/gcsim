@@ -41,16 +41,13 @@ func (c *char) makeC1CB() info.AttackCBFunc {
 			},
 		})
 
-		mAtkSpd := make([]float64, attributes.EndStatType)
-		mAtkSpd[attributes.AtkSpd] = 0.1
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("rosaria-c1-speed", 240), // 4s
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				if c.Core.Player.CurrentState() != action.NormalAttackState {
-					return nil
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag("rosaria-c1-speed", 240), // 4s
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
 				}
-				return mAtkSpd
+				return 0.1
 			},
 		})
 	}

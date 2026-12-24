@@ -51,16 +51,13 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 				return
 			}
 
-			mSpd := make([]float64, attributes.EndStatType)
-			mSpd[attributes.AtkSpd] = 0.1
-			char.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag("desert-4pc-spd", 15*60),
-				AffectedStat: attributes.NoStat,
-				Amount: func() []float64 {
-					if c.Player.CurrentState() != action.NormalAttackState {
-						return nil
+			char.AddAtkSpdMod(character.AtkSpdMod{
+				Base: modifier.NewBaseWithHitlag("desert-4pc-spd", 15*60),
+				Amount: func(state action.AnimationState) float64 {
+					if state != action.NormalAttackState {
+						return 0
 					}
-					return mSpd
+					return 0.1
 				},
 			})
 

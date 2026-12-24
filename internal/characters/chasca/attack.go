@@ -134,7 +134,7 @@ func (c *char) attackSkillTap(_ map[string]int) action.Info {
 
 	return action.Info{
 		Frames: c.skillNextFrames(func(next action.Action) int {
-			return frames.AtkSpdAdjust(attackSkillTapFrames[next], c.Stat(attributes.AtkSpd))
+			return frames.AtkSpdAdjust(attackSkillTapFrames[next], c.AtkSpd(action.NormalAttackState))
 		}, 0),
 		AnimationLength: attackSkillTapFrames[action.InvalidAction],
 		CanQueueAfter:   1, // can run out of nightsoul and start falling earlier

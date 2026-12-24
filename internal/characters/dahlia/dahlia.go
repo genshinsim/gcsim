@@ -15,7 +15,7 @@ type char struct {
 	currentBenisonStacks int
 	normalAttackCount    int
 
-	attackSpeedBuff []float64
+	attackSpeedBuff float64
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
