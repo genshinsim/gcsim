@@ -60,8 +60,6 @@ func (c *char) thunderFallCB() {
 		return
 	}
 
-	c.c6HexereiMod()
-
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Surge of Lightning",

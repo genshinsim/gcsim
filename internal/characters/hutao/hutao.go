@@ -48,7 +48,7 @@ func (c *char) Init() error {
 
 	c.a4()
 
-	if c.Base.Cons > 4 {
+	if c.Base.Cons >= 4 {
 		c.c4()
 	}
 
