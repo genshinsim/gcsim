@@ -22,9 +22,8 @@ const (
 )
 
 var (
-	c4Ratio   = []float64{0, 0.5, 0.8, 1.5}
-	c6Buff    = []float64{0, 0.15, 0.35, 0.7}
-	c2BuffMod []float64
+	c4Ratio = []float64{0, 0.5, 0.8, 1.5}
+	c6Buff  = []float64{0, 0.15, 0.35, 0.7}
 )
 
 func (c *char) c1() {
@@ -39,8 +38,8 @@ func (c *char) c2() {
 		return
 	}
 
-	c2BuffMod = make([]float64, attributes.EndStatType)
-	c2BuffMod[attributes.ATKP] = 0.20
+	c.c2BuffMod = make([]float64, attributes.EndStatType)
+	c.c2BuffMod[attributes.ATKP] = 0.20
 
 	c.a4Max = 18000
 	c.a4Ratio = 4
@@ -55,7 +54,7 @@ func (c *char) c2buff() {
 		Base:         modifier.NewBaseWithHitlag(c2Key, c2Dur),
 		AffectedStat: attributes.ATKP,
 		Amount: func() []float64 {
-			return c2BuffMod
+			return c.c2BuffMod
 		},
 	})
 }
