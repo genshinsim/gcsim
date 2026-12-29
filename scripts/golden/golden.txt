@@ -219,7 +219,7 @@ HR6jQPTqMDBF 1:67574.11 2:63909.11 3:67299.11 | ganyu=31653.43 furina=13919.08 e
 HT7jpnQD6wtJ 1:49596.92 2:49195.98 3:49893.41 | eula=15900.36 rosaria=19025.94 xiangling=11253.77 bennett=3382.03
 HWgkTDzjTp9h 1:90880.81 2:110786.31 3:81677.56 | faruzan=2746.71 bennett=570.59 wanderer=81322.97 mavuika=9807.96
 Hhb7QcDwCb6r 1:58103.50 2:57767.70 3:56030.12 | chasca=44335.84 shenhe=1914.64 rosaria=9483.54 bennett=1566.42
-Hm9zwRPQWzTF 1:49473.46 2:49656.00 3:49890.90 | kamisatoayaka=37093.89 bennett=3186.30 shenhe=4023.40 aetheranemo=5369.87
+Hm9zwRPQWzTF 1:50380.46 2:50623.55 3:50740.09 | kamisatoayaka=37093.89 bennett=3186.30 shenhe=4023.40 aetheranemo=6277.78
 Hq9hpPJtPdKk 1:132539.54 2:131775.85 3:132376.21 | sangonomiyakokomi=53701.51 nilou=29049.91 luminedendro=15542.19 kirara=33936.92
 HrMBRnQC6NzF 1:76572.32 2:74185.03 3:73713.57 | chasca=47055.51 escoffier=12914.15 furina=10888.05 chevreuse=3965.93
 HtDzCdhDNcWR 1:33188.04 2:34658.75 3:32283.43 | noelle=19647.41 gorou=1271.83 albedo=10632.56 candace=1824.94
@@ -241,7 +241,7 @@ JcgfQ9bGtfkP 1:100777.49 2:118881.24 3:100777.49 | charlotte=70075.22 xiangling=
 JcjnBHmKTjzQ 1:140792.95 2:140665.11 3:140943.46 | nilou=39670.46 candace=64006.09 nahida=21442.27 yaoyao=15681.69
 JfmwWJ9wGQrP 1:122356.06 2:124923.05 3:123685.81 | columbina=67433.08 ineffa=44021.10 lauma=9913.51 aetherhydro=2287.29
 JhJ7FPddfHRz 1:415397.99 2:417549.54 3:417164.68 | neuvillette=318998.74 furina=87745.31 lynette=3736.07 xilonen=6223.95
-JkgDBqqDtPpG 1:54578.24 2:54063.70 3:54758.44 | kamisatoayaka=45887.95 sangonomiyakokomi=746.48 lumineanemo=4244.66 shenhe=3587.71
+JkgDBqqDtPpG 1:55224.39 2:54700.93 3:55370.56 | kamisatoayaka=45887.95 sangonomiyakokomi=746.48 lumineanemo=4876.49 shenhe=3587.71
 JpprD8MBRMrF 1:2212877.97 2:2197431.64 3:2318391.54 | nilou=1096707.81 nahida=192185.26 luminedendro=105293.00 kamisatoayato=848714.32
 JqdgnrffHhcB 1:37901.08 2:37738.37 3:37328.07 | xingqiu=9915.84 nilou=1696.43 collei=7314.36 yelan=18729.20
 JtjnK8FzgGhc 1:59749.30 2:57372.90 3:57684.06 | kamisatoayato=19270.42 furina=19572.72 fischl=17922.71 xianyun=1502.91
@@ -252,7 +252,7 @@ JzMctBrBtKzn 1:57489.04 2:59626.81 3:57044.97 | kamisatoayaka=29419.34 bennett=2
 K6DFK8dpMjNW 1:62665.06 2:63778.41 3:62753.66 | fischl=12720.50 nahida=10313.91 lumineelectro=2326.79 alhaitham=37704.52
 K6Ww7j9RGHgc 1:70797.58 2:71668.49 3:70348.34 | nahida=10444.00 yaemiko=28904.99 fischl=27520.20 kujousara=4068.94
 K6wTWPdMWB7Q 1:94553.23 2:93002.66 3:91575.42 | mavuika=84286.02 citlali=3416.53 varesa=3564.67 bennett=1776.55
-K9Pr8PjrnJfn 1:25257.12 2:24009.46 3:24446.47 | xiao=18207.43 jean=2408.38 venti=2741.77 lumineanemo=1213.43
+K9Pr8PjrnJfn 1:25947.59 2:24703.29 3:25195.73 | xiao=18207.43 jean=2408.38 venti=2741.77 lumineanemo=1924.62
 KGHCNFr8TPP8 1:39998.36 2:43417.23 3:37299.21 | dehya=20874.37 bennett=3153.36 furina=13056.93 mona=3153.60
 KMPPC6bqNNWN 1:85228.36 2:85552.71 3:85487.29 | neuvillette=53580.38 furina=21740.36 kukishinobu=4535.19 kaedeharakazuha=5566.86
 KQM9CWNFPn9C 1:168823.16 2:168163.61 3:168414.04 | raidenshogun=76032.73 nahida=26588.57 yelan=63218.86 baizhu=2626.77
@@ -269,7 +269,7 @@ Kq7dKmnWJQbJ 1:97681.39 2:99766.03 3:92737.87 | lanyan=28170.60 nahida=14440.37 
 KqC8wDpkQHrH 1:87277.62 2:87507.70 3:87919.33 | hutao=39063.01 yelan=9004.32 ineffa=28401.79 flins=11099.10
 KqL9RGLNjC9q 1:43473.21 2:43471.92 3:43244.18 | klee=20231.02 xiangling=6313.54 kaedeharakazuha=5276.24 kukishinobu=11575.63
 KtDwTGQgTWG8 1:80900.37 2:79167.23 3:78058.38 | xianyun=2246.16 hutao=39164.46 yelan=19650.17 furina=18314.54
-KzdnthkJJhFH 1:70364.77 2:71354.38 3:70332.22 | kamisatoayaka=60394.77 sangonomiyakokomi=793.80 lumineanemo=5965.98 shenhe=3529.24
+KzdnthkJJhFH 1:72018.45 2:73074.66 3:72031.13 | kamisatoayaka=60394.77 sangonomiyakokomi=793.80 lumineanemo=7656.93 shenhe=3529.24
 LBLzMTrKGzcF 1:66783.40 2:65098.08 3:64016.60 | sucrose=5850.18 fischl=37353.87 beidou=8552.25 tighnari=13543.06
 LDhCqDfJBWcf 1:59362.33 2:62141.62 3:58463.75 | arlecchino=54702.25 kaedeharakazuha=2030.10 thoma=1991.73 bennett=1265.15
 LFnGhRRNNftC 1:23776.77 2:20827.93 3:23617.04 | klee=12258.40 aloy=4366.98 kirara=2268.26 kaedeharakazuha=3846.94
@@ -357,7 +357,7 @@ PczKr79Jptjq 1:138506.54 2:134040.33 3:140007.24 | columbina=66657.28 ineffa=493
 PhJkddWgcFhz 1:62373.77 2:62350.51 3:58633.82 | lanyan=17013.04 faruzan=12873.15 emilie=18261.35 durin=12971.82
 PhkdzMz6FNhd 1:50007.27 2:49092.37 3:49961.29 | layla=16103.02 furina=11294.51 chongyun=4449.25 escoffier=17840.19
 PhngkBtLQCQn 1:70706.55 2:71940.63 3:71044.85 | neuvillette=45596.72 furina=20922.20 kaedeharakazuha=3818.54 zhongli=893.22
-PjqkR7kWzqtF 1:46071.72 2:47933.44 3:47747.74 | faruzan=15900.92 lumineanemo=14512.39 xiangling=13989.07 bennett=2848.59
+PjqkR7kWzqtF 1:50541.18 2:52772.59 3:52330.63 | faruzan=15900.92 lumineanemo=19142.88 xiangling=13989.07 bennett=2848.59
 PkCHfkTJrJHH 1:45957.30 2:44130.50 3:43481.12 | faruzan=3693.08 wanderer=29564.39 kaedeharakazuha=8210.19 jean=3055.31
 PmjnHMfHQPMM 1:42624.81 2:40932.38 3:41650.77 | amber=20862.07 furina=11036.11 bennett=2115.96 rosaria=7721.85
 Pmk9z8BjMGqB 1:52785.52 2:52765.93 3:53615.73 | xiao=39725.85 faruzan=4418.82 kaedeharakazuha=8362.79 bennett=548.27
@@ -538,7 +538,7 @@ dWbFmwz6BbPg 1:49120.47 2:49539.05 3:49796.58 | razor=17752.34 xingqiu=7509.69 x
 dWpGCGpHg9Wn 1:83750.75 2:86552.76 3:84549.40 | skirk=72300.41 furina=10891.36 citlali=615.37 qiqi=1143.84
 dWwgrqNkBpqr 1:27208.87 2:29129.94 3:29364.69 | dehya=20530.56 bennett=2499.11 mona=3931.93 xilonen=1606.23
 dbRFQbfTtHD7 1:42289.41 2:44096.83 3:43234.34 | raidenshogun=20937.85 furina=14680.89 dehya=5916.81 chevreuse=1671.31
-dbdQ7HQGBJL8 1:49194.32 2:53786.03 3:53055.04 | kamisatoayaka=26487.80 rosaria=15063.84 shenhe=3658.93 aetheranemo=6801.22
+dbdQ7HQGBJL8 1:50546.08 2:55193.28 3:54488.11 | kamisatoayaka=26487.80 rosaria=15063.84 shenhe=3658.93 aetheranemo=8198.58
 dbwLkzW6CMrC 1:79130.91 2:79851.84 3:78331.91 | nahida=10275.72 yelan=15345.67 xingqiu=10245.94 kukishinobu=43237.56
 dcgQHHpFTMdf 1:43602.59 2:44139.94 3:43636.73 | ganyu=20730.96 kamisatoayaka=16417.71 kaedeharakazuha=4109.12 aloy=2535.30
 ddchhMmGP66m 1:38539.21 2:39928.00 3:37765.91 | yaoyao=5699.88 kamisatoayato=7173.31 luminedendro=4470.62 kukishinobu=21400.57
@@ -643,7 +643,7 @@ hzzP6kRCrHtf 1:75160.51 2:73815.62 3:59529.34 | kaeya=63662.59 kaedeharakazuha=3
 j7rckhb8DtP6 1:63169.16 2:64758.92 3:64384.95 | gaming=35687.27 chevreuse=7004.27 fischl=19459.60 bennett=1953.19
 j86qrckHDPmb 1:154521.38 2:148319.56 3:148264.15 | flins=89454.66 ineffa=40983.08 sucrose=3114.22 furina=16816.39
 jHtwNWMhcNDn 1:77538.43 2:74671.71 3:83996.26 | albedo=34588.24 xingqiu=10108.39 nahida=25994.73 bennett=8044.11
-jJqRRzBQwQWB 1:65607.45 2:66461.56 3:63360.14 | xiao=53909.29 faruzan=3446.71 lumineanemo=2678.82 xianyun=5108.23
+jJqRRzBQwQWB 1:67526.81 2:68377.63 3:65146.67 | xiao=53909.29 faruzan=3446.71 lumineanemo=4552.80 xianyun=5108.23
 jLbBrMzqhr6D 1:71654.81 2:72625.21 3:71947.70 | neuvillette=46348.24 furina=20865.39 kaedeharakazuha=3869.54 zhongli=992.73
 jMqkzqQFCCJh 1:55641.52 2:61452.29 3:58216.03 | chevreuse=9944.09 fischl=23329.85 bennett=1820.34 yanfei=23342.33
 jQhMB9mNhmff 1:56518.11 2:59249.98 3:58061.06 | sangonomiyakokomi=18417.44 yelan=17146.68 kaedeharakazuha=2955.62 furina=19423.31
@@ -660,7 +660,7 @@ k7MhnKWTGFbP 1:53018.79 2:55697.34 3:53983.16 | noelle=37205.73 furina=10445.99 
 k8QQG7QQ6g88 1:44323.54 2:44888.36 3:42989.36 | kaeya=16953.18 chongyun=5724.51 zhongli=1374.93 chiori=20014.47
 kCQMzp8whGcM 1:202529.81 2:191642.93 3:184888.92 | kamisatoayato=68243.99 nilou=64710.91 nahida=44035.23 baizhu=16030.43
 kDHmWKmfgqtF 1:132379.55 2:130289.28 3:128473.30 | skirk=94898.89 furina=12578.88 citlali=301.80 escoffier=22601.14
-kFmq8gB8k7d7 1:48270.46 2:48170.31 3:46613.12 | aetheranemo=15080.70 emilie=14273.27 faruzan=16923.85 bennett=1406.80
+kFmq8gB8k7d7 1:53178.22 2:52811.68 3:51623.65 | aetheranemo=19933.92 emilie=14273.27 faruzan=16923.85 bennett=1406.80
 kGWBtLnzNzT8 1:62763.64 2:58765.47 3:61728.14 | ganyu=61085.75
 kHzG77mQrKP7 1:64989.34 2:65082.49 3:66615.78 | beidou=19347.37 zhongli=5592.24 fischl=11545.63 alhaitham=29077.30
 kJNGNWLmq78r 1:116174.17 2:117295.28 3:114963.39 | yelan=30838.43 furina=66161.11 kaedeharakazuha=3751.09 xingqiu=15393.65
@@ -809,7 +809,7 @@ rdrBgkbKBrKD 1:51473.79 2:50838.36 3:50603.92 | noelle=18233.73 furina=15940.37 
 rfRJ9bjwMWRw 1:49170.18 2:48140.68 3:51363.86 | furina=18807.09 emilie=16883.80 dehya=11946.71 baizhu=1920.64
 rhdgntzBTKpW 1:128564.27 2:101653.99 3:120302.17 | navia=107631.12 zhongli=1586.40 bennett=2540.10 mona=5082.52
 rkb9KCCFMrJP 1:55446.95 2:55927.77 3:54958.93 | raidenshogun=26460.77 fischl=18355.85 thoma=8398.73 chevreuse=2229.21
-rkkpffRMBRmf 1:49814.90 2:49881.65 3:49257.05 | aetheranemo=11571.08 faruzan=9682.74 sangonomiyakokomi=7476.03 furina=20921.36
+rkkpffRMBRmf 1:53920.69 2:53988.97 3:53366.08 | aetheranemo=15678.45 faruzan=9682.74 sangonomiyakokomi=7476.03 furina=20921.36
 rpG6whzjcDWm 1:100613.79 2:100173.88 3:100523.92 | skirk=85427.59 candace=3272.00 dahlia=725.45 escoffier=11012.16
 rpc7pghnCCpq 1:95850.46 2:95631.91 3:96921.14 | yoimiya=28330.32 columbina=22612.34 fischl=14379.38 ineffa=30812.46
 rptrLthqPrbj 1:119448.32 2:119063.21 3:118901.63 | varka=86394.77 prune=9471.64 mona=4262.69 furina=19008.62
