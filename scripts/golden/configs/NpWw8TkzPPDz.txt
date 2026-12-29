@@ -1,0 +1,54 @@
+hutao char lvl=90/90 cons=1 talent=9,9,9 +params=[start_hp%=1];
+hutao add weapon="deathmatch" refine=1 lvl=90/90;
+hutao add set="shimenawa" count=4;
+// hutao add set="cw" count=4;
+hutao add stats hp=4780 atk=311 hp%=0.466 pyro%=0.466 cd=0.622; #main
+hutao add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*12 cd=0.0662*10;
+
+mona char lvl=90/90 cons=4 talent=9,9,9;
+mona add weapon="favcodex" refine=5 lvl=90/90;
+mona add set="cg" count=4;
+mona add stats hp=4780 atk=311 er=0.518 hydro%=0.466 cr=0.311 ; #main
+mona add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+
+nicole char lvl=90/90 cons=2 talent=9,9,9; 
+nicole add weapon="flowingpurity" refine=5 lvl=90/90;
+// nicole add set="scroll" count=4;
+nicole add set="glad" count=2;
+nicole add set="shime" count=2;
+nicole add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 atk%=0.466; #main
+nicole add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*10 atk%=0.0496*6 er=0.0551*2 em=19.82*2 cr=0.0331*8 cd=0.0662*4;
+
+yelan char lvl=90/90 cons=0 talent=9,9,9;
+yelan add weapon="favbow" refine=5 lvl=90/90;
+yelan add set="eosf" count=4;     // can't run slingshot at KQMS without fischl
+yelan add stats hp=4780 atk=311 hp%=0.466 hydro%=0.466 cr=0.311; #main
+yelan add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*3 atk=16.54*2 atk%=0.0496*2 er=0.0551*3 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+
+options swap_delay=12 iteration=1000;
+target lvl=100 resist=.1 hp=9999999999 radius=2 pos=0,2.4;
+energy every interval=480,720 amount=1;
+
+active nicole;
+
+for let i = 0; i < 4; i = i + 1 {
+  
+  nicole attack:2, skill;
+  
+  yelan skill, burst, attack;
+  mona skill, burst, attack;
+  wait(17);
+  mona attack;
+  
+  tao skill,
+      attack:2, charge, dash,
+      attack:2, charge, dash,
+      attack:2, charge, dash,
+      attack:2, charge, dash,   // 4
+      attack:2, charge, dash,
+      attack:2, charge, dash,
+      attack:2, charge, dash,
+      attack:2, charge, dash,   // 8
+      attack:1, charge, dash, attack:1, charge, jump; 
+
+}

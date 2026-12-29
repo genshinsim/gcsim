@@ -1,0 +1,85 @@
+#OL Kequeen | 56s rotation
+
+keq char lvl=90/90 cons=6 talent=10,10,10;
+keq add weapon="exaiphanes" refine=5 lvl=90/90;
+keq add set="risingwinds" count=4;
+keq add stats hp=4780 atk=311 atk%=.466 electro%=0.466 cd=0.622; #main
+keq add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*12 cd=0.0662*10;
+
+amy char lvl=90/90 cons=6 talent=10,10,10;
+amy add weapon="jadevista" refine=1 lvl=90/90;
+amy add set="gt" count=4;
+amy add stats hp=4780 atk=311 atk%=0.466 electro%=0.466 cd=0.622; #main
+amy add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*12 cd=0.0662*10;
+
+durin char lvl=90/90 cons=0 talent=10,10,10;
+durin add weapon="lionsroar" refine=5 lvl=90/90;
+durin add set="cg" count=4;
+durin add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cr=0.311; #main
+durin add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+
+chev char lvl=90/90 cons=6 talent=10,10,10;
+chev add weapon="favlance" refine=5 lvl=90/90;
+chev add set="no" count=4;
+chev add stats hp=4780 atk=311 hp%=0.466 hp%=0.466 hp%=0.466; #main
+chev add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*4 atk=16.54*2 atk%=0.0496*2 er=0.0551*10 em=19.82*2 cr=0.0331*12 cd=0.0662*2;
+
+
+options iteration=1000 swap_delay=12;
+energy every interval=480,720 amount=1;
+
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=21370000000;
+
+active amy;
+for let i = 0; i < 3; i = i + 1 {
+	amy skill, attack;
+	durin skill, burst, skill;
+	chev skill[hold=1], burst;
+	keq skill, burst, skill, dash,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		skill;
+	amy attack:2, burst;
+	keq skill, dash,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		attack;
+#----------------------------
+	durin skill, burst, skill;
+	chev skill[hold=1], burst;
+	keq skill, burst, skill, dash,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		attack;
+	amy skill, attack;
+	keq attack, charge, 
+		skill:2,
+		attack, charge,
+		attack, charge,
+		attack, charge,
+		attack, charge;
+#----------------------------
+	durin skill, burst, skill;
+	chev skill[hold=1], burst;
+	amy attack:2, burst;
+	keq skill, burst, skill, dash,
+		attack, charge,
+		attack, charge,
+	    attack, charge,
+	    attack, charge,
+	    attack, charge,
+		skill, skill,
+	    attack, charge,
+	    attack, charge,
+	    attack, charge,
+		attack;
+}
+
+# Fish EN1 > Durin EQE > Chev hEQ > Keq EQE 5N1C E > Fish N2Q > Keq E 3N1C N1
+# > Durin EQE > Chev hEQ > Keq EQE 3N1C N1 > Fish EN1 > Keq N1C EE 4N1C
+# > Durin EQE > Chev hE > Fish N2Q > Keq EQE 5N1C EE 3N1C N1

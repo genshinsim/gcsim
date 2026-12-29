@@ -1,0 +1,73 @@
+# Hutao Yelan Mona Nicole. ~18s Rot. Hutao Hex Vape. Hutao 8[N2CD] + (N2Q / N2CD). Mona E Q N1. Hutao Vapes ~56% of her CAs. C0 Mona is ~18K DPS loss.
+
+# Team - Options listed by DPS
+hutao char lvl=90/90 cons=0 talent=9,9,9;
+hutao add weapon="deathmatch" refine=1 lvl=90/90;
+hutao add set="sr" count=4;
+hutao add stats hp=4780 atk=311 em=187 pyro%=0.466 cd=0.622; #main
+hutao add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*12 cd=0.0662*10;
+
+yelan char lvl=90/90 cons=0 talent=9,9,9;
+yelan add weapon="favbow" refine=4 lvl=90/90;
+yelan add set="emblem" count=4;
+yelan add stats hp=4780 atk=311 hp%=0.466 hydro%=0.466 cr=0.311; #main
+yelan add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*3 atk=16.54*2 atk%=0.0496*2 er=0.0551*3 em=19.82*2 cr=0.0331*10 cd=0.0662*12; # Fav Mona
+#yelan add stats hp=4780 atk=311 hp%=0.466 hydro%=0.466 cr=0.311; #main
+#yelan add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*5 em=19.82*2 cr=0.0331*10 cd=0.0662*11; # No Fav
+
+mona char lvl=90/90 cons=4 talent=9,9,9;
+mona add weapon="favcodex" refine=3 lvl=90/90;
+#mona add weapon="ttds" refine=3 lvl=90/90;
+mona add set="cg" count=4;
+mona add stats hp=4780 atk=311 er=0.518 hydro%=0.466 cr=0.311; #main
+mona add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*12; # TTDS
+#mona add stats hp=4780 atk=311 er=0.518 hydro%=0.466 cr=0.311; #main
+#mona add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*10 em=19.82*2 cr=0.0331*4 cd=0.0662*12; # TTDS
+
+nicole char lvl=90/90 cons=0 talent=9,9,9; 
+nicole add weapon="oathsworn" refine=5 lvl=90/90;
+nicole add set="ur" count=2; nicole add set="sr" count=2;
+#nicole add set="scroll" count=4;
+nicole add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 atk%=0.466; #main
+nicole add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*10 atk%=0.0496*6 er=0.0551*2 em=19.82*2 cr=0.0331*8 cd=0.0662*4;
+
+# Options
+options iteration=1000; 
+options swap_delay=12;
+energy every interval=480,720 amount=1; # Standard
+
+# Targets
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=100000000;
+
+# Rotation
+active nicole;
+
+for let i = 0; i < 4; i = i + 1 {
+  nicole attack:2, skill;
+  
+  yelan skill;
+  if !.yelan.burst.ready && .yelan.breakthrough {
+    yelan aim;
+  } else if !.yelan.burst.ready {
+    yelan attack;
+  }
+  yelan burst, attack;
+  
+  mona skill, burst, attack;
+  
+  hutao skill,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump,
+    attack:2, charge, jump;
+  if .hutao.burst.ready {
+    hutao attack:2, burst;
+  } else {
+    hutao attack:2, charge, jump;
+  }
+
+}

@@ -1,0 +1,63 @@
+ sandrone char lvl=90/90 cons=0 talent=9,9,9;
+sandrone add weapon="tidalshadow" refine=5 lvl=90/90; 
+sandrone add set="disenchantment" count=4;
+sandrone add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cd=0.622;
+sandrone add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*3 er=0.0551*3 em=19.82*2 cr=0.0331*12 cd=0.0662*10;
+
+odette char lvl=90/90 cons=0 talent=9,9,9;
+odette add weapon="exaiphanesblade" refine=5 lvl=90/90 ;
+odette add set="furnace" count=4;
+odette add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cd=0.622; #main
+odette add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*12 cd=0.0662*10;
+
+yae char lvl=90/90 cons=1 talent=9,9,9;
+yae add weapon="echoesoftheheart" refine=5 lvl=90/90;
+yae add set="disenchantment" count=4;
+yae add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cd=0.622; #main
+yae add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*12 cd=0.0662*10;
+
+qiqi char lvl=90/90 cons=6 talent=9,9,9; 
+qiqi add weapon="finaleofthedeep" refine=5 lvl=90/90;
+qiqi add set="totm" count=4;
+qiqi add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cr=0.311;
+qiqi add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+
+fn sandrone_C0 (c) {
+  for let k=0; k<c; k=k+1 {
+   sandrone charge[frames=181], skill;
+    if .sandrone.burst.ready {
+      sandrone burst;
+    }
+  }
+}
+
+fn sandrone_C1 (c) {
+  for let k=0; k<c; k=k+1 {
+   sandrone charge[frames=361], skill;
+    if .sandrone.burst.ready {
+      sandrone burst;
+    }
+  }
+}
+
+active odette;
+
+options swap_delay=12 iteration=100;
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=999999999;
+energy every interval=480,720 amount=1;
+
+
+for let i=0; i<6; i=i+1 { 
+  
+  odette skill:2;
+  
+  yae skill:3;
+  
+  qiqi skill, burst;
+  
+  if .sandrone.cons >= 1 {
+    sandrone_C1(2);
+  } else {
+    sandrone_C0(3);
+  }
+}

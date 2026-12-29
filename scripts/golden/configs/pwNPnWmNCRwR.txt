@@ -1,0 +1,58 @@
+#fishlaumabina QBloom
+
+keq char lvl=90/90 cons=2 talent=9,9,9;
+keq add weapon="shigure" refine=5 lvl=90/90;
+keq add set="notsu" count=4;
+keq add stats hp=4780 atk=311 em=187 electro%=0.466 cd=0.622; #main
+keq add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*12 cd=0.0662*10;
+
+amy char lvl=90/90 cons=6 talent=9,9,9;
+amy add weapon="stringless" refine=5 lvl=90/90;
+amy add set="gt" count=4;
+amy add stats hp=4780 atk=311 em=187 electro%=0.466 cr=0.311 ; #main
+amy add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*10 cd=0.0662*12;
+
+lauma char lvl=90/90 cons=0 talent=9,9,9;
+lauma add weapon="widsith" refine=5 lvl=90/90;
+lauma add set="deepwood" count=4;
+lauma add stats hp=4780 atk=311 em=187 em=187 cr=0.311; #main
+lauma add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*10 cd=0.0662*12;
+
+mona char lvl=90/90 cons=4 talent=9,9,9;
+mona add weapon="favcodex" refine=5 lvl=90/90;
+mona add set="cg" count=4;
+mona add stats hp=4780 atk=311 atk%=0.466 hydro%=0.466 cr=0.311 ; #main
+mona add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*4 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+options swap_delay=12 iteration=100;
+energy every interval=480,720 amount=1;
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=21370000000; 
+
+active lauma;
+for let i=0; i<4; i=i+1 {
+  if !i {
+    lauma attack, skill;
+  } else {
+    lauma skill[hold=1], attack;
+  }
+  fischl attack, skill;
+  mona burst, attack, skill;
+  keq skill, burst, skill, dash,
+      attack, charge,
+      attack, charge;
+  mona attack:3;
+  keqing attack, charge,
+         attack;
+  
+  lauma attack, burst, skill[hold=1], attack;
+  fischl attack:2, burst;
+  mona dash, burst, attack, skill;
+  keq skill, burst, skill, dash,
+      attack, charge;
+  mona attack:3;
+  keq attack, charge,
+      attack, charge,
+      attack, charge;
+  mona attack:2, dash;
+  
+}
+

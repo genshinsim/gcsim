@@ -1,0 +1,45 @@
+tartaglia char lvl=90/90 cons=1 talent=9,9,9;
+tartaglia add weapon="jadevista" refine=1 lvl=90/90;
+tartaglia add set="nymphsdream" count=4;
+tartaglia add stats hp=4780 atk=311 atk%=0.466 hydro%=0.466 cd=0.622;
+tartaglia add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=33.08 atk%=0.0982 er=0.2204 em=39.64 cr=0.0331*12 cd=0.0662*10;
+
+durin char lvl=90/90 cons=0 talent=9,9,9;									
+durin add weapon="wolffang" refine=1 lvl=90/90;									
+durin add set="risingwinds" count=4;									
+durin add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cd=0.622; #main							
+durin add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*6 em=19.82*2 cr=0.0331*10 cd=0.0662*10;
+
+nicole char lvl=90/90 cons=0 talent=9,9,9; 
+nicole add weapon="oathsworn" refine=5 lvl=90/90;
+nicole add set="gift" count=4;
+nicole add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 atk%=0.466;
+nicole add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*10 atk%=0.0496*6 er=0.0551*6 em=19.82*2 cr=0.0331*6 cd=0.0662*2;
+
+mona char lvl=90/90 cons=4 talent=9,9,9;
+mona add weapon="favcodex" refine=5 lvl=90/90;
+mona add set="no" count=4;
+mona add stats hp=4780 atk=311 er=0.518 atk%=0.466 cr=0.311;
+mona add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=33.08 atk%=0.0992 er=0.551 em=39.64 cr=0.331 cd=0.3972;
+
+
+options swap_delay=12 iteration=100;
+target lvl=100 resist=.1 radius=3 pos=0,3.4 hp=999999999999;
+energy every interval=480,720 amount=1;
+
+active nicole;
+for let i = 0; i < 5; i = i + 1 {
+  nicole skill, burst;
+  durin skill, attack, burst, attack;
+  mona burst, attack;
+  tartaglia skill,
+            attack:2, charge, dash,
+            attack:2, charge, dash,
+            attack:2, charge, dash,
+            attack:2, charge, dash,
+            attack, charge, skill;
+  mona attack, skill, attack;
+  childe burst;
+}
+
+

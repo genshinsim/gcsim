@@ -1,0 +1,58 @@
+# Rotation: Yae EEE -> Odette EE -> Nicole E -> Sandrone 3[CE] (Bursts every rot, when available)
+# TL10
+
+sandrone char lvl=90/90 cons=0 talent=10,10,10;
+sandrone add weapon="wgs" refine=1 lvl=90/90;
+sandrone add set="disenchantment" count=4;
+sandrone add stats hp=4780 atk=330 def=94 hp%=0.0990 atk%=1.0540 em=152 er=0.24 cr=0.4670 cd=1.3800;
+ 
+yaemiko char lvl=90/90 cons=1 talent=10,10,10;
+yaemiko add weapon="reliquary" refine=1 lvl=90/90;
+yaemiko add set="disenchantment" count=4;
+yaemiko add stats hp=4780 atk=389 def=81 hp%=0.1230 atk%=0.80600 em=23 er=0.1170 cr=0.3720 cd=1.5;
+ 
+nicole char lvl=90/90 cons=0 talent=10,10,10;
+nicole add weapon="skywardatlas" refine=1 lvl=90/90;
+nicole add set="gladiatorsfinale" count=2;
+nicole add set="scarletproof" count=2;
+nicole add stats hp=4780 atk=311 er=0.1 atk%=0.466 atk%=0.466 atk%=0.466;
+nicole add stats atk%=.185 atk=100;
+ 
+odette char lvl=90/90 cons=2 talent=10,10,10;
+odette add weapon="exaiphanes" refine=5 lvl=90/90;
+odette add set="heartofthefurnace" count=4;
+odette add stats hp=4780 atk=390 def=0 hp%=0.1340 atk%=1.1320 def%=0.1830 em=42 er=0.0580 cr=0.5560 cd=1.070;
+ 
+options swap_delay=12 duration=100 iteration=100;
+target lvl=100 resist=0.1 radius=2 pos=0,2.4;
+energy every interval=480,720 amount=1;
+
+fn c0 (c) {
+  for let k=0; k<c; k=k+1 {
+   sandrone charge[frames=181], skill;
+    if .sandrone.burst.ready {
+      sandrone burst;
+    }
+  }
+}
+
+fn c1 (c) {
+  for let k=0; k<c; k=k+1 {
+    sandrone charge[frames=362], skill;
+    if .sandrone.burst.ready {
+      sandrone burst;
+    }
+  }
+}
+active yaemiko;
+ 
+# Rotation: Yae EEE -> Odette EE -> Nicole E -> Sandrone 3[CE] (Q when available)
+while 1 {
+ yaemiko skill:3;
+ odette skill:2;
+ nicole skill, attack;
+ sandrone skill;
+ c0(3);
+
+}
+ 
