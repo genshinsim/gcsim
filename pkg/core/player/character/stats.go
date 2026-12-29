@@ -105,6 +105,7 @@ func (c *CharWrapper) AtkSpd(state action.AnimationState) float64 {
 			val += m.Amount(state)
 		}
 	}
+	val += c.Stat(attributes.AtkSpd)
 	return val
 }
 
