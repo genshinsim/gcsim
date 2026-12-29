@@ -4,8 +4,8 @@
 //
 // Usage, from the repo root:
 //
-//	go run ./scripts/golden check [-all]
-//	go run ./scripts/golden update
+//	task golden:check [-- -all]
+//	task golden:update
 package main
 
 import (
@@ -40,7 +40,7 @@ func main() {
 }
 
 func run(args []string, w io.Writer) error {
-	usage := errors.New("usage: go run ./scripts/golden check|update [flags]")
+	usage := errors.New("usage: task golden:check|golden:update [-- flags]")
 	if len(args) == 0 {
 		return usage
 	}
@@ -58,6 +58,11 @@ func run(args []string, w io.Writer) error {
 	}
 	if opt.workers < 1 {
 		return errors.New("-workers must be at least 1")
+	}
+
+	if fusesFloats(1+0x1p-30, 1-0x1p-30, -1) {
+		return errors.New("built with fused multiply-add, which rounds differently on each CPU type. Use the task, or run:\n" +
+			"  go run -gcflags=all=-d=fmahash=qn ./scripts/golden " + strings.Join(args, " "))
 	}
 
 	switch args[0] {
@@ -98,7 +103,7 @@ func update(w io.Writer, opt options) error {
 	if err != nil {
 		return err
 	}
-	next := &goldens{platform: platform(), entries: maps.Clone(c.old.entries)}
+	next := &goldens{entries: maps.Clone(c.old.entries)}
 	for _, d := range c.changed {
 		next.entries[d.id] = d.now
 	}
@@ -122,8 +127,13 @@ func update(w io.Writer, opt options) error {
 	return nil
 }
 
-func platform() string {
-	return runtime.GOOS + "/" + runtime.GOARCH
+// fusesFloats reports whether the compiler turned x*y + z into a single instruction that rounds
+// once instead of twice. It does on arm64 by default but not on amd64, and the tiny difference
+// can flip a borderline check in the sim. The arguments must be picked so that x*y isn't exact.
+//
+//go:noinline
+func fusesFloats(x, y, z float64) bool {
+	return x*y+z != float64(x*y)+z // the conversion forces x*y to be rounded
 }
 
 // loadConfigs returns the text of every configs/<id>.txt by id.

@@ -33,6 +33,13 @@ tasks:
   editor-keys:
     desc: Generate the config editor's keyword tables from pkg/gcs/ast
     cmd: go run ./cmd/editorkeys
+  # The flag turns off fused multiply-add so results match on arm64 and amd64.
+  golden:check:
+    desc: Compare sim results to the committed goldens (scripts/golden)
+    cmd: go run -gcflags=all=-d=fmahash=qn ./scripts/golden check {{.CLI_ARGS}}
+  golden:update:
+    desc: Accept the current sim results as the new goldens
+    cmd: go run -gcflags=all=-d=fmahash=qn ./scripts/golden update {{.CLI_ARGS}}
   pipeline-add:
     cmds:
       - git add -v 'ui/packages/docs/docs/reference/*/*.md' > /dev/null

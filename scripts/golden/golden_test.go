@@ -19,16 +19,13 @@ func mustParse(t *testing.T, line string) *entry {
 func TestSaveAndLoad(t *testing.T) {
 	const line = "abc 1:100.50 116:99.00 | bennett=20.25 fischl=79.50"
 	path := filepath.Join(t.TempDir(), "golden.txt")
-	g := &goldens{platform: "linux/amd64", entries: map[string]*entry{"abc": mustParse(t, line)}}
+	g := &goldens{entries: map[string]*entry{"abc": mustParse(t, line)}}
 	if err := g.save(path); err != nil {
 		t.Fatal(err)
 	}
 	got, err := loadGoldens(path)
 	if err != nil {
 		t.Fatal(err)
-	}
-	if got.platform != "linux/amd64" {
-		t.Errorf("platform = %q", got.platform)
 	}
 	if s := got.entries["abc"].String(); s != line {
 		t.Errorf("got %q, want %q", s, line)

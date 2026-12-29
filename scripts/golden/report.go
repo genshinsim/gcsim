@@ -170,12 +170,6 @@ func (c *comparison) reportChanged(w io.Writer, all bool) {
 	}
 	tw.Flush()
 	c.more(w, len(diffs), maxTeams, all)
-
-	if c.old.platform != "" && c.old.platform != platform() {
-		fmt.Fprintf(w, "\nThe goldens were last updated on %s and this is %s. CPUs round differently, which can\n"+
-			"flip a borderline check in the sim. If a lone team changed for no reason, see README.md.\n",
-			c.old.platform, platform())
-	}
 }
 
 func (c *comparison) more(w io.Writer, n, most int, all bool) {
