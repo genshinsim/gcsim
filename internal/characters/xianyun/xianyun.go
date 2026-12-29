@@ -22,6 +22,7 @@ type char struct {
 	a4Max               float64
 	a4Ratio             float64
 	adeptalAssistStacks int
+	c2BuffMod           []float64
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
