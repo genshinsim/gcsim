@@ -26,6 +26,8 @@ reviews:
         Flag changes to event signatures, event ordering or callback
         contracts; these affect every character, weapon and artifact.
   auto_review:
+    # Reviews run only on request: comment `@coderabbitai review` on the PR.
+    enabled: false
     drafts: false
     base_branches:
       - "^main$"
