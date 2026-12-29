@@ -40,6 +40,9 @@ tasks:
   golden:update:
     desc: Accept the current sim results as the new goldens
     cmd: go run -gcflags=all=-d=fmahash=qn ./scripts/golden update {{.CLI_ARGS}}
+  golden:coverage:
+    desc: Count the goldens for each character and list characters without any
+    cmd: go run -gcflags=all=-d=fmahash=qn ./scripts/golden coverage {{.CLI_ARGS}}
   pipeline-add:
     cmds:
       - git add -v 'ui/packages/docs/docs/reference/*/*.md' > /dev/null

@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"fmt"
 	"io"
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -176,4 +177,30 @@ func (c *comparison) more(w io.Writer, n, most int, all bool) {
 	if shown := limit(n, most, all); shown < n {
 		fmt.Fprintf(w, "  ... and %d more, use -all to list them\n", n-shown)
 	}
+}
+
+func reportCoverage(w io.Writer, goldens int, counts map[string]int) {
+	fewestFirst := slices.SortedFunc(maps.Keys(counts), func(a, b string) int {
+		return cmp.Or(cmp.Compare(counts[a], counts[b]), cmp.Compare(a, b))
+	})
+	missing := 0
+	for _, n := range counts {
+		if n == 0 {
+			missing++
+		}
+	}
+	fmt.Fprintf(w, "%d goldens cover %d of %d characters\n", goldens, len(counts)-missing, len(counts))
+
+	if missing > 0 {
+		fmt.Fprintln(w, "\nNo goldens:")
+		for _, name := range fewestFirst[:missing] {
+			fmt.Fprintf(w, "  %s\n", name)
+		}
+	}
+	fmt.Fprintln(w, "\nGoldens per character, fewest first:")
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	for _, name := range fewestFirst[missing:] {
+		fmt.Fprintf(tw, "  %s\t%d\n", name, counts[name])
+	}
+	tw.Flush()
 }

@@ -84,3 +84,16 @@ func TestCompareAddedRemovedFailed(t *testing.T) {
 		t.Errorf("unexpected report:\n%s", out)
 	}
 }
+
+func TestCountByCharacter(t *testing.T) {
+	g := &goldens{entries: map[string]*entry{
+		"x": mustParse(t, "x 1:3 | bennett=1 fischl=2"),
+		"y": mustParse(t, "y 1:1 | bennett=1"),
+	}}
+	counts := g.countByCharacter()
+	for name, want := range map[string]int{"bennett": 2, "fischl": 1, "amber": 0} {
+		if got, ok := counts[name]; !ok || got != want {
+			t.Errorf("%s = %d (listed: %v), want %d", name, got, ok, want)
+		}
+	}
+}

@@ -9,6 +9,8 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	"github.com/genshinsim/gcsim/pkg/core"
 )
 
 // A value has changed if it moved by more than both of these. relTolerance hides harmless
@@ -122,6 +124,19 @@ func (g *goldens) save(path string) error {
 		sb.WriteString(g.entries[id].String() + "\n")
 	}
 	return os.WriteFile(path, []byte(sb.String()), 0o644)
+}
+
+func (g *goldens) countByCharacter() map[string]int {
+	counts := make(map[string]int, len(core.NewCharFuncMap))
+	for char := range core.NewCharFuncMap {
+		counts[char.String()] = 0
+	}
+	for _, e := range g.entries {
+		for _, c := range e.chars {
+			counts[c.name]++
+		}
+	}
+	return counts
 }
 
 func changed(old, now float64) bool {

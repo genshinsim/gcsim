@@ -27,6 +27,16 @@ difference instead of only the largest, run `task golden:check -- -all`.
 If main already differs from the goldens before your change, someone merged without updating them.
 Run `update` on main first so that your diff only shows your own change.
 
+## Coverage
+
+To see how many goldens each character has, and which characters have none, run:
+
+```sh
+task golden:coverage
+```
+
+It only reads `golden.txt` and doesn't run any sims.
+
 ## Reading golden.txt
 
 One line per config:
@@ -51,7 +61,8 @@ character/constellation combinations found there.
 - **Remove:** delete the file and run `update`.
 - **Change seeds:** edit the numbers before the colons in `golden.txt` and run `update`.
 
-New characters, weapons and sets aren't covered until someone adds a config that uses them.
+New characters, weapons and sets aren't covered until someone adds a config that uses them. Run
+`task golden:coverage` to list the characters that still need one.
 
 ## Random rolls in a different order
 

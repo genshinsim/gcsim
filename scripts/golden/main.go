@@ -6,6 +6,7 @@
 //
 //	task golden:check [-- -all]
 //	task golden:update
+//	task golden:coverage
 package main
 
 import (
@@ -40,7 +41,7 @@ func main() {
 }
 
 func run(args []string, w io.Writer) error {
-	usage := errors.New("usage: task golden:check|golden:update [-- flags]")
+	usage := errors.New("usage: task golden:check|golden:update|golden:coverage [-- flags]")
 	if len(args) == 0 {
 		return usage
 	}
@@ -71,6 +72,8 @@ func run(args []string, w io.Writer) error {
 		return err
 	case "update":
 		return update(w, opt)
+	case "coverage":
+		return coverage(w, opt)
 	default:
 		return usage
 	}
@@ -124,6 +127,19 @@ func update(w io.Writer, opt options) error {
 		return err
 	}
 	fmt.Fprintf(w, "wrote %s: %d changed, %d added, %d removed\n", path, len(c.changed), len(c.added), len(c.removed))
+	return nil
+}
+
+func coverage(w io.Writer, opt options) error {
+	path := filepath.Join(opt.dir, "golden.txt")
+	g, err := loadGoldens(path)
+	if err != nil {
+		return err
+	}
+	if len(g.entries) == 0 {
+		return fmt.Errorf("no goldens found in %s (run from the repo root, or set -dir)", path)
+	}
+	reportCoverage(w, len(g.entries), g.countByCharacter())
 	return nil
 }
 
