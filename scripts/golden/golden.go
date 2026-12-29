@@ -13,33 +13,28 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core"
 )
 
-// A value has changed if it moved by more than both of these. relTolerance hides harmless
-// float rounding, and absTolerance hides the rounding to 2 decimals in golden.txt.
 const (
 	relTolerance = 1e-4
-	absTolerance = 0.011
+	savedDPSStep = 0.01
+	absTolerance = 1.1 * savedDPSStep
 )
 
 var defaultSeeds = []int64{1, 2, 3}
 
-// goldens is the contents of golden.txt.
 type goldens struct {
 	entries map[string]*entry
 }
 
-// entry is one line of golden.txt:
-//
-//	<config id> <seed>:<dps> ... | <character>=<dps, mean over the seeds> ...
 type entry struct {
 	id    string
 	seeds []int64
-	dps   []float64 // one per seed
-	chars []charDPS // in team order
+	dps   []float64
+	chars []charDPS
 }
 
 type charDPS struct {
-	name string
-	dps  float64
+	name    string
+	meanDPS float64
 }
 
 func (e *entry) String() string {
@@ -50,7 +45,7 @@ func (e *entry) String() string {
 	}
 	sb.WriteString(" |")
 	for _, c := range e.chars {
-		fmt.Fprintf(&sb, " %s=%.2f", c.name, c.dps)
+		fmt.Fprintf(&sb, " %s=%.2f", c.name, c.meanDPS)
 	}
 	return sb.String()
 }
@@ -81,12 +76,11 @@ func parseEntry(line string) (*entry, error) {
 		if err != nil {
 			return nil, fmt.Errorf("bad dps in %q", f)
 		}
-		e.chars = append(e.chars, charDPS{name: name, dps: dps})
+		e.chars = append(e.chars, charDPS{name: name, meanDPS: dps})
 	}
 	return e, nil
 }
 
-// loadGoldens returns an empty set if the file doesn't exist yet.
 func loadGoldens(path string) (*goldens, error) {
 	g := &goldens{entries: make(map[string]*entry)}
 	file, err := os.Open(path)
@@ -144,7 +138,6 @@ func changed(old, now float64) bool {
 	return diff > absTolerance && diff > relTolerance*math.Abs(old)
 }
 
-// diff is a config whose results no longer match its golden.
 type diff struct {
 	id       string
 	old, now *entry
@@ -160,21 +153,20 @@ func (d *diff) isChanged() bool {
 		return true
 	}
 	for i, c := range d.now.chars {
-		if d.old.chars[i].name != c.name || changed(d.old.chars[i].dps, c.dps) {
+		if d.old.chars[i].name != c.name || changed(d.old.chars[i].meanDPS, c.meanDPS) {
 			return true
 		}
 	}
 	return false
 }
 
-// comparison is the outcome of a check. Every slice is sorted by config id.
 type comparison struct {
-	old     *goldens
-	changed []diff
-	added   []*entry // configs without a golden
-	removed []string // goldens without a config
-	failed  []string // configs that didn't run
-	results map[string]result
+	old           *goldens
+	changed       []diff
+	withoutGolden []*entry
+	withoutConfig []string
+	failed        []string
+	results       map[string]result
 }
 
 func compare(old *goldens, configs map[string]string, results map[string]result) *comparison {
@@ -186,7 +178,7 @@ func compare(old *goldens, configs map[string]string, results map[string]result)
 		case r.err != nil:
 			c.failed = append(c.failed, id)
 		case !ok:
-			c.added = append(c.added, r.entry)
+			c.withoutGolden = append(c.withoutGolden, r.entry)
 		default:
 			if d := (diff{id: id, old: e, now: r.entry}); d.isChanged() {
 				c.changed = append(c.changed, d)
@@ -195,7 +187,7 @@ func compare(old *goldens, configs map[string]string, results map[string]result)
 	}
 	for _, id := range sortedKeys(old.entries) {
 		if _, ok := configs[id]; !ok {
-			c.removed = append(c.removed, id)
+			c.withoutConfig = append(c.withoutConfig, id)
 		}
 	}
 	return c

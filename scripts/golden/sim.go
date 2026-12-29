@@ -11,17 +11,15 @@ import (
 	"github.com/genshinsim/gcsim/pkg/gcs/eval"
 	"github.com/genshinsim/gcsim/pkg/gcs/parser"
 	"github.com/genshinsim/gcsim/pkg/simulation"
-	_ "github.com/genshinsim/gcsim/pkg/simulator" // registers characters, weapons and artifacts
+	_ "github.com/genshinsim/gcsim/pkg/simulator"
 	"github.com/genshinsim/gcsim/pkg/stats"
 )
 
-// result is the outcome of running one config with all of its seeds.
 type result struct {
 	entry *entry
 	err   error
 }
 
-// runAll runs every config with the seeds from its golden, or defaultSeeds if it has none.
 func runAll(configs map[string]string, old map[string]*entry, opt options) map[string]result {
 	type job struct {
 		id    string
@@ -53,7 +51,6 @@ func runAll(configs map[string]string, old map[string]*entry, opt options) map[s
 	return results
 }
 
-// runConfig runs one config with each seed. Per character DPS is averaged over the seeds.
 func runConfig(id, cfg string, seeds []int64, timeout time.Duration) (*entry, error) {
 	e := &entry{id: id, seeds: seeds}
 	for _, seed := range seeds {
@@ -72,14 +69,12 @@ func runConfig(id, cfg string, seeds []int64, timeout time.Duration) (*entry, er
 			for j := range res.Characters[i].DamageEvents {
 				total += res.Characters[i].DamageEvents[j].Damage
 			}
-			e.chars[i].dps += total * 60 / float64(res.Duration) / float64(len(seeds))
+			e.chars[i].meanDPS += total * 60 / float64(res.Duration) / float64(len(seeds))
 		}
 	}
 	return e, nil
 }
 
-// runWithTimeout keeps a config that loops forever from hanging the whole check. The stuck
-// goroutine can't be stopped, so it is left behind until the program exits.
 func runWithTimeout(cfg string, seed int64, timeout time.Duration) (stats.Result, error) {
 	type outcome struct {
 		res stats.Result
@@ -100,9 +95,6 @@ func runWithTimeout(cfg string, seed int64, timeout time.Duration) (stats.Result
 	}
 }
 
-// runSeed runs one iteration the same way pkg/worker does. It doesn't use pkg/simulator
-// because that only returns statistics aggregated over all iterations.
-//
 //nolint:nonamedreturns // needed to turn a panic during setup into an error
 func runSeed(cfg string, seed int64) (res stats.Result, err error) {
 	defer func() {
@@ -136,7 +128,6 @@ func runSeed(cfg string, seed int64) (res stats.Result, err error) {
 	return res, err
 }
 
-// firstLine shortens errors that carry a stack trace.
 func firstLine(err error) string {
 	line, _, _ := strings.Cut(strings.TrimSpace(err.Error()), "\n")
 	return line

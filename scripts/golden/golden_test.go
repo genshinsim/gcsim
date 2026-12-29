@@ -75,8 +75,8 @@ func TestCompareAddedRemovedFailed(t *testing.T) {
 		"new":    {entry: mustParse(t, "new 1:1 |")},
 	}
 	c := compare(old, map[string]string{"broken": "", "new": ""}, res)
-	if len(c.failed) != 1 || len(c.added) != 1 || len(c.removed) != 1 || len(c.changed) != 0 {
-		t.Fatalf("failed %v, added %v, removed %v, changed %v", c.failed, c.added, c.removed, c.changed)
+	if len(c.failed) != 1 || len(c.withoutGolden) != 1 || len(c.withoutConfig) != 1 || len(c.changed) != 0 {
+		t.Fatalf("failed %v, added %v, removed %v, changed %v", c.failed, c.withoutGolden, c.withoutConfig, c.changed)
 	}
 	var sb strings.Builder
 	c.report(&sb, false)

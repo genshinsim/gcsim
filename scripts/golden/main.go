@@ -1,12 +1,3 @@
-// golden is a local smoke test for unintended changes to sim results. It runs every config
-// in configs/ with fixed seeds and compares the DPS to the numbers committed in golden.txt.
-// See README.md for the workflow.
-//
-// Usage, from the repo root:
-//
-//	task golden:check [-- -all]
-//	task golden:update
-//	task golden:coverage
 package main
 
 import (
@@ -79,7 +70,6 @@ func run(args []string, w io.Writer) error {
 	}
 }
 
-// check reruns every config with its golden seeds and reports what changed.
 func check(w io.Writer, opt options) (*comparison, error) {
 	configs, err := loadConfigs(filepath.Join(opt.dir, "configs"))
 	if err != nil {
@@ -98,9 +88,6 @@ func check(w io.Writer, opt options) (*comparison, error) {
 	return c, nil
 }
 
-// update does a check, then rewrites the goldens that changed. Entries that are within
-// tolerance keep their old numbers, so the diff only shows real changes. A config that fails
-// to run keeps its old golden.
 func update(w io.Writer, opt options) error {
 	c, err := check(w, opt)
 	if err != nil {
@@ -110,15 +97,15 @@ func update(w io.Writer, opt options) error {
 	for _, d := range c.changed {
 		next.entries[d.id] = d.now
 	}
-	for _, e := range c.added {
+	for _, e := range c.withoutGolden {
 		next.entries[e.id] = e
 	}
-	for _, id := range c.removed {
+	for _, id := range c.withoutConfig {
 		delete(next.entries, id)
 	}
 
 	fmt.Fprintln(w)
-	if len(c.changed)+len(c.added)+len(c.removed) == 0 {
+	if len(c.changed)+len(c.withoutGolden)+len(c.withoutConfig) == 0 {
 		fmt.Fprintln(w, "golden.txt is already up to date")
 		return nil
 	}
@@ -126,7 +113,7 @@ func update(w io.Writer, opt options) error {
 	if err := next.save(path); err != nil {
 		return err
 	}
-	fmt.Fprintf(w, "wrote %s: %d changed, %d added, %d removed\n", path, len(c.changed), len(c.added), len(c.removed))
+	fmt.Fprintf(w, "wrote %s: %d changed, %d added, %d removed\n", path, len(c.changed), len(c.withoutGolden), len(c.withoutConfig))
 	return nil
 }
 
@@ -144,15 +131,14 @@ func coverage(w io.Writer, opt options) error {
 }
 
 // fusesFloats reports whether the compiler turned x*y + z into a single instruction that rounds
-// once instead of twice. It does on arm64 by default but not on amd64, and the tiny difference
-// can flip a borderline check in the sim. The arguments must be picked so that x*y isn't exact.
+// once instead of twice. It does on arm64 by default but not on amd64. The arguments must be
+// picked so that x*y isn't exact.
 //
 //go:noinline
 func fusesFloats(x, y, z float64) bool {
 	return x*y+z != float64(x*y)+z // the conversion forces x*y to be rounded
 }
 
-// loadConfigs returns the text of every configs/<id>.txt by id.
 func loadConfigs(dir string) (map[string]string, error) {
 	paths, err := filepath.Glob(filepath.Join(dir, "*.txt"))
 	if err != nil {

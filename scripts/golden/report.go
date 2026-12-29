@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	maxTeams = 20 // teams listed per section without -all
-	maxChars = 15 // characters listed without -all
+	maxTeams = 20
+	maxChars = 15
 )
 
 func mean(xs []float64) float64 {
@@ -24,7 +24,6 @@ func mean(xs []float64) float64 {
 	return sum / float64(len(xs))
 }
 
-// pct is the change from old to now in percent.
 func pct(old, now float64) float64 {
 	if old == now {
 		return 0
@@ -35,9 +34,7 @@ func pct(old, now float64) float64 {
 	return (now - old) / old * 100
 }
 
-// largest is the change furthest from zero over the seeds and the team mean. A seed can move a
-// lot while the mean barely does.
-func (d *diff) largest() float64 {
+func (d *diff) largestSeedChange() float64 {
 	worst := 0.0
 	for i := range d.now.dps {
 		if p := pct(d.old.dps[i], d.now.dps[i]); math.Abs(p) > math.Abs(worst) {
@@ -47,7 +44,6 @@ func (d *diff) largest() float64 {
 	return worst
 }
 
-// charChanges lists the characters whose own DPS changed.
 func (d *diff) charChanges() string {
 	if len(d.old.chars) != len(d.now.chars) {
 		return "team changed"
@@ -58,18 +54,18 @@ func (d *diff) charChanges() string {
 		if was.name != c.name {
 			return "team changed"
 		}
-		if changed(was.dps, c.dps) {
-			out = append(out, fmt.Sprintf("%s %+.2f%%", c.name, pct(was.dps, c.dps)))
+		if changed(was.meanDPS, c.meanDPS) {
+			out = append(out, fmt.Sprintf("%s %+.2f%%", c.name, pct(was.meanDPS, c.meanDPS)))
 		}
 	}
 	return strings.Join(out, ", ")
 }
 
 type charSummary struct {
-	name     string
-	teams    int // teams that have the character
-	affected int // of those, teams that changed
-	own      int // of those, teams where the character's own DPS changed
+	name       string
+	teams      int
+	affected   int
+	ownChanged int
 }
 
 func (c *comparison) byCharacter() []*charSummary {
@@ -89,8 +85,8 @@ func (c *comparison) byCharacter() []*charSummary {
 		for i, ch := range d.now.chars {
 			s := sums[ch.name]
 			s.affected++
-			if i < len(d.old.chars) && changed(d.old.chars[i].dps, ch.dps) {
-				s.own++
+			if i < len(d.old.chars) && changed(d.old.chars[i].meanDPS, ch.meanDPS) {
+				s.ownChanged++
 			}
 		}
 	}
@@ -103,7 +99,7 @@ func (c *comparison) byCharacter() []*charSummary {
 	slices.SortFunc(out, func(a, b *charSummary) int {
 		return cmp.Or(
 			cmp.Compare(b.affected, a.affected),
-			cmp.Compare(a.teams, b.teams), // same count from fewer teams is more telling
+			cmp.Compare(a.teams, b.teams),
 			cmp.Compare(a.name, b.name),
 		)
 	})
@@ -118,9 +114,9 @@ func limit(n, most int, all bool) int {
 }
 
 func (c *comparison) report(w io.Writer, all bool) {
-	same := len(c.results) - len(c.changed) - len(c.added) - len(c.failed)
+	same := len(c.results) - len(c.changed) - len(c.withoutGolden) - len(c.failed)
 	fmt.Fprintf(w, "%d unchanged, %d changed, %d failed, %d without a golden, %d goldens without a config\n",
-		same, len(c.changed), len(c.failed), len(c.added), len(c.removed))
+		same, len(c.changed), len(c.failed), len(c.withoutGolden), len(c.withoutConfig))
 
 	if len(c.changed) > 0 {
 		c.reportChanged(w, all)
@@ -132,16 +128,16 @@ func (c *comparison) report(w io.Writer, all bool) {
 		}
 		c.more(w, len(c.failed), maxTeams, all)
 	}
-	if len(c.added) > 0 {
+	if len(c.withoutGolden) > 0 {
 		fmt.Fprintln(w, "\nNo golden yet, run update to add:")
-		for _, e := range c.added[:limit(len(c.added), maxTeams, all)] {
+		for _, e := range c.withoutGolden[:limit(len(c.withoutGolden), maxTeams, all)] {
 			fmt.Fprintf(w, "  %s\n", e.id)
 		}
-		c.more(w, len(c.added), maxTeams, all)
+		c.more(w, len(c.withoutGolden), maxTeams, all)
 	}
-	if len(c.removed) > 0 {
+	if len(c.withoutConfig) > 0 {
 		fmt.Fprintln(w, "\nConfig is gone, run update to remove the golden:")
-		for _, id := range c.removed {
+		for _, id := range c.withoutConfig {
 			fmt.Fprintf(w, "  %s\n", id)
 		}
 	}
@@ -153,21 +149,21 @@ func (c *comparison) reportChanged(w io.Writer, all bool) {
 	fmt.Fprintln(tw, "  character\tteams changed\town dps changed")
 	chars := c.byCharacter()
 	for _, s := range chars[:limit(len(chars), maxChars, all)] {
-		fmt.Fprintf(tw, "  %s\t%d of %d\t%d\n", s.name, s.affected, s.teams, s.own)
+		fmt.Fprintf(tw, "  %s\t%d of %d\t%d\n", s.name, s.affected, s.teams, s.ownChanged)
 	}
 	tw.Flush()
 	c.more(w, len(chars), maxChars, all)
 
 	diffs := slices.Clone(c.changed)
 	slices.SortStableFunc(diffs, func(a, b diff) int {
-		return cmp.Compare(math.Abs(b.largest()), math.Abs(a.largest()))
+		return cmp.Compare(math.Abs(b.largestSeedChange()), math.Abs(a.largestSeedChange()))
 	})
 	fmt.Fprintln(w, "\nBy team, largest change first:")
 	fmt.Fprintln(tw, "  config\tmean dps\tchange\tlargest seed\tcharacters")
 	for _, d := range diffs[:limit(len(diffs), maxTeams, all)] {
 		was, now := mean(d.old.dps), mean(d.now.dps)
 		fmt.Fprintf(tw, "  %s\t%.0f -> %.0f\t%+.2f%%\t%+.2f%%\t%s\n",
-			d.id, was, now, pct(was, now), d.largest(), d.charChanges())
+			d.id, was, now, pct(was, now), d.largestSeedChange(), d.charChanges())
 	}
 	tw.Flush()
 	c.more(w, len(diffs), maxTeams, all)
