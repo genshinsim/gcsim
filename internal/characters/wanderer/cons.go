@@ -26,7 +26,7 @@ func (c *char) c1() {
 		Amount: func(state action.AnimationState) float64 {
 			switch state {
 			case action.NormalAttackState, action.ChargeAttackState:
-				return 0.15
+				return 0.1
 			default:
 				return 0
 			}
