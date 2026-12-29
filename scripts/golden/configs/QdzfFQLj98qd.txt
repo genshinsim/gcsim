@@ -1,0 +1,65 @@
+options swap_delay=12 iteration=1000;
+
+# Build assumptions
+yanfei char lvl=90/90 cons=6 talent=9,9,9; 
+yanfei add weapon="widsith" refine=3 lvl=90/90;
+yanfei add set="ur" count=4;
+yanfei add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cr=0.311;
+yanfei add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=33.08 atk%=0.1984 er=0.1102 em=39.64 cr=0.331 cd=0.7944;
+
+durin char lvl=90/90 cons=0 talent=9,9,9; 
+durin add weapon="wolffang" refine=1 lvl=90/90;
+durin add set="risingwinds" count=4;
+durin add stats hp=4780 atk=311 atk%=0.466 pyro%=0.466 cd=0.622;
+durin add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=33.08 atk%=0.1984 er=0.1102 em=39.64 cr=0.3972 cd=0.662;
+
+emilie char lvl=90/90 cons=0 talent=9,9,9;
+emilie add weapon="deathmatch" refine=1 lvl=90/90;
+emilie add set="ur" count=4;
+emilie add stats hp=4780 atk=311 atk%=0.466 dendro%=0.466 cd=0.622;
+emilie add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=33.08 atk%=0.1984 er=0.1102 em=39.64 cr=0.3972 cd=0.662;
+
+nicole char lvl=90/90 cons=0 talent=9,9,9;
+nicole add weapon="oathsworn" refine=5 lvl=90/90;
+nicole add set="cg" count=4;
+nicole add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 atk%=0.466;
+nicole add stats def%=0.124 def=39.36 hp=507.88 hp%=0.0992 atk=165.4 atk%=0.2976 er=0.551 em=39.64 cr=0.0662 cd=0.1324;
+
+# Target and Energy assumptions
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=999999999; # standard ST target
+energy every interval=480,720 amount=1; # standard Energy drops
+
+# Rotation assumptions
+active emilie;
+
+for let i = 0; i < 4; i = i + 1 {
+	if is_even(i) {
+	  emilie skill, attack;
+	} else {
+	  emilie burst;
+	}
+	nicole burst, skill;
+	durin skill, burst, skill;
+	yanfei swap;
+	let StartFrame = f();
+  yanfei skill, attack;
+  if is_even(i) {
+    yanfei burst;
+  }
+  let a=0;
+  if is_even(i) {
+    a=690;
+  } else {
+    a=720;
+  }
+  while f() - StartFrame < a {
+    if .yanfei.skill.cd < 30 && .yanfei.mods.yanfei-a1 {
+      yanfei skill;
+    } else if .yanfei.mods.yanfei-seal && .stam > 25 {
+      yanfei charge;
+    } else {
+      yanfei attack;
+    }
+  }
+}
+

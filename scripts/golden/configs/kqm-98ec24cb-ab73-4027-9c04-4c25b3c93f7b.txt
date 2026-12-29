@@ -1,0 +1,44 @@
+options swap_delay=12 iteration=100;
+
+# Build assumptions
+flins char lvl=90/90 cons=0 talent=9,9,9;
+flins add weapon="fjords" refine=1 lvl=90/90;
+flins add set="notsu" count=4;
+flins add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cd=0.622;
+flins add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*6 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*10;
+
+alyosha char lvl=90/90 cons=6 talent=9,9,9;
+alyosha add weapon="frostbreath" refine=1 lvl=90/90;
+alyosha add set="no" count=5;
+alyosha add stats hp=4780 atk=311 atk%=0.466 electro%=0.466 cr=0.311;
+alyosha add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*4 er=0.0551*2 em=19.82*2 cr=0.0331*10 cd=0.0662*12;
+
+aino char lvl=90/90 cons=6 talent=9,9,9;
+aino add weapon="aquamarine" refine=1 lvl=90/90;
+aino add set="silkenmoonsserenade" count=4;
+aino add stats hp=4780 atk=311 em=187 em=187 cr=0.311;
+aino add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*10 cd=0.0662*12;
+
+jahoda char lvl=90/90 cons=6 talent=9,9,9;
+jahoda add weapon="favbow" refine=5 lvl=90/90;
+jahoda add set="vv" count=4;
+jahoda add stats hp=4780 atk=311 atk%=0.466 atk%=0.466 cr=0.311;
+jahoda add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*5 em=19.82*2 cr=0.0331*10 cd=0.0662*11;
+
+# Target and Energy assumptions
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=999999999; # standard ST target
+energy every interval=480,720 amount=1; # standard Energy drops
+
+# Rotation assumptions
+active aino;
+for let i = 0; i < 6; i = i + 1 {
+	aino skill, burst;
+	alyosha skill, burst;
+	jahoda skill;
+	flins skill, attack,
+		skill, attack, burst,
+		attack:4, dash, attack:4, dash, attack:2,
+		skill, attack, burst,
+		attack:4;
+	jahoda burst, attack;
+}

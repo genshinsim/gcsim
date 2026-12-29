@@ -1,0 +1,66 @@
+zibai char lvl=90/90 cons=0 talent=9,9,9;
+#zibai add weapon="ezpitzal" refine=5 lvl=90/90;
+zibai add weapon="harbingerofdawn" refine=5 lvl=90/90;
+zibai add set="notsu" count=5;
+zibai add stats hp=4780 atk=311 def%=0.583 def%=0.583 cd=0.622; #main
+zibai add stats def%=0.062*8 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*2 cr=0.0331*8 cd=0.0662*10;
+#zibai add stats hp=4780 atk=311 def%=0.583 def%=0.583 cr=0.311; 
+#zibai add stats def%=0.062*7 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*2 cr=0.0331*7 cd=0.0662*12; # Flute
+
+aino char lvl=90/90 cons=6 talent=9,9,9;
+aino add weapon="favoniusgreatsword" refine=5 lvl=90/90;
+aino add set="sms" count=4;
+aino add stats hp=4780 atk=311 er=0.518 hp%=0.466 cr=0.311;
+aino add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*2 em=19.82*4 cr=0.0331*10 cd=0.0662*12;
+
+illuga char lvl=90/90 cons=6 talent=9,9,9;
+illuga add weapon="dragonsbane" refine=5 lvl=90/90;
+illuga add set="gd" count=2;
+illuga add set="notsu" count=2;
+illuga add stats hp=4780 atk=311 em=187 em=187 em=187;
+illuga add stats def%=0.062*2 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 atk%=0.0496*2 er=0.0551*7 em=19.82*6 cr=0.0331*10 cd=0.0662*5;
+
+sucrose char lvl=90/90 cons=6 talent=9,9,9;
+sucrose add weapon="sacfrags" refine=5 lvl=90/90;
+sucrose add set="ins" count=4;
+sucrose add stats hp=3571 atk=232 em=139 em=139 em=187;
+sucrose add stats def%=0.052*2 def=16.53*2 hp=213.31*2 hp%=0.0417*2 atk=13.89*2 atk%=0.0417*2 er=0.0463*10 em=16.65*6 cr=0.0278*2 cd=0.0556*2;
+
+options swap_delay=12 iteration=1000;
+target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=999999999;
+energy every interval=480,720 amount=10;
+
+fn zibai_combo() {
+	zibai skill;
+	if .zibai.cons >= 1 {
+		zibai skill;
+	}
+	for let i = 0; i < 4; i = i + 1 {
+		if .zibai.burst.ready {
+			if .zibai.cons >= 1 {
+				zibai attack, burst, attack, skill;
+			} else {
+				zibai burst, attack, skill;
+			}
+		} else {
+			zibai attack:4, skill;
+		}
+		if !.zibai.status.zibai-skill {
+			break;
+		}
+	}
+}
+
+active aino;
+
+for let i = 0; i < 6; i = i + 1 {
+	aino skill, burst;
+	illuga skill, burst;
+	sucrose attack, skill, dash;
+	if .sucrose.burst.ready {
+		sucrose burst;
+	} else {
+		sucrose attack;
+	}
+	zibai_combo();
+}

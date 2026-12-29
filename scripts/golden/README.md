@@ -43,8 +43,9 @@ To see which ability caused a change, run that config with `cmd/gcsim` on the ol
 ## Configs
 
 Each file in `configs/` is a normal config. The file name without `.txt` is its id. Most came from
-the gcsim database and are named by their entry id. They were picked to cover the character/weapon,
-character/set and character/constellation combinations found there.
+the old gcsim database and are named by their entry id. The `kqm-` ones are newer entries from KQM's
+database (db.kqm.gg). They were picked to cover the character/weapon, character/set and
+character/constellation combinations found there.
 
 - **Add:** put a `.txt` file in `configs/` and run `update`. It uses seeds 1, 2 and 3.
 - **Remove:** delete the file and run `update`.
