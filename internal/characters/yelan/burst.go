@@ -10,10 +10,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-var (
-	burstFrames []int
-	burstTravel = 20
-)
+var burstFrames []int
 
 // initial hit
 const (
@@ -46,9 +43,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 
 	travel, ok := p["travel"]
-	if ok {
-		burstTravel = travel
+	if !ok {
+		travel = 20
 	}
+	c.burstTravel = travel
 
 	// apply hydro every 3rd hit
 	// triggered on normal attack or yelan's skill
@@ -114,7 +112,7 @@ func (c *char) summonExquisiteThrow() {
 				nil,
 				0.5,
 			),
-			burstTravel+i*6,
+			c.burstTravel+i*6,
 		)
 	}
 	if c.Base.Cons >= 2 && c.c2icd <= c.Core.F {
