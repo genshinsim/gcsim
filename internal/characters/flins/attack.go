@@ -39,10 +39,10 @@ func init() {
 
 	attackFrames[3] = frames.InitNormalCancelSlice(attackHitmarks[3][1], 67)
 	attackFrames[3][action.ActionAttack] = 39
-	attackFrames[3][action.ActionAttack] = 40
+	attackFrames[3][action.ActionCharge] = 40
 
 	attackFrames[4] = frames.InitNormalCancelSlice(attackHitmarks[4][0], 68)
-	attackFrames[4][action.ActionWalk] = 58
+	attackFrames[4][action.ActionAttack] = 58
 }
 
 // Normal attack damage queue generator
