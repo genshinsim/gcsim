@@ -47,7 +47,7 @@ func init() {
 	specialSkillFrames[action.ActionBurst] = 55
 	specialSkillFrames[action.ActionDash] = 75 - 19
 	specialSkillFrames[action.ActionJump] = 85 - 30
-	specialSkillFrames[action.ActionWalk] = 65
+	specialSkillFrames[action.ActionSwap] = 65
 }
 
 func (c *char) onExitField() {
