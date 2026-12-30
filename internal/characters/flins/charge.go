@@ -20,7 +20,7 @@ func init() {
 	chargeFrames[action.ActionDash] = chargeHitmark
 	chargeFrames[action.ActionJump] = chargeHitmark
 	chargeFrames[action.ActionWalk] = 52
-	chargeFrames[action.ActionSwap] = 43
+	chargeFrames[action.ActionSwap] = 35
 }
 
 // Charge attack damage queue generator
