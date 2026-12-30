@@ -75,7 +75,7 @@ func (c *char) skillChargeAttack() (action.Info, error) {
 		StrikeType:     attacks.StrikeTypeSlash,
 		Element:        attributes.Electro,
 		Durability:     25,
-		Mult:           skillCharge[c.TalentLvlAttack()],
+		Mult:           skillCharge[c.TalentLvlSkill()],
 		IgnoreInfusion: true,
 	}
 
