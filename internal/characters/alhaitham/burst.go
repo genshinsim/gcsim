@@ -33,7 +33,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Dendro,
 		Durability: 25,
 		Mult:       burstAtk[c.TalentLvlBurst()],
-		FlatDmg:    burstEm[c.TalentLvlSkill()] * c.Stat(attributes.EM),
+		FlatDmg:    burstEm[c.TalentLvlBurst()] * c.Stat(attributes.EM),
 	}
 
 	// X number of hits depending on mirrors when casted

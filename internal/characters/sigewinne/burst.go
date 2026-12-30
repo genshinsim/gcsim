@@ -150,7 +150,7 @@ func (c *char) burstWave() {
 		StrikeType:   attacks.StrikeTypeDefault,
 		Element:      attributes.Hydro,
 		Durability:   25,
-		FlatDmg:      burstDMG[c.TalentLvlAttack()] * c.MaxHP(),
+		FlatDmg:      burstDMG[c.TalentLvlBurst()] * c.MaxHP(),
 		HitlagFactor: 0.01,
 	}
 	c.Core.QueueAttack(ai, ap, 0, 0, c.c2CB)

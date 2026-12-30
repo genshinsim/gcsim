@@ -92,7 +92,7 @@ func (c *char) chargedSwift() action.Info {
 		Durability:       25,
 		HitlagFactor:     0.01,
 		HitlagHaltFrames: 0.05 * 60,
-		Mult:             swift[c.TalentLvlSkill()],
+		Mult:             swift[c.TalentLvlAttack()],
 	}
 	c.Core.QueueAttack(
 		ai,

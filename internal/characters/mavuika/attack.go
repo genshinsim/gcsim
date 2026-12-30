@@ -140,7 +140,7 @@ func (c *char) bikeAttack() action.Info {
 		PoiseDMG:         bikeAttackPoiseDMG[c.NormalCounter],
 		Element:          attributes.Pyro,
 		Durability:       25,
-		Mult:             skillAttack[c.NormalCounter][c.TalentLvlAttack()],
+		Mult:             skillAttack[c.NormalCounter][c.TalentLvlSkill()],
 		HitlagFactor:     0.01,
 		HitlagHaltFrames: bikeAttackHitlagHaltFrame[c.NormalCounter] * 60,
 		IgnoreInfusion:   true,

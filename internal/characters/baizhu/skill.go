@@ -125,7 +125,7 @@ func (c *char) skillHealing() {
 			Caller:  c.Index(),
 			Target:  -1,
 			Message: "Universal Diagnosis Healing",
-			Src:     skillHealPP[c.TalentLvlBurst()]*c.MaxHP() + skillHealFlat[c.TalentLvlBurst()],
+			Src:     skillHealPP[c.TalentLvlSkill()]*c.MaxHP() + skillHealFlat[c.TalentLvlSkill()],
 			Bonus:   c.Stat(attributes.Heal),
 		})
 	}, skillReturnTravel)
