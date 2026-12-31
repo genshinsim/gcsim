@@ -42,6 +42,16 @@ export function useFitViewport() {
 		const ro = new ResizeObserver(resize);
 		ro.observe(page);
 		ro.observe(document.body);
+		// Dismissing a warning moves the timeline without resizing the page.
+		let node: Element | null = el;
+		while (node != null && node !== page) {
+			let above = node.previousElementSibling;
+			while (above != null) {
+				ro.observe(above);
+				above = above.previousElementSibling;
+			}
+			node = node.parentElement;
+		}
 		return () => {
 			window.removeEventListener("resize", resize);
 			ro.disconnect();
