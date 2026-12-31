@@ -2,6 +2,7 @@ import { Badge } from "@gcsim/primitives";
 import type { model } from "@gcsim/types";
 import { DataColorsConst } from "../../common/gcsim";
 import { Avatar } from "../Avatar/Avatar";
+import { artifactSetNames } from "../artifactSetNames";
 import ArtifactsIcon from "./ArtifactsIcon";
 
 const WeaponImage = ({ weapon }: { weapon: model.Weapon }) => {
@@ -92,17 +93,8 @@ export const CharacterTile = ({
 			</div>
 		);
 	}
-	const sets: string[] = [];
-	let half = false;
-
-	if (!hideDetails && char.sets && char.sets !== null) {
-		for (const [key] of Object.entries(char.sets)) {
-			sets.push(key);
-		}
-		if (sets.length === 1 && char.sets[sets[0]] === 2) {
-			half = true;
-		}
-	}
+	const sets = hideDetails ? [] : artifactSetNames(char.sets);
+	const half = sets.length === 1 && char.sets?.[sets[0]] === 2;
 
 	return (
 		<div
