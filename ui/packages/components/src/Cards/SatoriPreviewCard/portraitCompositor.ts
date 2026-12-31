@@ -21,6 +21,7 @@ import {
 	watermark,
 } from "@cf-wasm/photon";
 import type { model } from "@gcsim/types";
+import { artifactSetNames } from "../artifactSetNames";
 import {
 	artifactFlowerPath,
 	avatarPath,
@@ -298,7 +299,7 @@ function composePortraitLayers(
 	}
 
 	// Artifact set(s): 35x35 (or the two-set/lone-2pc slice), bottom-left, outlined.
-	const sets = char.sets ? Object.keys(char.sets) : [];
+	const sets = artifactSetNames(char.sets);
 	if (sets.length > 0) {
 		const cell = even(Math.round(ARTIFACT_SIZE * scale));
 		const isLoneHalf = sets.length === 1 && char.sets?.[sets[0]] === 2;

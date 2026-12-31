@@ -1,4 +1,5 @@
 import type { model } from "@gcsim/types";
+import { artifactSetNames } from "../artifactSetNames";
 
 // Asset paths the card requests, relative to the asset base (e.g.
 // "avatar/Nahida.png"). Centralised so the card's <img> srcs and any external
@@ -35,7 +36,7 @@ export function enumerateAssetPaths(data: model.SimulationResult): string[] {
 		if (char.weapon?.name) {
 			paths.add(weaponPath(char.weapon.name));
 		}
-		const sets = char.sets ? Object.keys(char.sets) : [];
+		const sets = artifactSetNames(char.sets);
 		if (sets.length > 0) {
 			paths.add(artifactFlowerPath(sets[0]));
 			if (sets.length > 1) {

@@ -1,4 +1,5 @@
 import type { model } from "@gcsim/types";
+import { artifactSetNames } from "../artifactSetNames";
 import {
 	artifactFlowerPath,
 	avatarPath,
@@ -104,7 +105,7 @@ const Portrait = ({
 		);
 	}
 
-	const sets = char.sets ? Object.keys(char.sets) : [];
+	const sets = artifactSetNames(char.sets);
 	// A lone 2-piece set renders as a half-width flower (matches CharacterTile).
 	const isHalfWidthSet = sets.length === 1 && char.sets?.[sets[0]] === 2;
 	const twoSets = sets.length > 1;
