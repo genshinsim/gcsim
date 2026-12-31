@@ -129,7 +129,8 @@ export const Metadata = ({ data }: Props) => {
 	}
 
 	const isProd = data.key_type == null || data.key_type === "prod";
-	const showDps = !data.modified && isProd;
+	const showDps =
+		!data.modified && isProd && !data.simulator_settings?.ignore_burst_energy;
 
 	const warningCount = Object.entries(data?.statistics?.warnings ?? {}).filter(
 		([, v]) => v as boolean,
