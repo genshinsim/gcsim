@@ -78,7 +78,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 
 func (c *char) newAttackFunc(slice [][]int, windup int) func(action.Action) int {
 	n := c.NormalCounter
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 	return func(next action.Action) int {
 		return frames.AtkSpdAdjust(slice[n][next], atkspd) + windup
 	}

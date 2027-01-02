@@ -174,7 +174,7 @@ func (c *char) attackB() (action.Info, error) {
 
 	defer c.AdvanceNormalIndex()
 	n := c.normalBCounter
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 
 	return action.Info{
 		Frames: func(next action.Action) int {

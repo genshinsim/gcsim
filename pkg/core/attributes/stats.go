@@ -32,7 +32,7 @@ const (
 	GeoP
 	DendroP
 	PhyP
-	AtkSpd
+	AtkSpd // DEPRECATED: use an AtkSpdMod instead
 	DmgP
 	DelimBaseStat
 	BaseHP

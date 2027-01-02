@@ -126,7 +126,7 @@ func (c *char) attackTapSkillState(p map[string]int) action.Info {
 		)
 	}, 3)
 
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 
 	return action.Info{
 		Frames: func(next action.Action) int {

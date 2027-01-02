@@ -1,7 +1,7 @@
 package heizou
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -21,11 +21,13 @@ func (c *char) c1() {
 		if next != c.Index() {
 			return
 		}
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("heizou-c1", 300), // 5s
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				return c.c1buff
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag("heizou-c1", 300), // 5s
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return 0.15
 			},
 		})
 		c.addDecStack()

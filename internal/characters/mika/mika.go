@@ -15,8 +15,7 @@ type char struct {
 	a4Stack           bool
 	c4Count           int
 
-	skillbuff []float64
-	c6buff    []float64
+	c6buff []float64
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -49,8 +48,6 @@ func (c *char) Init() error {
 		c.healIcd = int(float64(c.healIcd) * (1.0 - atkSpdBuff[c.TalentLvlSkill()]))
 	}
 
-	c.skillbuff = make([]float64, attributes.EndStatType)
-	c.skillbuff[attributes.AtkSpd] = atkSpdBuff[c.TalentLvlSkill()]
 	if c.Base.Cons >= 6 {
 		c.c6buff = make([]float64, attributes.EndStatType)
 		c.c6buff[attributes.CD] = 0.6

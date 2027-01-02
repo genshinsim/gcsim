@@ -95,7 +95,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		spinFrames = hitmark
 	}
 
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.ChargeAttackState)
 	act := action.Info{
 		Frames: func(next action.Action) int {
 			f := chargeFrames[next]

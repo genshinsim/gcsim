@@ -1,6 +1,7 @@
 package diluc
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -31,8 +32,9 @@ func (c *char) c1() {
 }
 
 const (
-	c2ICDKey  = "diluc-c2-icd"
-	c2BuffKey = "diluc-c2"
+	c2ICDKey    = "diluc-c2-icd"
+	c2BuffKey   = "diluc-c2"
+	c2AtkSpdKey = "diluc-c2-atkspd"
 )
 
 func (c *char) c2() {
@@ -56,12 +58,20 @@ func (c *char) c2() {
 			c.c2stack = 3
 		}
 		c.c2buff[attributes.ATKP] = 0.1 * float64(c.c2stack)
-		c.c2buff[attributes.AtkSpd] = 0.05 * float64(c.c2stack)
 		c.AddStatMod(character.StatMod{
 			Base:         modifier.NewBaseWithHitlag(c2BuffKey, 600),
 			AffectedStat: attributes.NoStat,
 			Amount: func() []float64 {
 				return c.c2buff
+			},
+		})
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag(c2AtkSpdKey, 600),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return 0.05 * float64(c.c2stack)
 			},
 		})
 	}, "diluc-c2")

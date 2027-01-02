@@ -84,14 +84,14 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 
 	if c.Base.Cons >= 4 {
-		m := make([]float64, attributes.EndStatType)
-		m[attributes.AtkSpd] = 0.15
 		for _, char := range c.Core.Player.Chars() {
-			char.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag("ayato-c4", 15*60),
-				AffectedStat: attributes.AtkSpd,
-				Amount: func() []float64 {
-					return m
+			char.AddAtkSpdMod(character.AtkSpdMod{
+				Base: modifier.NewBaseWithHitlag("ayato-c4", 15*60),
+				Amount: func(state action.AnimationState) float64 {
+					if state != action.NormalAttackState {
+						return 0
+					}
+					return 0.15
 				},
 			})
 		}

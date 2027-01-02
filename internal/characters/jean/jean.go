@@ -10,7 +10,6 @@ import (
 type char struct {
 	*tmpl.Character
 	burstArea info.AttackPattern
-	c2buff    []float64
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {

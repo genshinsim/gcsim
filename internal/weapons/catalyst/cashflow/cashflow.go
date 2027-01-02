@@ -31,7 +31,6 @@ type Weapon struct {
 	stellarPerStack float64
 	buffCA          []float64
 	buffNA          []float64
-	mAtkSpd         []float64
 	Index           int
 }
 
@@ -54,7 +53,6 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		stellarPerStack: 0.105 + 0.035*float64(p.Refine),
 		buffCA:          make([]float64, attributes.EndStatType),
 		buffNA:          make([]float64, attributes.EndStatType),
-		mAtkSpd:         make([]float64, attributes.EndStatType),
 	}
 
 	atkp := 0.12 + 0.04*float64(p.Refine)
@@ -149,15 +147,13 @@ func (w *Weapon) onChangeHP() {
 		},
 	})
 	if w.stacks == 3 {
-		w.char.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag(atkSpdKey, 4*60),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				if w.core.Player.CurrentState() != action.NormalAttackState {
-					return nil
+		w.char.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBaseWithHitlag(atkSpdKey, 4*60),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
 				}
-				w.mAtkSpd[attributes.AtkSpd] = 0.06 + float64(w.refine)*0.02
-				return w.mAtkSpd
+				return 0.06 + float64(w.refine)*0.02
 			},
 		})
 	}

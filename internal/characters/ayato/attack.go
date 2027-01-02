@@ -122,7 +122,7 @@ func (c *char) SoukaiKanka(p map[string]int) (action.Info, error) {
 	)
 
 	defer c.AdvanceNormalIndex()
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 
 	return action.Info{
 		Frames: func(next action.Action) int {

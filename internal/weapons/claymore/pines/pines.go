@@ -45,8 +45,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		},
 	})
 
-	uniqueVal := make([]float64, attributes.EndStatType)
-	uniqueVal[attributes.AtkSpd] = 0.09 + 0.03*float64(r)
+	uniqueVal := 0.09 + 0.03*float64(r)
 
 	sharedVal := make([]float64, attributes.EndStatType)
 	sharedVal[attributes.ATKP] = 0.15 + 0.05*float64(r)
@@ -82,12 +81,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			stacks = 0
 			char.AddStatus(cdKey, cd, true)
 			for _, char := range c.Player.Chars() {
-				char.AddStatMod(character.StatMod{
-					Base:         modifier.NewBaseWithHitlag("pines-proc", buffDuration),
-					AffectedStat: attributes.AtkSpd,
-					Amount: func() []float64 {
-						if c.Player.CurrentState() != action.NormalAttackState {
-							return nil
+				char.AddAtkSpdMod(character.AtkSpdMod{
+					Base: modifier.NewBaseWithHitlag("pines-proc", buffDuration),
+					Amount: func(state action.AnimationState) float64 {
+						if state != action.NormalAttackState {
+							return 0
 						}
 						return uniqueVal
 					},

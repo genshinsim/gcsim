@@ -3,6 +3,7 @@ package wriothesley
 import (
 	"slices"
 
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -332,7 +333,6 @@ func (c *char) c4Init() {
 	}
 	c.rebukeHeal = 0.5
 
-	m := make([]float64, attributes.EndStatType)
 	c.Core.Events.Subscribe(event.OnHeal, func(args ...any) {
 		if c.revelation && c.isStellarRadiance() {
 			return
@@ -358,22 +358,24 @@ func (c *char) c4Init() {
 		}
 
 		if c.Core.Player.Active() == c.Index() {
-			c.AddStatMod(character.StatMod{
-				Base:         modifier.NewBaseWithHitlag(c4Status, 4*60),
-				AffectedStat: attributes.AtkSpd,
-				Amount: func() []float64 {
-					m[attributes.AtkSpd] = 0.2
-					return m
+			c.AddAtkSpdMod(character.AtkSpdMod{
+				Base: modifier.NewBaseWithHitlag(c4Status, 4*60),
+				Amount: func(state action.AnimationState) float64 {
+					if state != action.NormalAttackState {
+						return 0
+					}
+					return 0.2
 				},
 			})
 		} else {
 			for _, char := range chars {
-				char.AddStatMod(character.StatMod{
-					Base:         modifier.NewBaseWithHitlag(c4Status, 6*60),
-					AffectedStat: attributes.AtkSpd,
-					Amount: func() []float64 {
-						m[attributes.AtkSpd] = 0.1
-						return m
+				char.AddAtkSpdMod(character.AtkSpdMod{
+					Base: modifier.NewBaseWithHitlag(c4Status, 6*60),
+					Amount: func(state action.AnimationState) float64 {
+						if state != action.NormalAttackState {
+							return 0
+						}
+						return 0.1
 					},
 				})
 			}
@@ -392,18 +394,20 @@ func (c *char) c4Init() {
 			amt = 0.2
 		}
 
-		ch.AddStatMod(character.StatMod{
-			Base:         modifier.NewBase(c4Status+"-revelation", -1),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
+		ch.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBase(c4Status+"-revelation", -1),
+			Amount: func(state action.AnimationState) float64 {
 				if ch.StatusIsActive(c4Status) {
-					return nil
+					return 0
 				}
 				if !c.isStellarRadiance() {
-					return nil
+					return 0
 				}
-				m[attributes.AtkSpd] = amt
-				return m
+
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return amt
 			},
 		})
 	}

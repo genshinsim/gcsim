@@ -1,6 +1,7 @@
 package beidou
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -31,13 +32,15 @@ func (c *char) a4() {
 		},
 	})
 
-	mAtkSpd := make([]float64, attributes.EndStatType)
-	mAtkSpd[attributes.AtkSpd] = .15
-	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBaseWithHitlag("beidou-a4-atkspd", 600),
-		AffectedStat: attributes.AtkSpd,
-		Amount: func() []float64 {
-			return mAtkSpd
+	c.AddAtkSpdMod(character.AtkSpdMod{
+		Base: modifier.NewBaseWithHitlag("beidou-a4-atkspd", 600),
+		Amount: func(state action.AnimationState) float64 {
+			switch state {
+			case action.NormalAttackState, action.ChargeAttackState:
+				return 0.15
+			default:
+				return 0
+			}
 		},
 	})
 }

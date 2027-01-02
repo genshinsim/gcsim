@@ -65,13 +65,13 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	// C4 attack speed buff
 	if c.Base.Cons >= 4 {
-		m := make([]float64, attributes.EndStatType)
-		m[attributes.AtkSpd] = 0.1
-		c.AddStatMod(character.StatMod{
-			Base:         modifier.NewBase("kokomi-c4", 10*60),
-			AffectedStat: attributes.AtkSpd,
-			Amount: func() []float64 {
-				return m
+		c.AddAtkSpdMod(character.AtkSpdMod{
+			Base: modifier.NewBase("kokomi-c4", 10*60),
+			Amount: func(state action.AnimationState) float64 {
+				if state != action.NormalAttackState {
+					return 0
+				}
+				return 0.1
 			},
 		})
 	}

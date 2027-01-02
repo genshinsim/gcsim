@@ -118,7 +118,7 @@ func (c *char) attackHoldSkillState(p map[string]int) action.Info {
 
 	c6Extension := c.c6OnHoldAttackSkill()
 
-	atkspd := c.Stat(attributes.AtkSpd)
+	atkspd := c.AtkSpd(action.NormalAttackState)
 
 	return action.Info{
 		Frames: func(next action.Action) int {
